@@ -1,6 +1,6 @@
-// Item Repair Hub v2.12.0: native game window and Save & Export workflow.
-import {badgeLauncher} from './launcher-v2.12.0.js';
-// v2.12.0: the window frame and sizes, as in Item Collection UI. The client writes its own width and height on the
+// Item Repair Hub v2.14.0: native game window and Save & Export workflow.
+import {badgeLauncher} from './launcher-v2.14.0.js';
+// v2.14.0: the window frame and sizes, as in Item Collection UI. The client writes its own width and height on the
 // window at every drag, so the player's size wins with !important and never passes the screen.
 const FRAME_STYLE=`
 .frame { background: #dfe6fa; border: 1px solid #7f97d8; border-radius: 12px; box-shadow: 0 10px 34px rgba(36, 44, 96, .45); }
@@ -55,7 +55,7 @@ export default function init(parameters,api){
     }catch(e){frame.contentWindow.postMessage({type:'irh-native-reply',id,error:e.message||String(e)},location.origin);}
   }
   window.addEventListener('message',receive);win.body.style.cssText='padding:0;display:flex;flex-direction:column;overflow:hidden';frame.style.flex='1';frame.style.minHeight='0';win.body.append(frame);
-  // The IRH badge: only in game, left of the RODEX icon, draggable (v2.12.0).
+  // The IRH badge: only in game, left of the RODEX icon, draggable (v2.14.0).
   const pictures={};for(const state of ['rest','hover','down'])pictures[state]=new URL(`./launcher-badge-${state}.png`,import.meta.url).href;
   const launcher=badgeLauncher(api,()=>win.toggle(),pictures);
   // Escape menu: open the editor, and put the badge back by RODEX. api.ui.menuButton is absent in an older app.

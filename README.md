@@ -1,7 +1,7 @@
 # Item Repair Hub
-By **DaggerHashimoto** · **Renewal and pre-renewal** · v2.12.0
+By **DaggerHashimoto** · **Renewal and pre-renewal** · v2.14.0
 
-Restores **iRO item effects** for 76 items, lets you change the gear you wear **live, with no restart**, and gives weapons and armor optional **manual-use skills or attack autocasts**, all inside Ragnarok Offline. No custom app build is required.
+Restores **iRO item effects** for 76 items and **cast time and Grade bonuses** for 149, adds a **Stone Enchanter** NPC for costume stones and effects, lets you change the gear you wear **live, with no restart**, and gives weapons and armor optional **manual-use skills or attack autocasts**, all inside Ragnarok Offline. No custom app build is required.
 
 Open the editor in game from the **IRH badge** beside the RODEX (mail) icon, or **Escape menu → Item Repairs**. The badge appears once you are on a map; drag it anywhere, and Escape menu → Reset Item Repairs Icon puts it back. The window uses the same look as Item Collection UI, with a gear for Window, Text and Picture sizes.
 
@@ -24,6 +24,20 @@ The editor and Live changes work in both eras, each with its own item and skill 
 
 76 items get the refine tiers, autocasts and Base Level bonuses their official iRO descriptions promise, on by default behind one Mod Settings switch, **iRO effect repairs**. The list, with what changed on each item, is in the editor under **Included repairs → iRO effect repairs** and in the release notes ([v2.7.0](RELEASE-NOTES-v2.7.0.md), [v2.9.0](RELEASE-NOTES-v2.9.0.md), [v2.12.0](RELEASE-NOTES-v2.12.0.md)). Some items move to iRO's higher refine levels, so they are weaker at low refine.
 
+## Cast time and Grade repairs (renewal)
+
+149 items get the fixed and variable cast time (FCT, VCT) and Grade bonuses their iRO descriptions promise, on by default behind their own switch, **Cast time & Grade repairs**. The **Cast & Grade** tab lists them all and can turn the gear off or on in game. Cards need Mod Settings and Apply & restart. Set bonuses are not included.
+
+## Stone Enchanter (renewal)
+
+An NPC in Prontera (164, 172) and Malangdo (`mal_in01` 24, 121) puts 418 costume stones, class stones, visual effects and footprints on the costume you wear. It is free and always succeeds (iRO gives stat stones 50%), returns a stone when you take it out or replace it, and can preview an effect for 15 seconds. It says so when the game client has no picture for an effect. Switch: Mod Settings → **Stone Enchanter NPC**.
+
+| Stone | Goes on | Socket |
+|---|---|---|
+| Upper / Middle / Lower | Costume headgear in that position | 1 / 2 / 3 |
+| Garment, Dual | Costume garment | 1, 2 |
+| Effects and footprints | Costume in the position named on the stone | 4 |
+
 ## Live changes
 
 The **Live changes** tab changes the gear you are wearing while the game runs, from an ordinary player account:
@@ -37,7 +51,7 @@ Every live script is checked against an allow-list in the editor and again by th
 
 ## Download and install
 
-Install it from **Find Mods** in the app, or download **ItemRepairHub-v2.12.0.zip** from [Releases](https://github.com/tonspri/item-repair-hub/releases). Use this asset, not GitHub's Source code ZIP, which also includes development files.
+Install it from **Find Mods** in the app, or download **ItemRepairHub-v2.14.0.zip** from [Releases](https://github.com/tonspri/item-repair-hub/releases). Use this asset, not GitHub's Source code ZIP, which also includes development files.
 
 Extract its `item-repair-hub` folder into the app's `state/mods` folder, or use the app's mod import. Enable it, **Apply & restart**, and reopen the game client. Back up an existing installation first.
 
@@ -80,7 +94,7 @@ The catalog contains **1,107 selectable player skills**, plus disabled passive/i
 
 Manual grants use bundled item scripts and can overwrite script changes from other mods. Optional autocasts run on successful normal attacks, not every attempted hit. The editor does not automatically diagnose or repair every item's intended bonuses.
 
-The package declares app >=1.7.0; v2.12.0 was checked with the official app's `mod-check` on Windows and tested in game by the author (renewal). Item definitions are from app 1.7.4 and skills from 1.7.0; exact skill parity with later app versions is not guaranteed. Linux/macOS and a full registry update cycle have not been tested.
+The package declares app >=1.7.0; v2.14.0 was checked with the official app's `mod-check` on Windows, and the real server loads it without errors. v2.12.0 was tested in game by the author (renewal); see the release notes for what is new since then and not yet played through. Item definitions are from app 1.7.4 and skills from 1.7.0; exact skill parity with later app versions is not guaranteed. Linux/macOS and a full registry update cycle have not been tested.
 
 The mod ships client skill rows only for skills the client lacks (Equip Switch, and Return To Lighthalzen's description), so stock skills keep the client's own names, descriptions and skill-tree requirements.
 
@@ -89,14 +103,14 @@ The mod ships client skill rows only for skills the client lacks (Equip Switch, 
 `mod/` contains the complete distributed mod, built by the author's build scripts. Repository documentation and tools are excluded from the ZIP.
 
 ```sh
-node tests/check-features-v2.12.0.cjs
-node tests/check-pre-renewal-v2.12.0.cjs
-node tests/check-item-hub-effects-v2.12.0.cjs
-node tests/check-item-hub-skills-v2.12.0.cjs
-node tests/check-passive-v2.12.0.cjs
-node tests/check-item-hub-export-v2.12.0.cjs
-node tests/check-item-hub-removal-v2.12.0.cjs
-node tests/check-draft-upgrade-v2.12.0.cjs
+node tests/check-features-v2.14.0.cjs
+node tests/check-pre-renewal-v2.14.0.cjs
+node tests/check-item-hub-effects-v2.14.0.cjs
+node tests/check-item-hub-skills-v2.14.0.cjs
+node tests/check-passive-v2.14.0.cjs
+node tests/check-item-hub-export-v2.14.0.cjs
+node tests/check-item-hub-removal-v2.14.0.cjs
+node tests/check-draft-upgrade-v2.14.0.cjs
 python scripts/build-release.py
 ```
 

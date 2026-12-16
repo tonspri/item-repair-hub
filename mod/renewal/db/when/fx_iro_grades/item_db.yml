@@ -1,0 +1,5590 @@
+# Item Repair Hub v2.14.0: cast-time and Grade bonuses from the iRO item text.
+Header:
+  Type: ITEM_DB
+  Version: 3
+Body:
+  # Glorious Arc Wand: Adds its missing cast time reduction.
+  - Id: 1640
+    AegisName: Krieger_Onehand_Staff1
+    Script: |
+      bonus2 bMagicAddRace,RC_DemiHuman,15;
+      bonus2 bMagicAddRace,RC_Player_Human,15;
+      .@r = getrefine();
+      bonus2 bIgnoreMdefRaceRate,RC_DemiHuman,25 + ((.@r > 5) ? 5 : 0);
+      bonus2 bIgnoreMdefRaceRate,RC_Player_Human,25 + ((.@r > 5) ? 5 : 0);
+      bonus bUnbreakableWeapon;
+      if (.@r > 8) {
+         bonus bMatkRate,5;
+         bonus bVariableCastrate,-5;
+         bonus bFixedCastrate,-5;
+      }
+  # Glorious Cure Wand: Adds its missing cast time reduction.
+  - Id: 1641
+    AegisName: Krieger_Onehand_Staff2
+    Script: |
+      bonus bHealPower,14;
+      bonus bFixedCastrate,-10;
+      bonus bUnbreakableWeapon;
+      .@r = getrefine();
+      if (.@r > 5) {
+         bonus2 bIgnoreMdefRaceRate,RC_DemiHuman,5;
+         bonus2 bIgnoreMdefRaceRate,RC_Player_Human,5;
+         bonus bHealPower,5+(min(14,.@r)-5)*2;
+      }
+      if (.@r > 8)
+         bonus5 bAutoSpellOnSkill,"AL_HEAL","AL_HEAL",10,100,1;
+      if (.@r > 9) {
+         bonus bHealPower,10;
+      }
+  # Harvester Hat: Adds its missing cast time reduction.
+  - Id: 5902
+    AegisName: Harvester_Hat_
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddMonsterDropItem,6211,100;
+      bonus2 bAddMonsterDropItem,6212,100;
+      if (.@r>=7) {
+         bonus2 bAddMonsterDropItem,6210,50;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillAtk,"GN_CARTCANNON",15;
+      }
+      bonus2 bVariableCastrate,"GN_CARTCANNON",-100;
+  # Night Sparrow Hat: Adds its missing cast time reduction.
+  - Id: 18795
+    AegisName: Night_Sparrow_Hat
+    Script: |
+      bonus bMaxSP,200;
+      bonus bFixedCastrate,-5*getskilllv("WM_LESSON");
+      bonus2 bSkillUseSP,"WM_SEVERE_RAINSTORM",10;
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",25;
+      }
+  # Aqua Bunny Band: Adds its missing cast time reduction.
+  - Id: 18887
+    AegisName: Aqua_Bunny_Band
+    Script: |
+      bonus bVit,3;
+      .@r = getrefine();
+      bonus bMatkRate,2;
+      if (.@r>11)
+         bonus bFixedCastrate,-10;
+      if (.@r>8) {
+         bonus bMatkRate,4;
+         bonus bMdef,5;
+      }
+  # Maroon Bunny Band: Adds its missing cast time reduction.
+  - Id: 18888
+    AegisName: Maroon_Bunny_Band
+    Script: |
+      bonus bInt,5;
+      bonus bLuk,5;
+      .@r = getrefine();
+      bonus2 bAddClass,Class_All,2;
+      bonus bMatkRate,2;
+      if (.@r>11)
+         bonus bFixedCastrate,-10;
+      if (.@r>8) {
+         bonus2 bAddClass,Class_All,4;
+         bonus bMatkRate,4;
+      }
+  # Golden Bunny Band: Adds its missing cast time reduction.
+  - Id: 18889
+    AegisName: Golden_Bunny_Band
+    Script: |
+      bonus bAgi,5;
+      bonus bLuk,5;
+      .@r = getrefine();
+      bonus2 bAddClass,Class_All,5;
+      if (.@r>11)
+         bonus bFixedCastrate,-10;
+      if (.@r>8) {
+         bonus2 bAddClass,Class_All,5;
+         bonus bMatkRate,5;
+      }
+  # Anti Magic Manteau: Adds its missing cast time reduction.
+  - Id: 20944
+    AegisName: Anti_Magic_Manteau
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHP,(300+(100*(.@r/2)));
+      bonus bMaxHPrate,(2*(.@r/3));
+      if (.@r >= 7) {
+         bonus bAtkRate,7;
+      }
+      if (.@r >= 9) {
+         bonus bMaxHPrate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus bVariableCastrate,-10;
+      }
+  # Thanatos Mark (Warrior) Lv.1: Adds its missing Grade D, C bonuses.
+  - Id: 313712
+    AegisName: Thanos_Melee1
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,1;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,1;
+      }
+  # Thanatos Mark (Warrior) Lv.2: Adds its missing Grade D, C bonuses.
+  - Id: 313713
+    AegisName: Thanos_Melee2
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,2;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,2;
+      }
+  # Thanatos Mark (Warrior) Lv.3: Adds its missing Grade D, C bonuses.
+  - Id: 313714
+    AegisName: Thanos_Melee3
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,3;
+      }
+  # Thanatos Mark (Shooter) Lv.1: Adds its missing Grade D, C bonuses.
+  - Id: 313715
+    AegisName: Thanos_Range1
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bCon,1;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,1;
+      }
+  # Thanatos Mark (Shooter) Lv.2: Adds its missing Grade D, C bonuses.
+  - Id: 313716
+    AegisName: Thanos_Range2
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bCon,2;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,2;
+      }
+  # Thanatos Mark (Shooter) Lv.3: Adds its missing Grade D, C bonuses.
+  - Id: 313717
+    AegisName: Thanos_Range3
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bCon,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,3;
+      }
+  # Thanatos Mark (Magic) Lv.1: Adds its missing Grade D, C bonuses.
+  - Id: 313718
+    AegisName: Thanos_Magic1
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSpl,1;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,1;
+      }
+  # Thanatos Mark (Magic) Lv.2: Adds its missing Grade D, C bonuses.
+  - Id: 313719
+    AegisName: Thanos_Magic2
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSpl,2;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,2;
+      }
+  # Thanatos Mark (Magic) Lv.3: Adds its missing Grade D, C bonuses.
+  - Id: 313720
+    AegisName: Thanos_Magic3
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSpl,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,3;
+      }
+  # Thanatos Mark (Fighter) Lv.1: Adds its missing Grade D, C bonuses.
+  - Id: 313721
+    AegisName: Thanos_Fight1
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSta,1;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,1;
+      }
+  # Thanatos Mark (Fighter) Lv.2: Adds its missing Grade D, C bonuses.
+  - Id: 313722
+    AegisName: Thanos_Fight2
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSta,2;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,2;
+      }
+  # Thanatos Mark (Fighter) Lv.3: Adds its missing Grade D, C bonuses.
+  - Id: 313723
+    AegisName: Thanos_Fight3
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSta,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,3;
+      }
+  # Biolab Capricorn Crown: Adds its missing cast time reduction.
+  - Id: 400120
+    AegisName: BioWeapon_Helm_SC
+    Script: |
+      .@r = getrefine();
+      bonus bMatk,20*(.@r/2);
+      bonus bBaseAtk,20*(.@r/2);
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+      }
+      if (.@r>=9) {
+         bonus bMatkRate,15;
+         bonus bAtkRate,15;
+      }
+      if (.@r>=11) {
+         bonus2 bAddSize,Size_All,10;
+         bonus2 bMagicAddSize,Size_All,10;
+      }
+      if (getrefine() >= 7) {
+        bonus bVariableCastrate,-10;
+      }
+  # Rekenber's Celestial Hat: Adds its missing Grade C bonuses. Not included: the Grade B area hit.
+  - Id: 400718
+    AegisName: Rekenber_Celestial_US
+    Script: |
+      bonus bAllTraitStats,3;
+      bonus bBaseAtk,20*(getrefine()/2);
+      bonus bCritical,4*(getrefine()/2);
+      bonus bCritAtkRate,10*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus bAtkRate,15;
+      }
+      if (getrefine() >= 10) {
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddRace,RC_All,15;
+      }
+      if (getrefine() >= 13) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bAtkRate,15;
+      }
+  # Disciple of Bijou: Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).
+  - Id: 400738
+    AegisName: Bijou_Hat_US
+    Script: |
+      bonus bMatkRate,5*getrefine();
+      bonus2 bAddClass,Class_All,5*getrefine();
+      bonus bBaseAtk,20*(getrefine()/2);
+      bonus bMatk,20*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bShortAtkRate,15;
+        bonus bLongAtkRate,15;
+      }
+      bonus2 bMagicAddEle,Ele_All,15;
+      if (getrefine() >= 12) {
+        bonus bFixedCast,-300;
+      }
+      if (getrefine() >= 10) {
+        bonus bVariableCastrate,-10;
+        bonus bDelayrate,-10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,10;
+        bonus bMaxSPrate,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+  # Queen Bee Jeweled Crown: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 400936
+    AegisName: Misst_J_Tiara
+    Script: |
+      bonus bSpl,6;
+      bonus bMdef,20;
+      bonus bMatk,20*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_All,2*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bVariableCastrate,-25;
+        bonus bSmatk,10;
+      }
+      if (getrefine() >= 9) {
+        bonus bMatk,60;
+        bonus bMatkRate,12;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      autobonus3 "{ bonus2 bMagicAtkEle,Ele_All,15; }",1000,15000,"PF_MEMORIZE";
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bSkillAtk,"EM_CONFLAGRATION",30;
+        bonus2 bSkillAtk,"EM_LIGHTNING_LAND",30;
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"EM_DIAMOND_STORM",30;
+        bonus2 bSkillAtk,"EM_TERRA_DRIVE",30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,3;
+        bonus2 bMagicAddRace,RC_All,2*(getrefine()/2);
+      }
+  # Robotic Valkyrie Hairband: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 400948
+    AegisName: Robotic_Valk_US
+    Script: |
+      bonus bLongAtkRate,30;
+      .@r = getrefine();
+      bonus bPow,.@r/2;
+      bonus bLongAtkRate,5*(.@r/2);
+      bonus2 bSkillAtk,"MT_TRIPLE_LASER",7*(.@r/3);
+      bonus2 bSkillAtk,"MT_SPARK_BLASTER",7*(.@r/3);
+      if (BaseClass == Job_Merchant) {
+        bonus bStr,50;
+        bonus bInt,50;
+      }
+      if (.@r >= 9) {
+        bonus bLongAtkRate,15;
+      }
+      if (.@r >= 10) {
+        bonus bBaseAtk,150;
+      }
+      if (.@r >= 11) {
+        bonus bAllTraitStats,10;
+      }
+      if (.@r >= 12) {
+        bonus2 bSkillAtk,"MT_TRIPLE_LASER",15;
+        bonus2 bSkillAtk,"MT_SPARK_BLASTER",15;
+      }
+      if (.@r >= 13) {
+        bonus bLongAtkRate,25;
+      }
+      if (.@r >= 14) {
+        bonus bDelayrate,-20;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,150;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bMaxHPrate,40;
+        bonus bMaxSPrate,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"MT_TRIPLE_LASER",40;
+        bonus2 bSkillAtk,"MT_SPARK_BLASTER",40;
+      }
+  # Future Yoyo King Hat: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 400974
+    AegisName: Great_Yoyo_US
+    Script: |
+      bonus bUnbreakableHelm;
+      bonus bAspd,10;
+      bonus2 bAddSize,Size_All,20;
+      bonus bMaxHP,50000;
+      bonus bMaxSP,5000;
+      bonus2 bExpAddRace,RC_All,50;
+      bonus bPow,1*(getrefine()/2);
+      bonus2 bAddSize,Size_All,7*(getrefine()/2);
+      bonus bAllStats,7*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 14) {
+        bonus bDelayrate,-25;
+        bonus bBaseAtk,250;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreDefRaceRate,RC_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,8;
+        bonus bAllStats,8;
+      }
+  # Boitata Cap: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 401002
+    AegisName: Boitata_Cap_US
+    Script: |
+      bonus bUnbreakableHelm;
+      bonus bPow,5;
+      bonus bCrt,5;
+      bonus bPerfectHitAddRate,20;
+      skill "AS_ENCHANTPOISON",5;
+      bonus2 bAddSize,Size_All,5*getrefine();
+      bonus bStr,5*(getrefine()/2);
+      bonus bDex,5*(getrefine()/2);
+      bonus bLuk,5*(getrefine()/2);
+      bonus bShortAtkRate,5*(getrefine()/2);
+      bonus bLongAtkRate,5*(getrefine()/2);
+      if (getrefine() >= 9) {
+        bonus bBaseAtk,50;
+        bonus bPerfectHitAddRate,30;
+      }
+      if (getrefine() >= 10) {
+        bonus bVariableCastrate,-15;
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 11) {
+        skill "GC_VENOMIMPRESS",5;
+        bonus bCritAtkRate,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bCritAtkRate,20;
+        bonus bShortAtkRate,20;
+        bonus bLongAtkRate,20;
+      }
+      if (getrefine() >= 13) {
+        bonus bCritAtkRate,30;
+        bonus bCritical,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bCrt,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPow,7;
+        bonus bCrt,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bCritAtkRate,30;
+      }
+  # Future Wolf King Hat: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 401012
+    AegisName: Great_Wolf_US
+    Script: |
+      bonus bUnbreakableHelm;
+      bonus bAspd,10;
+      bonus2 bMagicAddSize,Size_All,20;
+      if (eaclass()&EAJL_FOURTH && (BaseJob == Job_Kagerou || BaseJob == Job_Oboro)) {
+        bonus bMaxHP,50000;
+        bonus bMaxSP,5000;
+        bonus2 bExpAddRace,RC_All,50;
+      }
+      .@r = getrefine();
+      bonus bSpl,.@r/2;
+      bonus2 bMagicAddSize,Size_All,7*(.@r/2);
+      bonus bAllStats,7*(.@r/3);
+      if (.@r >= 10) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (.@r >= 11) {
+        bonus bAllTraitStats,7;
+        bonus bMatk,70;
+        bonus3 bAutoSpell,"HN_HELLS_DRIVE",10,50;
+      }
+      if (.@r >= 12) {
+        bonus bAllTraitStats,7;
+        bonus bMatk,70;
+        bonus3 bAutoSpell,"HN_METEOR_STORM_BUSTER",10,70;
+      }
+      if (.@r >= 13) {
+        bonus bAllStats,20;
+        bonus bMatk,200;
+        bonus3 bAutoSpell,"HN_JUPITEL_THUNDER_STORM",10,150;
+      }
+      if (.@r >= 14) {
+        bonus bMatk,250;
+        bonus bDelayrate,-25;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreMdefRaceRate,RC_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllStats,8;
+        bonus bAllTraitStats,8;
+      }
+  # Kiel Successor Doll: Effects wait for their refine level again; Grade D, C, B, A bonuses.
+  - Id: 401043
+    AegisName: Great_Kiel_US
+    Script: |
+      bonus bAspd,10;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bLongAtkRate,20;
+      bonus bPow,1*(getrefine()/2);
+      bonus bLongAtkRate,7*(getrefine()/2);
+      bonus bAllStats,7*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus bLongAtkRate,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+      }
+      if (getrefine() >= 11) {
+        bonus5 bAutoSpell,"ASC_BREAKER",10,70,BF_LONG|BF_WEAPON,1;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+        bonus5 bAutoSpell,"SN_SHARPSHOOTING",10,100,BF_LONG|BF_WEAPON,1;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+      }
+      if (getrefine() >= 13) {
+        bonus5 bAutoSpell,"RA_ARROWSTORM",10,150,BF_LONG|BF_WEAPON,1;
+      }
+      if (getrefine() >= 14) {
+        bonus bBaseAtk,250;
+        bonus bDelayrate,-25;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreDefRaceRate,RC_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllStats,8;
+        bonus bAllTraitStats,8;
+      }
+  # Bankrupt Headgear: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 401290
+    AegisName: Bankrupt_Headgear_US
+    Script: |
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bSkillAtk,"MC_MAMMONITE",100;
+      bonus bMaxHP,25000;
+      bonus bMaxSP,2500;
+      bonus2 bExpAddRace,RC_All,25;
+      bonus bPow,2*(getrefine()/2);
+      bonus2 bAddSize,Size_All,5*(getrefine()/2);
+      bonus bAllStats,5*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bBaseAtk,20;
+        bonus bAllTraitStats,2;
+      }
+      if (getrefine() >= 12) {
+        bonus bBaseAtk,50;
+        bonus bAllTraitStats,5;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 14) {
+        bonus bDelayrate,-20;
+        bonus bFixedCast,-200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHP,20000;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,150;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSpeedRate,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bPatk,10;
+        bonus bPow,10;
+        bonus bAllStats,10;
+      }
+  # Future Gryphon Hat: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 401307
+    AegisName: Great_Gryphon_US
+    Script: |
+      bonus bAspd,10;
+      bonus bCritAtkRate,20;
+      bonus bMaxHP,30000;
+      bonus bMaxSP,3000;
+      bonus2 bExpAddRace,RC_All,30;
+      bonus bPow,1*(getrefine()/2);
+      bonus bCritAtkRate,7*(getrefine()/2);
+      bonus bAllStats,7*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus bCritAtkRate,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+      }
+      if (getrefine() >= 11) {
+        bonus3 bAutoSpell,"SC_FATALMENACE",10,50;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+      }
+      if (getrefine() >= 12) {
+        bonus3 bAutoSpell,"RK_SONICWAVE",10,70;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+      }
+      if (getrefine() >= 13) {
+        bonus3 bAutoSpell,"GC_CROSSIMPACT",5,150;
+      }
+      if (getrefine() >= 14) {
+        bonus bBaseAtk,250;
+      }
+      if (getrefine() >= 14) {
+        bonus bDelayrate,-25;
+      }
+      if (getrefine() >= 14) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreDefRaceRate,RC_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,8;
+        bonus bAllStats,8;
+      }
+  # Eddga Follower Doll: Effects wait for their refine level again; Grade D, C, B, A bonuses.
+  - Id: 401459
+    AegisName: Future_Tiger_US
+    Script: |
+      bonus bUnbreakableHelm;
+      bonus bAspd,10;
+      bonus bPow,10;
+      bonus bMdef,5;
+      bonus2 bAddSize,Size_All,20;
+      if (BaseClass == Job_Merchant) {
+        bonus bMaxHP,50000;
+        bonus bMaxSP,5000;
+        bonus2 bExpAddRace,RC_All,50;
+      }
+      bonus bPow,1*getrefine();
+      bonus2 bAddSize,Size_All,7*getrefine();
+      bonus bAllStats,10*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bBaseAtk,70;
+        bonus bAllTraitStats,7;
+      }
+      if (getrefine() >= 11) {
+        bonus3 bAutoSpell,"GN_CARTCANNON",10,50;
+      }
+      if (getrefine() >= 12) {
+        bonus bBaseAtk,70;
+        bonus bAllTraitStats,7;
+      }
+      if (getrefine() >= 12) {
+        bonus3 bAutoSpell,"LG_EARTHDRIVE",5,70;
+      }
+      if (getrefine() >= 13) {
+        bonus bBaseAtk,200;
+        bonus bAllStats,20;
+        bonus3 bAutoSpell,"MT_MIGHTY_SMASH",10,100;
+      }
+      if (getrefine() >= 14) {
+        bonus bBaseAtk,250;
+        bonus bDelayrate,-25;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreDefRaceRate,RC_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllStats,10;
+        bonus bAllTraitStats,10;
+      }
+  # Blighted Skullcap: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 401544
+    AegisName: Blighted_Skullcap_US
+    Script: |
+      bonus bUnbreakableHelm;
+      bonus bMdef,10;
+      bonus2 bMagicAddEle,Ele_All,30;
+      .@r = getrefine();
+      bonus2 bSkillAtk,"EM_VENOM_SWAMP",12*.@r;
+      bonus2 bSkillAtk,"AG_DEADLY_PROJECTION",12*.@r;
+      bonus bAllStats,10*(.@r/3);
+      bonus4 bAutoSpellOnSkill,"AG_DEADLY_PROJECTION","AG_DEADLY_PROJECTION",5,300;
+      if (.@r >= 10) {
+        bonus2 bMagicAddEle,Ele_All,30;
+      }
+      if (.@r >= 11) {
+        bonus bSpl,30;
+        bonus2 bSkillCooldown,"EM_SUMMON_ELEMENTAL_SERPENS",-300000;
+        bonus bFixedCast,-500;
+      }
+      if (.@r >= 12) {
+        bonus bMatk,100;
+        bonus bAllTraitStats,10;
+        bonus2 bSkillCooldown,"EM_VENOM_SWAMP",-2000;
+        bonus3 bAutoSpell,"EM_VENOM_SWAMP",5,100;
+      }
+      if (.@r >= 13) {
+        bonus bMatk,100;
+        bonus bAllTraitStats,10;
+        bonus2 bSkillCooldown,"AG_DEADLY_PROJECTION",-2000;
+        bonus3 bAutoSpell,"AG_DEADLY_PROJECTION",5,100;
+      }
+      if (.@r >= 15) {
+        bonus2 bMagicAddClass,Class_All,40;
+        bonus bDelayrate,-25;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bMagicAtkEle,Ele_Poison,20;
+        bonus2 bMagicAtkEle,Ele_Dark,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",50;
+        bonus2 bSkillAtk,"AG_DEADLY_PROJECTION",50;
+      }
+  # Rabbit Family Balloon-LT: Adds its missing cast time reduction.
+  - Id: 420260
+    AegisName: RabbitFamilyBalloon_LT
+    Script: |
+      if (readparam(bVit) >= 120) {
+        bonus bDelayrate,-2;
+      }
+      bonus bPatk,2*((readparam(bSta))/18);
+      bonus bSmatk,2*((readparam(bWis))/18);
+      bonus bVariableCastrate,-2*(readparam(bVit)/18);
+      bonus bBaseAtk,8*(readparam(bVit)/18);
+      bonus bMatk,8*(readparam(bVit)/18);
+  # Violent Dragon Shadow Armor-LT: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 450357
+    AegisName: Violent_D_S_Armor_LT
+    Script: |
+      bonus bAllStats,12;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bMdef,10;
+      bonus bMatk,12*(BaseLevel/10);
+      bonus bMatkRate,4*(getrefine()/2);
+      bonus bSpl,2*(getrefine()/3);
+      bonus bCon,2*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bMagicAddEle,Ele_All,25;
+      }
+      if (getrefine() >= 13) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatkRate,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_Player_Human,-15;
+        bonus2 bMagicAddRace,RC_Player_Doram,-15;
+      }
+  # Abyss Lake Roaring Armor-LT: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 450358
+    AegisName: Abbys_L_H_Armor_LT
+    Script: |
+      bonus bAllStats,12;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bMdef,10;
+      bonus bBaseAtk,12*(BaseLevel/10);
+      bonus bAtkRate,4*(getrefine()/2);
+      bonus bPow,2*(getrefine()/3);
+      bonus bCon,2*(getrefine()/3);
+      if (getrefine() >= 13) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bAtkRate,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bAddRace,RC_Player_Human,-15;
+        bonus2 bAddRace,RC_Player_Doram,-15;
+      }
+  # Alpha Beast Armor: Adds its missing Grade D bonuses.
+  - Id: 450360
+    AegisName: Alphabeast_Armor_US
+    Script: |
+      bonus bLongAtkRate,15;
+      bonus bAspd,2;
+      bonus2 bSkillAtk,"RA_WUGSTRIKE",30*getskilllv("HT_BEASTBANE");
+      bonus2 bSkillAtk,"WH_HAWKRUSH",30*getskilllv("HT_STEELCROW");
+      bonus bDex,10*getskilllv("RA_WUGRIDER");
+      bonus bBaseAtk,50*getskilllv("RA_WUGRIDER");
+      bonus bLongAtkRate,10*getskilllv("WH_HAWKRUSH");
+      if (getrefine() >= 8) {
+        bonus bPerfectHitAddRate,30;
+        bonus bAspdRate,3;
+      }
+      if (getrefine() >= 9) {
+        bonus bNoKnockback;
+        bonus bUnbreakableArmor;
+      }
+      if (getrefine() >= 10) {
+        bonus bDef,200;
+        bonus2 bSkillAtk,"RA_WUGSTRIKE",60;
+        bonus2 bSkillAtk,"WH_HAWKRUSH",60;
+      }
+      if (getrefine() >= 11) {
+        bonus bCon,3;
+        skill "TF_DOUBLE",10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bCon,6;
+        bonus bAtkRate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"WH_HAWKBOOMERANG",200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bCon,2*(getrefine()/3);
+        bonus bPatk,3*(getrefine()/3);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddEle,Ele_All,10;
+      }
+  # Orc Ancestor Armor: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450374
+    AegisName: Orc_Ancestor_US
+    Script: |
+      bonus bAtkRate,10;
+      bonus bStr,3*(getrefine()/2);
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bLongAtkRate,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bAspdRate,10;
+        bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",30;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddSize,Size_All,8*getskilllv("IQ_FIRST_FAITH_POWER");
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bAtkRate,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPow,7;
+        bonus bPatk,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 12) {
+          bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",50;
+        }
+      }
+  # Varmundt Energy Suit: Adds its missing Grade C, B, A bonuses.
+  - Id: 450431
+    AegisName: Bar_Ab_E_Suits
+    Script: |
+      bonus bMdef,30;
+      bonus bAllTraitStats,3;
+      bonus bBaseAtk,150;
+      bonus bMatk,150;
+      bonus bBaseAtk,15*(getrefine()/2);
+      bonus bMatk,15*(getrefine()/2);
+      bonus bDef,30*(getrefine()/2);
+      bonus2 bAddRace,RC_All,3*(getrefine()/3);
+      bonus2 bMagicAddRace,RC_All,3*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bAtkRate,5;
+        bonus bMatkRate,5;
+        bonus bPatk,2;
+        bonus bSmatk,2;
+      }
+      if (getrefine() >= 9) {
+        bonus bPatk,5;
+        bonus bSmatk,5;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 13) {
+        bonus bShortAtkRate,15;
+        bonus bLongAtkRate,15;
+        bonus2 bMagicAtkEle,Ele_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,25;
+        bonus bMatk,25;
+        bonus bAtkRate,5;
+        bonus bMatkRate,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,45;
+        bonus bMatk,45;
+        bonus bAtkRate,8;
+        bonus bMatkRate,8;
+        bonus bShortAtkRate,5;
+        bonus bLongAtkRate,5;
+        bonus2 bMagicAtkEle,Ele_All,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bAtkRate,12;
+        bonus bMatkRate,12;
+        bonus bShortAtkRate,5;
+        bonus bLongAtkRate,5;
+        bonus2 bMagicAtkEle,Ele_All,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAtkRate,15;
+        bonus bMatkRate,15;
+        bonus bShortAtkRate,10;
+        bonus bLongAtkRate,10;
+        bonus2 bMagicAtkEle,Ele_All,10;
+        bonus bAllTraitStats,5;
+      }
+  # Rest in Peace: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450439
+    AegisName: Rest_In_Peace_US
+    Script: |
+      bonus2 bSubClass,Class_All,15;
+      bonus bPow,2*getrefine();
+      bonus bSpl,2*getrefine();
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bMatk,30*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddRace,RC_All,20;
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+      if (getrefine() >= 14) {
+        bonus bFixedCast,-300;
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        skill "GC_HALLUCINATIONWALK",5;
+        bonus2 bSkillCooldown,"GC_HALLUCINATIONWALK",-180000;
+      }
+  # Saint Knight Armor: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 450442
+    AegisName: Saint_Knight_US
+    Script: |
+      bonus bBaseAtk,150;
+      bonus bMatk,150;
+      bonus2 bSubClass,Class_All,20;
+      if ((eaclass()&(EAJL_THIRD|EAJL_FOURTH)) && BaseJob == Job_Crusader) {
+        skill "RK_HUNDREDSPEAR",10;
+      }
+      if ((eaclass()&(EAJL_THIRD|EAJL_FOURTH)) && BaseJob == Job_Knight) {
+        skill "LG_RAYOFGENESIS",10;
+      }
+      .@r = getrefine();
+      if (.@r >= 10) {
+        bonus4 bAutoSpellOnSkill,"RK_HUNDREDSPEAR","SU_TUNABELLY",2,300;
+        bonus4 bAutoSpellOnSkill,"LG_RAYOFGENESIS","SU_TUNABELLY",2,300;
+      }
+      if (.@r >= 11) {
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",BaseLevel/2;
+        bonus4 bAutoSpellOnSkill,"CR_HOLYCROSS","LG_RAYOFGENESIS",10,1000;
+      }
+      if (.@r >= 12) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+      }
+      if (.@r >= 13) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",BaseLevel/3;
+        bonus2 bSkillAtk,"IG_JUDGEMENT_CROSS",BaseLevel/3;
+        bonus2 bSkillAtk,"DK_HACKANDSLASHER",BaseLevel/3;
+        bonus2 bSkillAtk,"DK_STORMSLASH",BaseLevel/3;
+      }
+      if (.@r >= 14) {
+        bonus2 bAddSize,Size_All,10*(.@r/2);
+        bonus2 bMagicAddSize,Size_All,10*(.@r/2);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bVariableCastrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,15;
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-1000;
+      }
+  # Dark Apostate Armor: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 450444
+    AegisName: Dark_Acolyte_US
+    Script: |
+      bonus bBaseAtk,150;
+      bonus bMatk,150;
+      bonus2 bSubClass,Class_All,20;
+      if (BaseClass == Job_Acolyte) {
+        skill "ASC_METEORASSAULT",10;
+        skill "WL_HELLINFERNO",5;
+      }
+      .@r = getrefine();
+      if (.@r >= 10) {
+        bonus4 bAutoSpellOnSkill,"ASC_METEORASSAULT","SU_TUNABELLY",2,500;
+      }
+      if (.@r >= 11) {
+        bonus bPow,5;
+        bonus bSpl,5;
+        bonus2 bSkillAtk,"ASC_METEORASSAULT",2*BaseLevel;
+        bonus2 bSkillAtk,"WL_HELLINFERNO",2*BaseLevel;
+      }
+      if (.@r >= 12) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+      }
+      if (.@r >= 13) {
+        bonus2 bSkillAtk,"IQ_EXPOSION_BLASTER",BaseLevel/2;
+        bonus2 bSkillAtk,"CD_FRAMEN",BaseLevel/2;
+      }
+      if (.@r >= 14) {
+        bonus2 bAddSize,Size_All,10*(.@r/2);
+        bonus2 bMagicAddSize,Size_All,10*(.@r/2);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bVariableCastrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,15;
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-1000;
+      }
+  # Iron Will: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450464
+    AegisName: Iron_Will_US
+    Script: |
+      .@r = getrefine();
+      .@lv = min(BaseLevel,250);
+      bonus bStr,5*(.@r/2);
+      bonus bPow,3*(.@r/2);
+      bonus bMaxHPrate,10*(.@r/3);
+      bonus bDelayrate,-4*(.@r/3);
+      if (.@r >= 9) {
+        bonus bStr,30;
+      }
+      if (.@r >= 10) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (.@r >= 11) {
+        bonus2 bAddSize,Size_All,20;
+      }
+      if (.@r >= 12) {
+        bonus bPow,15;
+      }
+      if (.@r >= 13) {
+        bonus2 bSkillAtk,"NC_COLDSLOWER",.@lv;
+        bonus2 bSkillAtk,"NC_FLAMELAUNCHER",.@lv;
+        bonus2 bSkillAtk,"NC_SELFDESTRUCTION",.@lv;
+      }
+      if (.@r >= 14) {
+        bonus2 bSkillAtk,"NC_ARMSCANNON",.@lv/2;
+        if (BaseClass == Job_Merchant) {
+          bonus2 bAddClass,Class_All,.@lv/5;
+        }
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bAtkRate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus4 bAutoSpellOnSkill,"NC_SELFDESTRUCTION","RK_IGNITIONBREAK",5,1000;
+        bonus4 bAutoSpellOnSkill,"NC_SELFDESTRUCTION","LG_EARTHDRIVE",5,1000;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus bShortAtkRate,40;
+          bonus bLongAtkRate,40;
+        }
+      }
+  # Kiel Academy Uniform: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450468
+    AegisName: Kiel_Uniform_US
+    Script: |
+      bonus bPow,5;
+      bonus bCon,5;
+      bonus bBaseAtk,50;
+      bonus bMaxHP,30000;
+      bonus2 bExpAddRace,RC_All,50;
+      bonus bPow,1*getrefine();
+      bonus bCon,1*getrefine();
+      bonus bBaseAtk,10*getrefine();
+      bonus bStr,5*(getrefine()/2);
+      bonus bDex,5*(getrefine()/2);
+      bonus bBaseAtk,20*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bLongAtkRate,10;
+        bonus bDelayrate,-5;
+      }
+      if (getrefine() >= 12) {
+        bonus bLongAtkRate,20;
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,10;
+        bonus bLongAtkRate,30;
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreDefClassRate,Class_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bShortAtkRate,15;
+        bonus bLongAtkRate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"MT_A_MACHINE",75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus bShortAtkRate,40;
+          bonus bLongAtkRate,40;
+        }
+      }
+  # Thorn Armor: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 450516
+    AegisName: Thorn_Armor_US
+    Script: |
+      bonus bDefEle,Ele_Earth;
+      bonus bShortWeaponDamageReturn,30;
+      bonus bPatk,7*getrefine();
+      bonus bPow,1*(getrefine()/2);
+      bonus bCon,1*(getrefine()/2);
+      bonus2 bAddEle,Ele_All,7*(getrefine()/2);
+      bonus bBaseAtk,70*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus bPow,5;
+        bonus bCon,5;
+        bonus bFlee2,20;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",20;
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",30;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 13) {
+        skill "SO_STRIKING",5;
+        autobonus3 "{ bonus2 bAddEle,Ele_All,30; }",1000,20000,"SO_STRIKING";
+      }
+      if (getrefine() >= 14) {
+        bonus bLongAtkRate,25;
+        bonus2 bSkillCooldown,"TR_ROSEBLOSSOM",-400;
+        bonus2 bSkillCooldown,"BO_MAYHEMIC_THORNS",-400;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",50;
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",50;
+      }
+  # Tiara Follower Dress: Adds its missing Grade A bonuses.
+  - Id: 450526
+    AegisName: Tiara_Follower_US
+    Script: |
+      bonus bMdef,15;
+      bonus bMatk,150;
+      bonus bSpl,10;
+      bonus2 bMagicAddSize,Size_All,7*getrefine();
+      bonus bSpl,1*(getrefine()/2);
+      bonus bMatk,20*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus2 bMagicAddSize,Size_All,10;
+        bonus bDelayrate,-5;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,20;
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAddSize,Size_All,30;
+        bonus bAllStats,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        skill "AG_CRIMSON_ARROW",5;
+        bonus2 bIgnoreMdefRaceRate,RC_All,100;
+      }
+  # Doram Follower Suit: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450535
+    AegisName: Doram_Follower_US
+    Script: |
+      bonus bMdef,15;
+      bonus bBaseAtk,200;
+      bonus bMatk,200;
+      bonus bDelayrate,-10;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus2 bExpAddRace,RC_All,20;
+      bonus bMaxHPrate,5*(getrefine()/2);
+      bonus bLuk,5*(getrefine()/2);
+      bonus bDex,5*(getrefine()/2);
+      bonus bDelayrate,-4*(getrefine()/3);
+      bonus bVariableCastrate,-4*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bSkillCooldown,"SU_HISS",-50000;
+        bonus2 bSkillCooldown,"SU_CHATTERING",-50000;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,20;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"SH_HOGOGONG_STRIKE",1*(BaseLevel/2);
+        bonus2 bSkillAtk,"SH_HYUN_ROKS_BREEZE",1*(BaseLevel/2);
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"SH_CHUL_HO_SONIC_CLAW",1*(BaseLevel/4);
+        bonus2 bSkillAtk,"SH_HYUN_ROK_CANNON",1*(BaseLevel/4);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,20;
+        bonus2 bMagicAtkEle,Ele_All,20;
+      }
+  # Novice Follower Suit: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450536
+    AegisName: Novice_Follower1_US
+    Script: |
+      bonus bMdef,15;
+      bonus bBaseAtk,200;
+      bonus bAspd,10;
+      bonus bDelayrate,-10;
+      if (BaseJob == Job_SuperNovice) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+        bonus2 bExpAddRace,RC_All,20;
+      }
+      bonus bStr,7*(getrefine()/2);
+      bonus bVit,7*(getrefine()/2);
+      bonus bMaxHPrate,7*(getrefine()/2);
+      bonus2 bAddSize,Size_All,10*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus bPow,5;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,20;
+      }
+      if (getrefine() >= 11) {
+        skill "GN_CART_TORNADO",10;
+        bonus2 bSkillCooldown,"GN_CART_TORNADO",-1000;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"GN_CART_TORNADO",50;
+        bonus2 bSkillCooldown,"GN_CART_TORNADO",-1000;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"GN_CART_TORNADO",100;
+        bonus4 bAutoSpellOnSkill,"GN_CART_TORNADO","GN_CART_TORNADO",5,200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+        bonus bPow,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        skill "GN_REMODELING_CART",5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        skill "GN_CARTBOOST",1;
+        autobonus3 "{ bonus bAllStats,30; }",1000,15000,"GN_CARTBOOST";
+      }
+  # November Rain Robe: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450566
+    AegisName: November_Rain_US
+    Script: |
+      bonus bUnbreakableArmor;
+      bonus bMdef,15;
+      bonus bMaxHP,20000;
+      bonus bAllStats,20;
+      bonus2 bSkillAtk,"AG_RAIN_OF_CRYSTAL",5*(BaseLevel/10);
+      .@r = getrefine();
+      bonus2 bMagicAtkEle,Ele_Water,10*(.@r/2);
+      bonus bSpl,5*(.@r/3);
+      if (.@r >= 11) {
+        bonus2 bMagicAtkEle,Ele_Water,20;
+      }
+      if (.@r >= 12) {
+        bonus2 bSkillCooldown,"AG_RAIN_OF_CRYSTAL",-3000;
+      }
+      if (.@r >= 13) {
+        bonus4 bAutoSpellOnSkill,"AG_RAIN_OF_CRYSTAL","AG_RAIN_OF_CRYSTAL",5,200;
+      }
+      if (.@r >= 14) {
+        bonus4 bAutoSpellOnSkill,"AG_RAIN_OF_CRYSTAL","AG_FROZEN_SLASH",5,100;
+      }
+      if (.@r >= 15) {
+        bonus2 bSkillCooldown,"AG_FROZEN_SLASH",-300;
+        bonus2 bSkillAtk,"AG_FROZEN_SLASH",100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Water,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillCooldown,"AG_CRYSTAL_IMPACT",-1000;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"AG_CRYSTAL_IMPACT",50;
+      }
+  # Kage Follower Suit: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450578
+    AegisName: Kage_Follower_US
+    Script: |
+      bonus bUnbreakableArmor;
+      bonus bMdef,15;
+      bonus bMaxHPrate,30;
+      bonus bMaxSPrate,30;
+      bonus2 bExpAddRace,RC_All,30;
+      bonus bDelayrate,-15;
+      bonus bVariableCastrate,-15;
+      bonus bAspd,3;
+      bonus bStr,5*(getrefine()/2);
+      bonus bInt,5*(getrefine()/2);
+      bonus bMaxHPrate,5*(getrefine()/2);
+      bonus bPow,2*(getrefine()/3);
+      bonus bSpl,2*(getrefine()/3);
+      if (readparam(bInt) >= 110) {
+        bonus bMatk,200;
+        bonus bSpl,10;
+      }
+      bonus2 bSkillAtk,"NJ_HYOUSYOURAKU",200;
+      bonus2 bSkillAtk,"NJ_BAKUENRYU",200;
+      bonus2 bSkillAtk,"NJ_KAMAITACHI",200;
+      if (readparam(bStr) >= 110) {
+        bonus bBaseAtk,200;
+        bonus bPow,10;
+      }
+      bonus2 bSkillAtk,"NJ_HUUMA",200;
+      bonus2 bSkillAtk,"NJ_ISSEN",200;
+      bonus2 bSkillAtk,"KO_HUUMARANKA",200;
+      if (readparam(bSpl) >= 90) {
+        bonus bMatk,300;
+        bonus bSpl,15;
+      }
+      bonus2 bSkillAtk,"SS_ANTENPOU",200;
+      bonus2 bSkillAtk,"SS_SEKIENHOU",200;
+      bonus2 bSkillAtk,"SS_KINRYUUHOU",200;
+      if (readparam(bPow) >= 90) {
+        bonus bBaseAtk,300;
+        bonus bPow,15;
+      }
+      bonus2 bSkillAtk,"SS_KAGENOMAI",200;
+      bonus2 bSkillAtk,"SS_KUNAIKAITEN",200;
+      if (getrefine() >= 10) {
+        bonus2 bSkillAtk,"NJ_BAKUENRYU",1*(BaseLevel/2);
+        bonus2 bSkillAtk,"NJ_HUUMA",1*(BaseLevel/2);
+      }
+      if (getrefine() >= 11) {
+        skill "GC_HALLUCINATIONWALK",5;
+        bonus2 bSkillCooldown,"GC_HALLUCINATIONWALK",-180000;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,20;
+        bonus bSpl,20;
+      }
+      if (getrefine() >= 13) {
+        skill "AB_VITUPERATUM",5;
+        bonus2 bSkillCooldown,"AB_VITUPERATUM",-4000;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        autobonus3 "{ bonus bAllStats,60; bonus bFlee2,60; }",1000,30000,"NJ_NEN";
+      }
+  # Stormy December: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 450601
+    AegisName: Stormy_December_US
+    Script: |
+      bonus bUnbreakableArmor;
+      bonus bMdef,20;
+      bonus bMaxHP,20000;
+      bonus bAllStats,20;
+      bonus2 bMagicAtkEle,Ele_Water,20;
+      .@r = getrefine();
+      bonus2 bSkillAtk,"SS_REIKETSUHOU",10*.@r;
+      bonus2 bSkillAtk,"EM_DIAMOND_STORM",10*.@r;
+      bonus bSpl,3*(.@r/2);
+      bonus2 bSkillAtk,"HN_JACK_FROST_NOVA",20*(.@r/2);
+      if (.@r >= 11) {
+        bonus2 bMagicAtkEle,Ele_Water,30;
+      }
+      if (.@r >= 12) {
+        bonus2 bSkillCooldown,"SS_REIKETSUHOU",-500;
+        bonus4 bAutoSpellOnSkill,"SS_REIKETSUHOU","EM_DIAMOND_STORM",5,200;
+      }
+      if (.@r >= 13) {
+        bonus2 bSkillCooldown,"EM_DIAMOND_STORM",-1000;
+        bonus4 bAutoSpellOnSkill,"EM_DIAMOND_STORM","HN_JACK_FROST_NOVA",10,200;
+      }
+      if (.@r >= 14) {
+        bonus2 bSkillCooldown,"HN_JACK_FROST_NOVA",-3000;
+        bonus4 bAutoSpellOnSkill,"HN_JACK_FROST_NOVA","SS_REIKETSUHOU",10,200;
+      }
+      if (.@r >= 15) {
+        bonus2 bMagicAtkEle,Ele_Water,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Water,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bMatk,200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bSmatk,20;
+      }
+  # Heavenly Oath: Adds its missing cast time reduction.
+  - Id: 460100
+    AegisName: Pactum_Celestialis_TH
+    Script: |
+      bonus2 bSubClass,Class_Normal,10;
+      if (getrefine() >= 7) {
+        bonus bAspd,2;
+      }
+      bonus bVariableCastrate,-10;
+      if (getrefine() >= 9) {
+        bonus2 bSkillCooldown,"CD_ARBITRIUM",-700;
+      }
+  # Kitten Shield: Adds its missing Grade C, B, A bonuses.
+  - Id: 460106
+    AegisName: Kitten_Shield_US
+    Script: |
+      bonus bMaxHP,15000;
+      bonus bMaxSP,3000;
+      bonus bBaseAtk,100;
+      bonus bMatk,100;
+      if (getrefine() >= 12) {
+        bonus bFixedCastrate,-50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+  # Dark Apostate Shield: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 460111
+    AegisName: Apostate_Shield_US
+    Script: |
+      bonus bBaseAtk,100;
+      bonus bMatk,100;
+      bonus bPow,3*(getrefine()/3);
+      bonus bSpl,3*(getrefine()/3);
+      bonus bMaxHPrate,15*(getrefine()/4);
+      bonus bMaxSPrate,15*(getrefine()/4);
+      if (getrefine() >= 10) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"AB_ADORAMUS",1*(BaseLevel/2);
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"CD_PETITIO",1*(BaseLevel/5);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,12;
+        bonus bNoGemStone;
+      }
+  # Odin Grace Shield-LT: Adds its missing Grade B bonuses.
+  - Id: 460113
+    AegisName: Odin_Grace_Sheild_LT
+    Script: |
+      bonus bMatk,15*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bVariableCastrate,-15;
+      }
+      if (getrefine() >= 9) {
+        bonus bMatk,50;
+        bonus bMatkRate,7;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAtkEle,Ele_Neutral,10;
+        bonus2 bMagicAtkEle,Ele_Holy,10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillCooldown,"IG_CROSS_RAIN",-400;
+        bonus2 bSkillCooldown,"LG_RAYOFGENESIS",-1500;
+      }
+      autobonus3 "{ bonus2 bSkillAtk,\"IG_CROSS_RAIN\",30; bonus2 bSkillAtk,\"LG_RAYOFGENESIS\",50; }",1000,30000,"CR_GRANDCROSS";
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHP,5000;
+        bonus bRes,15;
+        bonus bMres,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillCooldown,"IG_CROSS_RAIN",-200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreDefRaceRate,RC_All,30;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Human,-30;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Doram,-30;
+        bonus2 bIgnoreMdefRaceRate,RC_All,30;
+        bonus2 bIgnoreMdefRaceRate,RC_Player_Human,-30;
+        bonus2 bIgnoreMdefRaceRate,RC_Player_Doram,-30;
+      }
+  # Hard Shell Shield-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 460115
+    AegisName: Hard_T_shell_LT
+    Script: |
+      skill "WL_MARSHOFABYSS",3;
+      skill "AL_DECAGI",10;
+      bonus2 bSkillCooldown,"AL_DECAGI",10000;
+      bonus bBaseAtk,10*(getrefine()/2);
+      bonus bAtkRate,2*(getrefine()/2);
+      bonus2 bSubSize,Size_All,2*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bDef,100;
+        bonus bMdef,20;
+      }
+      if (getrefine() >= 9) {
+        bonus bDelayrate,-8;
+      }
+      if (getrefine() >= 13) {
+        bonus bShortAtkRate,10;
+        bonus bLongAtkRate,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMRes,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSubEle,Ele_All,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddSize,Size_All,3*(getrefine()/4);
+      }
+  # Themis Libra-LT: Adds its missing Grade A bonuses. Not included: the Grade A "Cross Line" cooldown (no such skill).
+  - Id: 460116
+    AegisName: Themis_Balance_TH_LT
+    Script: |
+      bonus bVariableCastrate,-15;
+      bonus2 bSubClass,Class_All,15;
+      if (getrefine() >= 7) {
+        bonus bAspd,2;
+        bonus bMaxHPrate,5;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillCooldown,"LG_RAYOFGENESIS",-1000;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 11) {
+        bonus bMatkRate,20;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,5;
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-15;
+        bonus bSmatk,4;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",10;
+        bonus bSmatk,6;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+  # Dragonic Shield: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 460117
+    AegisName: Dragonic_Shield_US
+    Script: |
+      bonus bPow,5;
+      bonus bCon,5;
+      bonus bBaseAtk,50;
+      bonus bMaxHP,25000;
+      bonus2 bExpAddRace,RC_All,25;
+      bonus bPow,1*getrefine();
+      bonus bCon,1*getrefine();
+      bonus bBaseAtk,15*getrefine();
+      bonus bStr,7*(getrefine()/2);
+      bonus bDex,7*(getrefine()/2);
+      bonus bMaxHPrate,7*(getrefine()/2);
+      bonus bMaxSPrate,7*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus2 bSubClass,Class_All,20;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",75;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",75;
+      }
+      if (getrefine() >= 11) {
+        bonus bAspd,2;
+        bonus bMdef,20;
+        bonus bLongAtkRate,20;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,10;
+        bonus bLongAtkRate,30;
+        bonus bDelayrate,-10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",75;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,10;
+        bonus bNoWalkDelay;
+      }
+  # Archangel's Aegis-LT: Adds its missing Grade D bonuses.
+  - Id: 460119
+    AegisName: Arc_A_G_Shield_LT
+    Script: |
+      if (BaseLevel <= 200) {
+        bonus bMaxHP,15000;
+      }
+      bonus bAtkRate,1*getskilllv("BS_WEAPONRESEARCH");
+      bonus bMaxHP,500*getskilllv("BS_WEAPONRESEARCH");
+      bonus bBaseAtk,15*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bAspdRate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus bBaseAtk,50;
+        bonus bAtkRate,7;
+      }
+      if (getrefine() >= 11) {
+        bonus bShortAtkRate,8;
+        bonus bLongAtkRate,8;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",20;
+        bonus2 bSkillAtk,"HN_SHIELD_CHAIN_RUSH",20;
+        bonus2 bSkillAtk,"HN_MEGA_SONIC_BLOW",20;
+        bonus2 bSkillAtk,"HN_SPIRAL_PIERCE_MAX",20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillCooldown,"HN_SHIELD_CHAIN_RUSH",-100;
+        bonus2 bSkillCooldown,"HN_DOUBLEBOWLINGBASH",-200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        autobonus3 "{ skill \"MO_BODYRELOCATION\",1; }",1000,300000,"HN_BREAKINGLIMIT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreDefRaceRate,RC_All,50;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Human,-50;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Doram,-50;
+      }
+  # Legendary Stone Shield: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 460130
+    AegisName: Stone_Shield_US
+    Script: |
+      bonus bUnbreakableShield;
+      bonus bWis,5;
+      bonus bSta,5;
+      skill "LG_EARTHDRIVE",5;
+      bonus2 bSkillAtk,"LG_EARTHDRIVE",10*(BaseLevel/5);
+      .@r = getrefine();
+      bonus bWis,2*.@r;
+      bonus bSta,2*.@r;
+      bonus2 bAddSize,Size_All,5*.@r;
+      bonus bStr,5*(.@r/2);
+      bonus bVit,5*(.@r/2);
+      bonus bDef,50*(.@r/2);
+      bonus bMaxHPrate,10*(.@r/2);
+      if (.@r >= 10) {
+        bonus bMaxHPrate,25;
+        bonus bMaxSPrate,25;
+      }
+      if (.@r >= 11) {
+        bonus bStr,20;
+        bonus bVit,20;
+      }
+      if (.@r >= 12) {
+        bonus bWis,7;
+        bonus bSta,7;
+        bonus bNoGemStone;
+      }
+      if (.@r >= 13) {
+        bonus2 bSubEle,Ele_All,30;
+      }
+      if (.@r >= 14) {
+        bonus2 bSkillAtk,"LG_EARTHDRIVE",100;
+        bonus2 bSkillCooldown,"LG_EARTHDRIVE",-2500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus3 bAddEffWhenHit,Eff_Stone,5000,ATF_WEAPON|ATF_SHORT;
+        bonus3 bAddEffWhenHit,Eff_Stone,5000,ATF_MAGIC;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSubEle,Ele_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,10;
+      }
+  # Thundershell Ward: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 460136
+    AegisName: Wind_Insect_Shield_US
+    Script: |
+      bonus bAspd,10;
+      skill "MG_LIGHTNINGBOLT",10;
+      if (BaseLevel < 100) {
+        bonus bBaseAtk,-200;
+        bonus bMatk,-200;
+        bonus2 bSubSize,Size_Medium,-50;
+      }
+      .@lv = min(BaseLevel,250);
+      bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",10*.@lv;
+      bonus2 bSkillAtk,"WZ_VERMILION",10*.@lv;
+      .@r = getrefine();
+      bonus bSpl,.@r;
+      bonus2 bMagicAddClass,Class_All,7*.@r;
+      bonus bWis,3*(.@r/2);
+      bonus bSta,3*(.@r/2);
+      bonus bMaxHPrate,15*(.@r/2);
+      if (.@r >= 10) {
+        bonus bAllStats,15;
+      }
+      if (.@r >= 11) {
+        bonus bInt,25;
+        bonus bDex,25;
+      }
+      if (.@r >= 12) {
+        bonus5 bAutoSpell,"MG_LIGHTNINGBOLT",10,200,BF_SHORT|BF_WEAPON|BF_NORMAL,1;
+        bonus5 bAutoSpell,"WZ_VERMILION",10,200,BF_SHORT|BF_WEAPON|BF_NORMAL,1;
+      }
+      if (.@r >= 13) {
+        bonus2 bMagicAddClass,Class_All,25;
+      }
+      if (.@r >= 14) {
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",50;
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSpl,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bIgnoreMdefRaceRate,RC_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",60;
+        bonus2 bSkillAtk,"WZ_VERMILION",60;
+      }
+  # Trap Follower Shield: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 460138
+    AegisName: Trap_Follower_US
+    Script: |
+      bonus bUnbreakableShield;
+      bonus bBaseAtk,50;
+      bonus bPow,5;
+      bonus bCon,5;
+      bonus bMaxHPrate,30;
+      skill "HLIF_AVOID",5;
+      bonus bPow,1*getrefine();
+      bonus bCon,1*getrefine();
+      bonus bBaseAtk,15*getrefine();
+      bonus bStr,7*(getrefine()/2);
+      bonus bDex,7*(getrefine()/2);
+      bonus bMaxHPrate,7*(getrefine()/2);
+      bonus bMaxSPrate,7*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bAtkRate,15;
+        bonus2 bSubClass,Class_All,20;
+      }
+      bonus2 bSkillAtk,"WH_SOLIDTRAP",50;
+      bonus2 bSkillAtk,"WH_FLAMETRAP",50;
+      bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",50;
+      bonus2 bSkillAtk,"WH_SWIFTTRAP",50;
+      if (getrefine() >= 12) {
+        bonus bAspd,2;
+        bonus bMdef,20;
+        bonus bAtkRate,25;
+      }
+      if (getrefine() >= 13) {
+        bonus bAtkRate,35;
+        bonus bAllStats,10;
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 14) {
+        bonus bAtkRate,40;
+        bonus bAllTraitStats,10;
+        bonus2 bSubSize,Size_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bSkillCooldown,"WH_SOLIDTRAP",-1500;
+        bonus2 bSkillCooldown,"WH_FLAMETRAP",-1500;
+        bonus2 bSkillCooldown,"WH_DEEPBLINDTRAP",-1500;
+        bonus2 bSkillCooldown,"WH_SWIFTTRAP",-1500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"WH_SOLIDTRAP",70;
+        bonus2 bSkillAtk,"WH_FLAMETRAP",70;
+        bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",70;
+        bonus2 bSkillAtk,"WH_SWIFTTRAP",70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,5;
+        bonus bNoWalkDelay;
+      }
+  # Biolab Shield: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 460146
+    AegisName: Biolab_Shield_US
+    Script: |
+      bonus bUnbreakableShield;
+      bonus bMdef,20;
+      bonus bAllTraitStats,7;
+      bonus bAspd,1;
+      bonus bDelayrate,-10;
+      bonus2 bSubSize,Size_All,15;
+      bonus bMaxHPrate,5*(getrefine()/2);
+      bonus bMaxSPrate,5*(getrefine()/2);
+      bonus bAllTraitStats,2*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bAllStats,20;
+      }
+      if (getrefine() >= 12) {
+        bonus bDelayrate,-15;
+      }
+      bonus2 bSubSize,Size_All,15;
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,10;
+        bonus bMaxSPrate,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-500;
+      }
+  # Enhanced Archangel's Shield: Adds its missing Grade D, A bonuses.
+  - Id: 460153
+    AegisName: Arc_A_G_Shield_Upd
+    Script: |
+      bonus bAtkRate,1*getskilllv("BS_WEAPONRESEARCH");
+      bonus bMaxHP,500*getskilllv("BS_WEAPONRESEARCH");
+      bonus bBaseAtk,10*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 9) {
+        bonus bBaseAtk,40;
+        bonus bAtkRate,5;
+      }
+      if (getrefine() >= 11) {
+        bonus bShortAtkRate,8;
+        bonus bLongAtkRate,8;
+      }
+      if (getrefine() >= 12) {
+        skill "SR_TIGERCANNON",10;
+        bonus2 bSkillCooldown,"SR_TIGERCANNON",-1500;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",20;
+        bonus2 bSkillAtk,"HN_SHIELD_CHAIN_RUSH",20;
+        bonus2 bSkillAtk,"HN_MEGA_SONIC_BLOW",20;
+        bonus2 bSkillAtk,"HN_SPIRAL_PIERCE_MAX",20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillCooldown,"HN_SHIELD_CHAIN_RUSH",-100;
+        bonus2 bSkillCooldown,"HN_DOUBLEBOWLINGBASH",-200;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreDefRaceRate,RC_All,30;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Human,-30;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Doram,-30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bIgnoreDefRaceRate,RC_All,20;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Human,-20;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Doram,-20;
+      }
+  # Enhanced God-Devouring Demonic Shield: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 460167
+    AegisName: GEMS_DarkBlood_UPD
+    Script: |
+      bonus bMdef,10;
+      bonus bAspd,2;
+      bonus bAtkRate,10;
+      bonus bMatkRate,10;
+      bonus2 bSubSize,Size_All,2*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bAspdRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus bDelayrate,-5;
+      }
+      if (getrefine() >= 11) {
+        bonus bShortAtkRate,8;
+        bonus bLongAtkRate,8;
+        bonus2 bMagicAtkEle,Ele_All,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bDef,50;
+        bonus bMdef,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,2;
+        bonus bSpl,2;
+        bonus bCon,2;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,8;
+        bonus2 bMagicAddRace,RC_All,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bIgnoreDefRaceRate,RC_All,40;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Human,-40;
+        bonus2 bIgnoreDefRaceRate,RC_Player_Doram,-40;
+        bonus2 bIgnoreMdefRaceRate,RC_All,40;
+        bonus2 bIgnoreMdefRaceRate,RC_Player_Human,-40;
+        bonus2 bIgnoreMdefRaceRate,RC_Player_Doram,-40;
+      }
+  # Venom Shield: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 460185
+    AegisName: Venom_Shield_US
+    Script: |
+      bonus bUnbreakableShield;
+      bonus bMdef,10;
+      bonus bAspd,15;
+      bonus2 bMagicAtkEle,Ele_Poison,5*(BaseLevel/10);
+      bonus2 bMagicAtkEle,Ele_Dark,5*(BaseLevel/10);
+      bonus bSpl,2*getrefine();
+      bonus2 bMagicAddEle,Ele_All,10*getrefine();
+      bonus bMaxHPrate,30*(getrefine()/2);
+      bonus bSmatk,5*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus bAllTraitStats,10;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAtkEle,Ele_Poison,25;
+        bonus2 bMagicAtkEle,Ele_Dark,25;
+        bonus3 bAutoSpell,"SO_CLOUD_KILL",5,150;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAtkEle,Ele_Poison,25;
+        bonus2 bMagicAtkEle,Ele_Dark,25;
+        bonus3 bAutoSpell,"SO_POISON_BUSTER",5,150;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",25;
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",25;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bMagicAddSize,Size_All,25;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bMagicAddClass,Class_All,40;
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",25;
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreDefRaceRate,RC_All,40;
+        bonus2 bIgnoreMdefRaceRate,RC_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"SO_POISON_BUSTER",50*(BaseLevel/20);
+        bonus2 bSkillAtk,"SO_CLOUD_KILL",50*(BaseLevel/20);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        skill "CR_FULLPROTECTION",2;
+      }
+  # Ancient Knight Shoes: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470340
+    AegisName: Knight_Shoes_US
+    Script: |
+      bonus bMdef,10;
+      bonus bPow,3*(getrefine()/2);
+      bonus bMaxHPrate,5*(getrefine()/3);
+      bonus bDelayrate,-3*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,12;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,25;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
+        bonus2 bSkillAtk,"RK_WINDCUTTER",100;
+      }
+      bonus2 bSkillCooldown,"RK_HUNDREDSPEAR",-2000;
+      bonus2 bSkillCooldown,"RK_WINDCUTTER",-2000;
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bAllTraitStats,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bMaxHPrate,50;
+      }
+  # Corruption Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470343
+    AegisName: Corruption_Boots_US
+    Script: |
+      bonus2 bMagicAtkEle,Ele_All,20;
+      bonus bInt,3*(getrefine()/2);
+      bonus bMatk,30*(getrefine()/2);
+      bonus bSpl,3*(getrefine()/3);
+      bonus bCon,3*(getrefine()/3);
+      bonus bSmatk,3*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,15;
+        bonus bFixedCast,-500;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAtkEle,Ele_All,30;
+      }
+      if (getrefine() >= 13) {
+        bonus bMatk,250;
+        bonus bSpl,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatkRate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddClass,Class_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bSpl,8*(getrefine()/2);
+      }
+  # Legendary Dragon Shoes: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470345
+    AegisName: Dragon_Shoes_US
+    Script: |
+      bonus2 bSubEle,Ele_All,15;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bMatk,30*(getrefine()/2);
+      bonus bPow,2*(getrefine()/2);
+      bonus bSpl,2*(getrefine()/2);
+      bonus2 bAddSize,Size_All,10*(getrefine()/3);
+      bonus2 bMagicAddSize,Size_All,10*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bBaseAtk,120;
+        bonus bMatk,120;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,30;
+        bonus2 bMagicAddEle,Ele_All,30;
+      }
+      if (getrefine() >= 13) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+        bonus bPatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 13) {
+          bonus bFixedCast,-1000;
+        }
+      }
+  # Dark Chaser Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470349
+    AegisName: Dark_Chaser_US
+    Script: |
+      bonus2 bMagicAtkEle,Ele_All,15;
+      .@r = getrefine();
+      bonus bSpl,.@r/2;
+      bonus bMatk,30*(.@r/2);
+      bonus2 bMagicAtkEle,Ele_All,10*(.@r/3);
+      if (.@r >= 8) {
+        bonus2 bMagicAtkEle,Ele_All,15;
+      }
+      if (.@r >= 9) {
+        bonus5 bAutoSpell,"AB_JUDEX",7,100,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,1;
+        bonus5 bAutoSpell,"LG_RAYOFGENESIS",7,100,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,1;
+      }
+      if (.@r >= 10) {
+        bonus5 bAutoSpell,"ABC_FROM_THE_ABYSS",4,100,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,0;
+      }
+      if (.@r >= 11) {
+        bonus5 bAutoSpell,"WL_TETRAVORTEX",10,100,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,1;
+        bonus5 bAutoSpell,"WL_SUMMONFB",1,300,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,0;
+        bonus5 bAutoSpell,"WL_SUMMONBL",1,300,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,0;
+        bonus5 bAutoSpell,"WL_SUMMONWB",1,300,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,0;
+        bonus5 bAutoSpell,"WL_SUMMONSTONE",1,300,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,0;
+      }
+      if (.@r >= 12) {
+        bonus bMatk,200;
+        bonus bSpl,10;
+        bonus bAspd,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreMdefClassRate,Class_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bSpl,5;
+        skill "WL_RECOGNIZEDSPELL",1;
+      }
+  # Ancient Royal Guard Greaves: Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).
+  - Id: 470352
+    AegisName: Ancient_Royal_US
+    Script: |
+      bonus bMdef,10;
+      bonus bSpl,3*(getrefine()/2);
+      bonus bPow,3*(getrefine()/2);
+      bonus bMaxHPrate,4*(getrefine()/3);
+      bonus bDelayrate,-3*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus bAtkRate,10;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bSpeedRate,25;
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillCooldown,"LG_RAYOFGENESIS",-2000;
+        bonus2 bSkillCooldown,"LG_EARTHDRIVE",-2000;
+        bonus2 bVariableCastrate,"LG_RAYOFGENESIS",-100;
+        bonus2 bVariableCastrate,"LG_EARTHDRIVE",-100;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",100;
+        bonus2 bSkillAtk,"LG_EARTHDRIVE",100;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",1*(BaseLevel/2);
+        bonus2 bSkillAtk,"LG_EARTHDRIVE",1*(BaseLevel/2);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-700;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bSubClass,Class_Normal,20;
+        bonus2 bSubClass,Class_Boss,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bAllTraitStats,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Applause Sandals-LT: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470354
+    AegisName: Applause_Sandal_LT
+    Script: |
+      bonus bAllStats,5;
+      bonus bBaseAtk,50;
+      bonus bMatk,50;
+      bonus bDelayrate,-2*(getrefine()/2);
+      bonus bAspdRate,3*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (getrefine() >= 9) {
+        bonus bFixedCast,-500;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddRace,RC_All,12;
+        bonus2 bMagicAddRace,RC_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bSpl,3;
+        bonus bCon,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddEle,Ele_All,12;
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddClass,Class_All,12;
+        bonus2 bMagicAddClass,Class_All,12;
+      }
+  # Pantheon Boots: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470355
+    AegisName: Olympian_Boots_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus2 bSubClass,Class_All,15;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bMatk,30*(getrefine()/2);
+      bonus bPow,2*(getrefine()/2);
+      bonus bSpl,2*(getrefine()/2);
+      bonus2 bAddSize,Size_All,10*(getrefine()/3);
+      bonus2 bMagicAddSize,Size_All,10*(getrefine()/3);
+      bonus2 bSubClass,Class_All,15;
+      if (getrefine() >= 12) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddEle,Ele_All,30;
+        bonus2 bMagicAddEle,Ele_All,30;
+      }
+      if (getrefine() >= 14) {
+        bonus bDelayrate,-20;
+        bonus bPow,20;
+        bonus bSpl,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,20;
+        bonus bPatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          autobonus "{ bonus bStr,175; bonus bInt,175; bonus bDex,175; bonus bLuk,175; }",50,10000,BF_WEAPON|BF_MAGIC;
+        }
+      }
+  # Flush Sandals: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470362
+    AegisName: Flush_Sandals_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bBaseAtk,200;
+      bonus bPow,3;
+      bonus bPow,1*getrefine();
+      bonus bMaxHPrate,15*(getrefine()/3);
+      bonus bMaxSPrate,15*(getrefine()/3);
+      bonus2 bSubEle,Ele_All,5;
+      if (getrefine() >= 10) {
+        bonus bDelayrate,-20;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddClass,Class_All,20;
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      if (getrefine() >= 12) {
+        if (BaseClass == Job_Merchant) {
+          bonus bStr,30;
+          bonus bInt,30;
+          bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",150;
+          bonus2 bSkillAtk,"WS_CARTTERMINATION",150;
+        }
+        if (BaseClass == Job_Thief) {
+          bonus bStr,30;
+          bonus bDex,30;
+          bonus2 bSkillAtk,"ASC_BREAKER",150;
+          bonus2 bSkillAtk,"RG_BACKSTAP",150;
+        }
+      }
+      if (getrefine() >= 13) {
+        bonus bAllTraitStats,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,7;
+      }
+  # Muqaddas Shoes: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470363
+    AegisName: Mocadas_Boots_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bBaseAtk,200;
+      bonus bMatk,200;
+      bonus bPow,1*getrefine();
+      bonus bSpl,1*getrefine();
+      bonus bMaxHPrate,15*(getrefine()/3);
+      bonus bMaxSPrate,15*(getrefine()/3);
+      bonus2 bSubEle,Ele_All,5;
+      if (getrefine() >= 10) {
+        bonus bDelayrate,-20;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddClass,Class_All,20;
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllTraitStats,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,7;
+      }
+  # Ancient Sky Emperor Shoes: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470372
+    AegisName: Ancient_Sky_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bPow,5;
+      bonus bDelayrate,-10;
+      bonus bAllStats,7;
+      bonus bAllTraitStats,7;
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,30;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillAtk,"SJ_SOLARBURST",50;
+        bonus2 bSkillAtk,"SJ_FALLINGSTAR",50;
+        bonus2 bSkillAtk,"SJ_FULLMOONKICK",50;
+      }
+      if (getrefine() >= 14) {
+        bonus bAllStats,25;
+        bonus bMaxHPrate,25;
+        bonus2 bSkillCooldown,"SKE_STAR_CANNON",-3500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillCooldown,"SKE_TWINKLING_GALAXY",-5000;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 15) {
+          bonus bAllTraitStats,20;
+          bonus2 bAddClass,Class_Normal,20;
+          bonus2 bAddClass,Class_Boss,20;
+          bonus2 bMagicAddClass,Class_Normal,20;
+          bonus2 bMagicAddClass,Class_Boss,20;
+        }
+      }
+  # Poison Shoes: Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).
+  - Id: 470382
+    AegisName: Poison_Shoes_US
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus2 bAddSize,Size_All,30;
+      bonus2 bMagicAddSize,Size_All,30;
+      if (BaseClass == Job_Acolyte || BaseClass == Job_Thief) {
+        bonus bPow,10;
+        bonus bSpl,10;
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+      }
+      bonus2 bSkillAtk,"ASC_METEORASSAULT",2*BaseLevel;
+      bonus bAllStats,getrefine();
+      bonus bAllTraitStats,getrefine();
+      bonus bStr,10*(getrefine()/2);
+      bonus bInt,10*(getrefine()/2);
+      if (getrefine() >= 10) {
+        skill "SO_POISON_BUSTER",5;
+        skill "SO_CLOUD_KILL",5;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bVariableCastrate,"ASC_METEORASSAULT",-100;
+        bonus2 bSkillCooldown,"ASC_METEORASSAULT",-500;
+      }
+      if (getrefine() >= 12) {
+        bonus bDelayrate,-15;
+        bonus bAllStats,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAtkEle,Ele_Poison,100;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bAddSize,Size_All,30;
+        bonus2 bMagicAddSize,Size_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,4;
+        bonus bSpl,4;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,12;
+      }
+  # Last Performer: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470404
+    AegisName: Last_Performer_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bMdef,20;
+      bonus bBaseAtk,200;
+      bonus bMaxHPrate,20;
+      bonus2 bSubClass,Class_All,20;
+      bonus2 bAddSize,Size_All,20;
+      bonus2 bAddSize,Size_All,5*getrefine();
+      bonus bAspdRate,3*getrefine();
+      bonus bPow,3*(getrefine()/2);
+      bonus bCon,3*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bMaxHPrate,20;
+        bonus2 bSkillCooldown,"WM_SEVERE_RAINSTORM",-5000;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",20;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",30;
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",30;
+      }
+      if (getrefine() >= 14) {
+        skill "MG_ENERGYCOAT",1;
+        bonus2 bSkillCooldown,"TR_RHYTHMSHOOTING",-300;
+        bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",40;
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-500;
+      }
+  # Cycle Follower Greaves: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 470414
+    AegisName: Circul_Follower_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bMdef,15;
+      if (readparam(bStr) >= 110) {
+        bonus2 bAddSize,Size_All,20;
+        bonus bPow,12;
+      }
+      if (readparam(bInt) >= 110) {
+        bonus2 bMagicAddSize,Size_All,20;
+        bonus bSpl,12;
+      }
+      if (readparam(bDex) >= 110) {
+        bonus bLongAtkRate,20;
+        bonus bCon,12;
+      }
+      if (readparam(bLuk) >= 110) {
+        bonus bCritAtkRate,20;
+        bonus bCrt,12;
+      }
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bMaxHPrate,15*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,25;
+        bonus2 bMagicAddSize,Size_All,25;
+      }
+      if (getrefine() >= 11) {
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        autobonus "{ bonus bPow,25; bonus bSpl,25; bonus bCon,25; }",50,10000,BF_WEAPON|BF_MAGIC;
+      }
+      if (getrefine() >= 14) {
+        bonus bAllTraitStats,10;
+        bonus2 bAddClass,Class_Boss,30;
+        bonus2 bMagicAddClass,Class_Boss,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,70;
+        bonus bMatk,70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bAspd,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus2 bAddClass,Class_Normal,30;
+          bonus2 bMagicAddClass,Class_Normal,30;
+        }
+      }
+  # Fierce Boots: Adds its missing Grade D, C, B, A bonuses (with cast time). Not included: the buff listed under Grade A (unclear if it is part of it).
+  - Id: 470417
+    AegisName: Fierce_Kick_Boots
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,10;
+      bonus bDelayrate,-15;
+      bonus bFixedCast,-500;
+      bonus bSpeedRate,25;
+      bonus bVariableCastrate,-10*(getrefine()/2);
+      bonus bPatk,2*(getrefine()/3);
+      bonus bSmatk,2*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bPatk,5;
+        bonus bSmatk,5;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreDefClassRate,Class_All,50;
+        bonus2 bIgnoreMdefClassRate,Class_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,2;
+        bonus bSmatk,2;
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bIgnoreResRaceRate,RC_All,12;
+        bonus2 bIgnoreResRaceRate,RC_Player_Human,-12;
+        bonus2 bIgnoreResRaceRate,RC_Player_Doram,-12;
+        bonus2 bIgnoreMResRaceRate,RC_All,12;
+        bonus2 bIgnoreMResRaceRate,RC_Player_Human,-12;
+        bonus2 bIgnoreMResRaceRate,RC_Player_Doram,-12;
+      }
+  # Grand Arcanist Boots: Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).
+  - Id: 470426
+    AegisName: Grand_Arcanist_US
+    Script: |
+      bonus bMdef,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bSpl,3*(getrefine()/2);
+      bonus bCon,3*(getrefine()/2);
+      if (getrefine() >= 9) {
+        bonus2 bMagicAddSize,Size_All,10;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bSpeedRate,25;
+        bonus bSpl,7;
+        bonus bCon,7;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",50;
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",50;
+        bonus2 bSkillCooldown,"AG_SOUL_VC_STRIKE",-700;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bVariableCastrate,"WL_CHAINLIGHTNING",-100;
+        bonus2 bVariableCastrate,"AG_SOUL_VC_STRIKE",-100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bAllTraitStats,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-700;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",100;
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",100;
+      }
+  # Heretic Acolyte Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470443
+    AegisName: Stray_Acolyte_US
+    Script: |
+      bonus bMdef,10;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bBaseAtk,70*(BaseLevel/20);
+      bonus bMatk,70*(BaseLevel/20);
+      bonus2 bSkillAtk,"AB_ADORAMUS",30*(getrefine()/2);
+      bonus2 bSkillAtk,"SR_TIGERCANNON",30*(getrefine()/2);
+      bonus bPow,5*(getrefine()/3);
+      bonus bSpl,5*(getrefine()/3);
+      bonus bWis,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"SR_TIGERCANNON",-3000;
+        bonus2 bSkillCooldown,"AB_ADORAMUS",-2500;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"AB_ADORAMUS",70;
+        bonus2 bSkillAtk,"SR_TIGERCANNON",70;
+        skill "MG_ENERGYCOAT",1;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"CD_FRAMEN",70;
+        bonus2 bSkillAtk,"IQ_EXPOSION_BLASTER",70;
+        bonus bFixedCast,-1000;
+      }
+      if (getrefine() >= 14) {
+        bonus bSpl,20;
+        bonus bPow,20;
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddEle,Ele_All,50;
+        bonus2 bMagicAddEle,Ele_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        if (Class == Job_Cardinal) {
+          skill "IQ_EXPOSION_BLASTER",5;
+        }
+        if (Class == Job_Inquisitor) {
+          skill "CD_FRAMEN",5;
+        }
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,25; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoGemStone;
+      }
+  # Heretic Swordman Boots: Adds its missing cast time reduction; Grade D, C, B, A bonuses.
+  - Id: 470451
+    AegisName: Stray_Swordman_US
+    Script: |
+      bonus bMdef,10;
+      bonus bUnbreakableShoes;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bBaseAtk,70*(BaseLevel/20);
+      bonus bMatk,70*(BaseLevel/20);
+      bonus2 bSkillAtk,"LG_RAYOFGENESIS",30*(getrefine()/2);
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",30*(getrefine()/2);
+      bonus bPow,5*(getrefine()/3);
+      bonus bSpl,5*(getrefine()/3);
+      bonus bWis,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"LG_RAYOFGENESIS",-2000;
+        bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-2000;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",70;
+        bonus2 bSkillAtk,"RK_IGNITIONBREAK",70;
+        skill "MG_ENERGYCOAT",1;
+      }
+      if (getrefine() >= 14) {
+        bonus bPow,20;
+        bonus bSpl,20;
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddEle,Ele_All,50;
+        bonus2 bMagicAddEle,Ele_All,50;
+      }
+      if (getrefine() >= 13) {
+        bonus bFixedCast,-1000;
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",70;
+        bonus2 bSkillAtk,"DK_HACKANDSLASHER",70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        if (Class == Job_Imperial_Guard) {
+          skill "DK_HACKANDSLASHER",10;
+        }
+        if (Class == Job_Dragon_Knight) {
+          skill "IG_CROSS_RAIN",10;
+        }
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,25; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Wandering Thief Shoes: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470457
+    AegisName: Stray_Thief_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bMdef,10;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bBaseAtk,70*(BaseLevel/20);
+      bonus bMatk,70*(BaseLevel/20);
+      bonus2 bMagicAtkEle,Ele_All,30*(getrefine()/2);
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",30*(getrefine()/2);
+      bonus bPow,5*(getrefine()/3);
+      bonus bSpl,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bSpl,20;
+        bonus2 bSkillCooldown,"GC_CROSSIMPACT",-300;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAtkEle,Ele_All,60;
+        bonus2 bSkillAtk,"GC_CROSSIMPACT",60;
+        skill "MG_ENERGYCOAT",1;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"ABC_ABYSS_SQUARE",60;
+        bonus2 bSkillAtk,"SHC_SAVAGE_IMPACT",60;
+        bonus bFixedCast,-1000;
+      }
+      if (getrefine() >= 14) {
+        bonus bPow,20;
+        bonus bSpl,20;
+        bonus bDelayrate,-30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        if (Class == Job_Abyss_Chaser) {
+          skill "GC_CROSSIMPACT",5;
+        }
+        if (Class == Job_Shadow_Cross) {
+          skill "ABC_ABYSS_SQUARE",5;
+        }
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,25; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Heretic Merchant Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470461
+    AegisName: Stray_Merchant_US
+    Script: |
+      bonus bMdef,10;
+      bonus bUnbreakableShoes;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bBaseAtk,70*(BaseLevel/20);
+      bonus bMatk,70*(BaseLevel/20);
+      bonus2 bSkillAtk,"NC_ARMSCANNON",30*(getrefine()/2);
+      bonus2 bSkillAtk,"GN_CARTCANNON",30*(getrefine()/2);
+      bonus bPow,5*(getrefine()/3);
+      bonus bCon,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus2 bSkillAtk,"NC_ARMSCANNON",100;
+        bonus2 bSkillAtk,"GN_CARTCANNON",100;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"NC_ARMSCANNON",70;
+        bonus2 bSkillAtk,"GN_CARTCANNON",70;
+        skill "MG_ENERGYCOAT",1;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"MT_TRIPLE_LASER",70;
+        bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",70;
+        bonus bFixedCast,-1000;
+      }
+      if (getrefine() >= 14) {
+        bonus bPow,20;
+        bonus bCon,20;
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddEle,Ele_All,50;
+        bonus2 bMagicAddEle,Ele_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        if (Class == Job_Biolo) {
+          skill "MT_MIGHTY_SMASH",5;
+        }
+        if (Class == Job_Meister) {
+          skill "BO_EXPLOSIVE_POWDER",5;
+        }
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,25; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Heretic Taekwon Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470467
+    AegisName: Stray_Taekwon_US
+    Script: |
+      bonus bMdef,10;
+      bonus bUnbreakableShoes;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bBaseAtk,50*(BaseLevel/20);
+      bonus bMatk,50*(BaseLevel/20);
+      bonus bPow,5*(getrefine()/3);
+      bonus bSpl,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bVariableCastrate,-30;
+      }
+      skill "MG_ENERGYCOAT",1;
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"SKE_DAWN_BREAK",70;
+        bonus2 bSkillAtk,"SKE_STAR_CANNON",70;
+        bonus2 bSkillAtk,"SOA_TALISMAN_OF_FOUR_BEARING_GOD",70;
+        bonus2 bSkillAtk,"SOA_EXORCISM_OF_MALICIOUS_SOUL",70;
+      }
+      bonus bFixedCast,-1000;
+      if (getrefine() >= 14) {
+        bonus bPow,20;
+        bonus bSpl,20;
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddEle,Ele_All,50;
+        bonus2 bMagicAddEle,Ele_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        skill "AL_INCAGI",10;
+        skill "AL_BLESSING",10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,25; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Heretic Mage Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470468
+    AegisName: Stray_Mage_US
+    Script: |
+      bonus bMdef,30;
+      bonus bUnbreakableShoes;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bMatk,100*(BaseLevel/20);
+      bonus2 bSkillAtk,"WL_COMET",30*(getrefine()/2);
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",30*(getrefine()/2);
+      bonus bSpl,5*(getrefine()/3);
+      bonus bCon,5*(getrefine()/3);
+      bonus bWis,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"WL_COMET",-19000;
+        bonus2 bSkillCooldown,"SO_PSYCHIC_WAVE",-4500;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"WL_COMET",60;
+        bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",60;
+        skill "PR_KYRIE",10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"AG_ALL_BLOOM",60;
+        bonus2 bSkillAtk,"EM_CONFLAGRATION",60;
+        bonus bFixedCast,-1000;
+      }
+      if (getrefine() >= 14) {
+        bonus bSpl,20;
+        bonus bCon,20;
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bMagicAddEle,Ele_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        if (Class == Job_Elemental_Master) {
+          skill "AG_RAIN_OF_CRYSTAL",5;
+        }
+        if (Class == Job_Arch_Mage) {
+          skill "EM_DIAMOND_STORM",5;
+        }
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bInt,120; bonus bSpeedRate,25; }",1000,15000,"MG_ENERGYCOAT";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoGemStone;
+      }
+  # Heretic Ninja Boots: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 470470
+    AegisName: Stray_Ninja_US
+    Script: |
+      bonus bMdef,10;
+      bonus bUnbreakableShoes;
+      bonus bAllStats,15;
+      bonus bAllTraitStats,15;
+      bonus bBaseAtk,60*(BaseLevel/20);
+      bonus bMatk,60*(BaseLevel/20);
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bPow,5*(getrefine()/3);
+      bonus bSpl,5*(getrefine()/3);
+      bonus bCon,5*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bPow,15;
+        bonus bSpl,15;
+        bonus2 bSkillCooldown,"SS_SHINKIROU",-3000;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAtkEle,Ele_All,40;
+        bonus2 bSkillAtk,"SS_KAGEGISSEN",40;
+        bonus2 bSkillAtk,"SS_KUNAIKUSSETSU",40;
+        bonus2 bSkillAtk,"SS_FUUMAKOUCHIKU",40;
+        skill "MG_ENERGYCOAT",1;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"SS_KAGENOMAI",100;
+        bonus2 bSkillAtk,"SS_KUNAIKAITEN",100;
+        bonus2 bSkillAtk,"SS_FUUMASHOUAKU",100;
+        bonus2 bSkillAtk,"SS_REIKETSUHOU",200;
+        bonus2 bSkillAtk,"SS_SEKIENHOU",200;
+        bonus2 bSkillAtk,"SS_ANTENPOU",200;
+        bonus bFixedCast,-1000;
+      }
+      if (getrefine() >= 14) {
+        bonus4 bAutoSpellOnSkill,"SS_KAGEGISSEN","SS_KAGENOMAI",10,300;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddEle,Ele_All,40;
+        bonus2 bMagicAddEle,Ele_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        skill "BS_MAXIMIZE",5;
+        skill "WL_RECOGNIZEDSPELL",5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,25; }",1000,15000,"KO_IZAYOI";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoKnockback;
+        bonus bDelayrate,-20;
+      }
+  # Scarlet Hero Manteau: Adds its missing cast time reduction. Not included: the Rune Knight cast bonus (unclear refine).
+  - Id: 480369
+    AegisName: Scarlet_Hero_Manteau_TH
+    Script: |
+      bonus2 bAddSize,Size_All,4*(getrefine()/4);
+      if (getrefine() >= 7) {
+        bonus bAspdRate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus bShortAtkRate,10;
+      }
+      bonus bAspdRate,10;
+      bonus2 bSkillCooldown,"KN_BOWLINGBASH",-1000;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",50;
+      bonus bVariableCastrate,-3*(getrefine()/2);
+  # Devil Flame Manteau-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480399
+    AegisName: Devil_Flame_Manteau_LT
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,15*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_Fire,10*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Dark,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"EM_CONFLAGRATION",20;
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",20;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-12;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Fire,20;
+        bonus2 bMagicAtkEle,Ele_Dark,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  # Ultio Magic Cloak-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480428
+    AegisName: Ultio_Cape_LT_TW
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,15*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_Holy,10*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Neutral,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",20;
+        bonus2 bSkillAtk,"CD_FRAMEN",20;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-12;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",12;
+        bonus2 bSkillAtk,"CD_FRAMEN",12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Holy,20;
+        bonus2 bMagicAtkEle,Ele_Neutral,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  # Legendary Performer Manteau: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480455
+    AegisName: Performer_Manteau_US
+    Script: |
+      bonus2 bSubClass,Class_All,5;
+      .@l = getskilllv("WM_LESSON");
+      bonus bInt,3*.@l;
+      bonus bMatk,15*.@l;
+      if (getskilllv("WM_REVERBERATION") >= 5) {
+        bonus2 bSkillAtk,"WM_METALICSOUND",25;
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (getrefine() >= 11) {
+        bonus bMatkRate,10;
+        bonus2 bSkillAtk,"WM_METALICSOUND",25;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,10;
+        bonus2 bSkillAtk,"WM_METALICSOUND",75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMRes,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Neutral,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 13) {
+          bonus2 bSkillAtk,"WM_METALICSOUND",60;
+        }
+      }
+  # Wind God Cloak-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480482
+    AegisName: Tele_WG_Cape_LT
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,15*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_Wind,10*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Ghost,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",20;
+        bonus2 bSkillAtk,"EM_LIGHTNING_LAND",20;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Wind,20;
+        bonus2 bMagicAtkEle,Ele_Ghost,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  # Constellation Blessing: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 480527
+    AegisName: Constell_Blessing_US
+    Script: |
+      bonus2 bSubClass,Class_All,5;
+      bonus2 bSubRace,RC_Player_Human,5;
+      bonus2 bSubRace,RC_Player_Doram,5;
+      bonus bMaxHPrate,2*getrefine();
+      bonus bMaxSPrate,2*getrefine();
+      bonus bAllStats,getrefine();
+      bonus bAllTraitStats,getrefine();
+      if (getrefine() >= 11) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,25;
+        bonus2 bMagicAddEle,Ele_All,25;
+        bonus bHPGainValue,250;
+        bonus bSPGainValue,25;
+        bonus bLongHPGainValue,250;
+        bonus bLongSPGainValue,25;
+        bonus bMagicHPGainValue,250;
+        bonus bMagicSPGainValue,25;
+      }
+      if (getrefine() >= 13) {
+        bonus bDelayrate,-20;
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-300;
+      }
+  # Will of Ingrid: Adds its missing Grade A bonuses.
+  - Id: 480543
+    AegisName: Will_Ingrid_US
+    Script: |
+      bonus2 bSubClass,Class_All,10;
+      bonus2 bAddSize,Size_All,30;
+      bonus bAllStats,2*getrefine();
+      bonus bDelayrate,-1*getrefine();
+      if (getrefine() >= 12) {
+        bonus bBaseAtk,100;
+        bonus bPow,5;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,15;
+        bonus bBaseAtk,150;
+        bonus bPow,7;
+      }
+      if (getrefine() >= 14) {
+        bonus bFixedCast,-500;
+        bonus bBaseAtk,250;
+        bonus bPow,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddSize,Size_All,25;
+      }
+  # Black Cat Backpack: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480557
+    AegisName: Black_Cat_US
+    Script: |
+      if (Class == JOB_THIEF) {
+        skill "RK_IGNITIONBREAK",5;
+      }
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bPow,2*(getrefine()/2);
+      bonus bCrt,2*(getrefine()/2);
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,15;
+        bonus bAspdRate,15;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 11) {
+        bonus bBaseAtk,100;
+        bonus bCritical,30;
+      }
+      if (getrefine() >= 12) {
+        bonus bShortAtkRate,20;
+        bonus bCrate,10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"RK_IGNITIONBREAK",40;
+        bonus2 bSkillAtk,"SC_FATALMENACE",40;
+        bonus2 bSkillAtk,"ABC_DEFT_STAB",40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_IGNITIONBREAK",50*(getrefine()/3);
+        bonus2 bSkillAtk,"SC_FATALMENACE",50*(getrefine()/3);
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"ABC_DEFT_STAB",30*(getrefine()/3);
+      }
+  # Colorful Potion Cape-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480594
+    AegisName: Potion_P_Cape_LT
+    Script: |
+      skill "GN_CRAZYWEED",7;
+      bonus bBaseAtk,10*(getrefine()/2);
+      bonus bPow,1*(getrefine()/2);
+      bonus bCon,1*(getrefine()/2);
+      bonus bShortAtkRate,5*(getrefine()/3);
+      bonus bLongAtkRate,5*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bAtkRate,15;
+        bonus bAspdRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddEle,Ele_All,10;
+      }
+      if (getrefine() >= 11) {
+        bonus bBaseAtk,60;
+        bonus bPatk,5;
+      }
+      if (getrefine() >= 13) {
+        bonus bShortAtkRate,10;
+        bonus bLongAtkRate,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPerfectHitAddRate,15;
+        bonus bCritical,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bDelayrate,-7;
+        if (getrefine() >= 13) {
+          bonus2 bAddRace,RC_All,12;
+        }
+      }
+  # Royal Morroc Cape: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480597
+    AegisName: Royal_Morroc_US
+    Script: |
+      bonus bNoKnockback;
+      bonus bAtkRate,20;
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bCon,3*(getrefine()/2);
+      bonus bPow,3*(getrefine()/2);
+      bonus bShortAtkRate,10*(getrefine()/3);
+      bonus bCritAtkRate,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bAtkRate,15;
+        bonus bAspdRate,20;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 10) {
+        bonus bCritical,30;
+        bonus bCritAtkRate,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bShortAtkRate,15;
+        bonus bCritAtkRate,15;
+        bonus bCrate,10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"GC_CROSSIMPACT",50;
+        bonus2 bSkillAtk,"SC_FATALMENACE",50;
+        skill "SHC_DANCING_KNIFE",5;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+        bonus2 bSkillAtk,"SHC_DANCING_KNIFE",100;
+        bonus5 bAutoSpellWhenHit,"SHC_DANCING_KNIFE",5,50,BF_SHORT|BF_WEAPON,0;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus2 bSkillAtk,"GC_CROSSIMPACT",70;
+          bonus2 bSkillAtk,"SC_FATALMENACE",70;
+        }
+      }
+  # Giant Mad Bunny-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480599
+    AegisName: Giant_Mad_Bunny_TW_LT
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,10;
+      bonus bBaseAtk,10*(getrefine()/2);
+      bonus bMatk,10*(getrefine()/2);
+      bonus bPow,3*(getrefine()/3);
+      bonus bCon,3*(getrefine()/3);
+      bonus bSpl,3*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMRes,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddClass,Class_Boss,12;
+        bonus2 bMagicAddClass,Class_Boss,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddEle,Ele_All,12;
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+  # Wings of Melody: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480604
+    AegisName: Mel_Wing
+    Script: |
+      bonus bMdef,10;
+      bonus bBaseAtk,15*(getrefine()/2);
+      bonus bMatk,15*(getrefine()/2);
+      bonus bCon,1*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus bPatk,25;
+      bonus bSmatk,25;
+      bonus2 bSkillAtk,"TR_METALIC_FURY",30;
+      bonus2 bSkillAtk,"TR_ROSEBLOSSOM",30;
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMRes,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,10;
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillCooldown,"TR_KVASIR_SONATA",-30000;
+        bonus2 bSkillCooldown,"CG_SPECIALSINGER",-30000;
+      }
+  # White Knight Cape: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480607
+    AegisName: White_Knight_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bMatk,200;
+      bonus bDelayrate,-10;
+      bonus bInt,3*getrefine();
+      bonus bMaxHPrate,3*getrefine();
+      bonus bMaxSPrate,3*getrefine();
+      if (getrefine() >= 11) {
+        bonus bSpl,5;
+        bonus bDelayrate,-15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 13) {
+        bonus bSpl,10;
+        bonus2 bMagicAtkEle,Ele_Holy,20;
+        bonus2 bMagicAtkEle,Ele_Ghost,20;
+      }
+      if (getrefine() >= 14) {
+        bonus bSpl,15;
+        bonus2 bMagicAtkEle,Ele_Holy,40;
+        bonus2 bMagicAtkEle,Ele_Ghost,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bMagicAtkEle,Ele_Holy,15;
+        bonus2 bMagicAtkEle,Ele_Ghost,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bSkillCooldown,"AB_ADORAMUS",-500;
+        bonus2 bSkillCooldown,"WL_SOULEXPANSION",-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",25;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        autobonus "{ bonus bInt,150; bonus bSpl,15; }",50,15000,BF_MAGIC;
+      }
+  # Royal Monastery Muffler: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480615
+    AegisName: Royal_Monastery_US
+    Script: |
+      bonus bAtkRate,20;
+      bonus bMatkRate,20;
+      bonus bUnbreakableGarment;
+      bonus bSpl,7*(getrefine()/2);
+      bonus bPow,7*(getrefine()/2);
+      bonus2 bAddSize,Size_All,7*(getrefine()/3);
+      bonus2 bMagicAddSize,Size_All,7*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus2 bAddSize,Size_All,10;
+        bonus2 bMagicAddSize,Size_All,10;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddEle,Ele_All,20;
+        bonus2 bMagicAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 10) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bSpl,15;
+        bonus bPow,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"AB_ADORAMUS",70;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",70;
+        bonus2 bSkillAtk,"SR_TIGERCANNON",70;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,10;
+        bonus bSmatk,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"AB_ADORAMUS",100;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",100;
+        bonus2 bSkillAtk,"SR_TIGERCANNON",100;
+      }
+  # Comet Cavalry: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480621
+    AegisName: Comet_Cavalry_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bBaseAtk,250;
+      bonus bMatk,250;
+      bonus bFlee2,25;
+      bonus2 bSkillAtk,"WL_COMET",20;
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bMatk,30*(getrefine()/2);
+      bonus bPow,1*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",1*(BaseLevel/2);
+        bonus2 bSkillAtk,"LG_CANNONSPEAR",1*(BaseLevel/2);
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+        bonus2 bSkillAtk,"WL_COMET",50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,10;
+        bonus bSpl,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,17;
+        bonus bSmatk,17;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus bBaseAtk,250;
+          bonus bMatk,250;
+          bonus2 bSkillAtk,"WL_COMET",150;
+        }
+      }
+  # Boreas Wings: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480639
+    AegisName: Boreas_Wings_US
+    Script: |
+      bonus bBaseAtk,250;
+      bonus bMatk,250;
+      skill "MG_FROSTDIVER",10;
+      bonus2 bSkillAtk,"SO_DIAMONDDUST",20;
+      bonus2 bSkillAtk,"MG_FROSTDIVER",20*BaseLevel;
+      bonus bBaseAtk,30*(getrefine()/2);
+      bonus bMatk,30*(getrefine()/2);
+      bonus bPow,1*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus5 bAutoSpell,"MG_FROSTDIVER",10,200,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,1;
+        bonus5 bAutoSpellWhenHit,"MG_FROSTDIVER",10,200,BF_SHORT|BF_WEAPON,1;
+      }
+      if (getrefine() >= 11) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"SO_DIAMONDDUST",BaseLevel/2;
+        bonus4 bAutoSpellOnSkill,"MG_FROSTDIVER","SO_DIAMONDDUST",5,1000;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+        bonus2 bSkillAtk,"SO_DIAMONDDUST",50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,12;
+        bonus bSpl,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,17;
+        bonus bSmatk,17;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus bBaseAtk,250;
+          bonus bMatk,250;
+          bonus2 bSkillAtk,"SO_DIAMONDDUST",150;
+        }
+      }
+  # Avenger Cloak of Naght Sieger-LT: Adds its missing Grade D, C, B bonuses. Not included: the Grade A Betelgeuse bonus (not on this server).
+  - Id: 480650
+    AegisName: N_Avenger_Cape_TW_LT
+    Script: |
+      bonus bBaseAtk,10*(getrefine()/2);
+      bonus bPow,1*(getrefine()/2);
+      bonus bCon,1*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bAtkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus bDelayrate,-8;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddEle,Ele_All,12;
+      }
+      if (getrefine() >= 13) {
+        bonus bShortAtkRate,25;
+        bonus bLongAtkRate,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bShortAtkRate,20;
+        bonus bLongAtkRate,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,10;
+      }
+  # Spirit Cloak of Naght Sieger-LT: Adds its missing Grade D, C, B bonuses. Not included: the Grade A Betelgeuse bonus (not on this server).
+  - Id: 480651
+    AegisName: N_Spirit_Cape_TW_LT
+    Script: |
+      bonus bMatk,10*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus bCon,1*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus bDelayrate,-8;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAtkEle,Ele_All,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatk,80;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddSize,Size_All,10;
+      }
+  # Fallen Valkyrie: Effects wait for their refine level again; Grade D, C, B, A bonuses.
+  - Id: 480663
+    AegisName: Fallen_Valkyrie_US
+    Script: |
+      bonus bMdef,20;
+      bonus bBaseAtk,250;
+      bonus bMatk,250;
+      bonus bFlee2,25;
+      bonus2 bSkillAtk,"CD_PETITIO",20;
+      bonus bBaseAtk,40*(getrefine()/2);
+      bonus bMatk,40*(getrefine()/2);
+      bonus bPow,1*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+      if (getrefine() >= 12) {
+        skill "NC_POWERSWING",10;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"NC_POWERSWING",3*(BaseLevel/1);
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+      }
+      if (getrefine() >= 13) {
+        bonus4 bAutoSpellOnSkill,"NC_POWERSWING","CD_PETITIO",10,200;
+      }
+      if (getrefine() >= 13) {
+        bonus4 bAutoSpellOnSkill,"CD_PETITIO","AG_VIOLENT_QUAKE",5,700;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+        bonus2 bSkillAtk,"CD_PETITIO",40;
+        bonus2 bSkillCooldown,"CD_PETITIO",-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,10;
+        bonus bSpl,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+        bonus bSmatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 15) {
+          bonus2 bAddSize,Size_All,40;
+          bonus2 bMagicAddSize,Size_All,40;
+        }
+      }
+  # Juncea Follower Wing: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 480681
+    AegisName: Juncea_Follower_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bMdef,10;
+      bonus bAllStats,20;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bBaseAtk,30*(BaseLevel/10);
+      bonus bMatk,30*(BaseLevel/10);
+      bonus2 bAddEle,Ele_All,8*(getrefine()/2);
+      bonus2 bMagicAddEle,Ele_All,8*(getrefine()/2);
+      bonus bPow,4*(getrefine()/3);
+      bonus bSpl,4*(getrefine()/3);
+      bonus bCon,4*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,8;
+        bonus bSpl,8;
+        bonus bCon,8;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddEle,Ele_All,20;
+        bonus2 bMagicAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 14) {
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddEle,Ele_All,40;
+        bonus2 bMagicAddEle,Ele_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+        bonus bMatk,80;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-700;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,30;
+        bonus2 bMagicAddRace,RC_All,30;
+      }
+  # Royal Moscovia Cape: Effects wait for their refine level again; Grade D, C, B, A bonuses.
+  - Id: 480697
+    AegisName: Royal_Moscovia_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus2 bAddSize,Size_All,20;
+      bonus bNoKnockback;
+      .@c = (BaseClass == Job_Swordman || BaseClass == Job_Acolyte || BaseClass == Job_Thief);
+      if (.@c) {
+        skill "GN_HELLS_PLANT",5;
+      }
+      bonus bPow,7*(getrefine()/2);
+      bonus2 bSkillAtk,"GN_HELLS_PLANT",7*(getrefine()/2);
+      bonus2 bAddSize,Size_All,7*(getrefine()/3);
+      if (getrefine() >= 8) {
+        bonus2 bAddSize,Size_All,10;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 10) {
+        bonus bBaseAtk,150;
+      }
+      if (getrefine() >= 10 && .@c) {
+        bonus2 bAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,15;
+      }
+      if (getrefine() >= 12 && .@c) {
+        bonus bPow,10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"GC_ROLLINGCUTTER",100;
+        bonus2 bSkillAtk,"SR_GATEOFHELL",100;
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+        bonus2 bSkillAtk,"AG_ALL_BLOOM",50;
+      }
+      if (getrefine() >= 14) {
+        bonus3 bAutoSpellWhenHit,"AG_ALL_BLOOM",5,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"GC_ROLLINGCUTTER",100;
+        bonus2 bSkillAtk,"SR_GATEOFHELL",100;
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
+      }
+  # Royal Dragon Cape: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 480698
+    AegisName: Royal_Dragon_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bLongAtkRate,20;
+      if (Class == JOB_SWORDMAN) {
+        skill "WL_HELLINFERNO",5;
+      }
+      if (getskilllv("RK_DRAGONTRAINING") >= 5) {
+        bonus bLongAtkRate,20;
+      }
+      bonus bPow,2*(getrefine()/2);
+      bonus bCon,2*(getrefine()/2);
+      bonus bBaseAtk,20*(getrefine()/2);
+      bonus bLongAtkRate,15*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Fire,15*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",70;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",70;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,15;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,15;
+        bonus bCon,15;
+      }
+      if (Class == JOB_SWORDMAN) {
+        bonus bPow,10;
+        bonus bCon,10;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"DK_DRAGONIC_BREATH",30;
+        bonus2 bSkillAtk,"DK_MADNESS_CRUSHER",30;
+      }
+      if (getrefine() >= 14) {
+        skill "LG_SHIELDSPELL",3;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",70;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 15) {
+          bonus2 bSkillAtk,"DK_DRAGONIC_BREATH",100;
+          bonus2 bSkillAtk,"DK_MADNESS_CRUSHER",100;
+        }
+      }
+  # Enhanced Reforming Magic Cloak: Adds its missing Grade D bonuses.
+  - Id: 480759
+    AegisName: C_M_Cape_UPD
+    Script: |
+      bonus bMatk,10*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus2 bMagicAddEle,Ele_All,5*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus3 bAutoSpell,"AB_JUDEX",7,200;
+        bonus3 bAutoSpell,"LG_RAYOFGENESIS",5,200;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      bonus bMatk,100;
+      bonus2 bMagicAddRace,RC_All,12;
+      bonus3 bAutoSpell,"AG_CRIMSON_ARROW",4,120;
+      bonus3 bAutoSpell,"HN_HELLS_DRIVE",8,120;
+      bonus3 bAutoSpell,"HN_JACK_FROST_NOVA",8,30;
+      bonus3 bAutoSpell,"EM_LIGHTNING_LAND",4,30;
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        skill "WL_RECOGNIZEDSPELL",1;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreMdefClassRate,Class_All,20;
+      }
+  # Abysmal Follower Cape: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 480823
+    AegisName: Abysmal_Follower_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bMdef,15;
+      bonus bAllStats,10;
+      bonus bAllTraitStats,10;
+      bonus bMaxHPrate,20;
+      bonus bMaxSPrate,20;
+      bonus bMatk,50*(BaseLevel/10);
+      bonus2 bMagicAddEle,Ele_All,10*(getrefine()/2);
+      bonus bSpl,4*(getrefine()/3);
+      bonus bCon,4*(getrefine()/3);
+      bonus bWis,4*(getrefine()/3);
+      if (getrefine() >= 11) {
+        bonus2 bSkillAtk,"AG_ALL_BLOOM",40;
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",40;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillCooldown,"AG_ALL_BLOOM",-5500;
+        bonus2 bSkillCooldown,"AG_MYSTERY_ILLUSION",-3500;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAddEle,Ele_All,20;
+      }
+      if (getrefine() >= 14) {
+        bonus bSpl,15;
+        bonus bDelayrate,-30;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bMagicAddEle,Ele_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Fire,30;
+        bonus2 bMagicAtkEle,Ele_Dark,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"AG_ALL_BLOOM",100;
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",100;
+      }
+  # Enhanced Battle Aura Manteau: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 480869
+    AegisName: Battle_Aura_Manteau_UPD
+    Script: |
+      skill "MO_CALLSPIRITS",5;
+      bonus bBaseAtk,8*(getrefine()/2);
+      bonus bPow,1*(getrefine()/2);
+      bonus bCon,1*(getrefine()/2);
+      bonus bShortAtkRate,6*(getrefine()/3);
+      bonus bLongAtkRate,6*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bAtkRate,10;
+        bonus bAspdRate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddEle,Ele_All,10;
+      }
+      if (getrefine() >= 11) {
+        bonus bPerfectHitAddRate,20;
+      }
+      if (getrefine() >= 13) {
+        bonus bShortAtkRate,8;
+        bonus bLongAtkRate,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPerfectHitAddRate,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bDelayrate,-7;
+        if (getrefine() >= 13) {
+          bonus2 bAddRace,RC_All,10;
+        }
+      }
+  # Dark Scientist Robe: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 480899
+    AegisName: Dark_Scientist_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bMdef,20;
+      bonus bBaseAtk,50;
+      bonus bMatk,50;
+      bonus bPow,5;
+      bonus bSpl,5;
+      bonus bDelayrate,-20;
+      bonus bPow,10;
+      bonus bPatk,10;
+      bonus bBaseAtk,300;
+      skill "GC_DARKCROW",5;
+      bonus bSpl,10;
+      bonus bSmatk,10;
+      bonus bMatk,300;
+      skill "GC_DARKCROW",5;
+      bonus bBaseAtk,15*getrefine();
+      bonus bMatk,15*getrefine();
+      bonus bPow,1*getrefine();
+      bonus bSpl,1*getrefine();
+      bonus2 bAddSize,Size_All,15*(getrefine()/2);
+      bonus2 bMagicAddSize,Size_All,15*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bAllStats,10;
+        skill "AB_DUPLELIGHT",10;
+      }
+      if (getrefine() >= 12) {
+        bonus bPatk,10;
+        bonus bSmatk,10;
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus bLongAtkRate,30;
+        bonus2 bMagicAtkEle,Ele_All,30;
+      }
+      if (getrefine() >= 14) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+        bonus bAllTraitStats,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,30;
+        bonus bMaxSPrate,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-700;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        skill "DK_SERVANTWEAPON",5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+        bonus bNoGemStone;
+      }
+  # Divine Bell: Adds its missing cast time reduction.
+  - Id: 490553
+    AegisName: Divine_Bell_TH
+    Script: |
+      bonus bBaseAtk,30;
+      bonus bMatk,30;
+      bonus bMatkRate,10;
+      bonus2 bMagicAddSize,Size_All,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",4*getskilllv("WM_METALICSOUND");
+      bonus2 bSkillAtk,"WM_METALICSOUND",30*getskilllv("WM_GREAT_ECHO");
+      if (getskilllv("WM_SONG_OF_MANA") >= 5) {
+        bonus bDelayrate,-10;
+      }
+      if (getskilllv("WM_DANCE_WITH_WUG") >= 5) {
+        bonus2 bVariableCastrate,"WM_REVERBERATION",-50;
+        bonus2 bVariableCastrate,"WM_METALICSOUND",-50;
+      }
+  # Fake Alloy G Module: Adds its missing cast time reduction.
+  - Id: 490628
+    AegisName: Fake_Alloy_G_Module
+    Script: |
+      bonus bStr,5;
+      bonus bInt,5;
+      bonus bBaseAtk,50;
+      bonus bAtkRate,5;
+      bonus bShortAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bAddRace,RC_All,10;
+      bonus bShortAtkRate,10;
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"GN_CARTCANNON",30;
+      bonus2 bSkillAtk,"GN_CART_TORNADO",30;
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-2000;
+      if (BaseJob == Job_Alchemist) {
+        bonus2 bVariableCastrate,"GN_CARTCANNON",-100;
+      }
+  # Gentle Breeze Fan: Adds its missing cast time reduction.
+  - Id: 490741
+    AegisName: Fan_Of_Breeze_TH
+    Script: |
+      bonus bMatk,100;
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"SH_HYUN_ROKS_BREEZE",25;
+      bonus2 bSkillAtk,"SH_HYUN_ROK_CANNON",25;
+      bonus bVariableCastrate,-15;
+      bonus bDelayrate,-10;
+  # Poenitentia Ring (Spirit Handler): Adds its missing cast time reduction.
+  - Id: 490742
+    AegisName: Poenitentia_Ring_SH
+    Script: |
+      bonus bMatk,100;
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"SH_HYUN_ROKS_BREEZE",25;
+      bonus2 bSkillAtk,"SH_HYUN_ROK_CANNON",25;
+      bonus bVariableCastrate,-15;
+      bonus bDelayrate,-10;
+  # Haze of Dragon Necklace: Adds its missing cast time reduction.
+  - Id: 490773
+    AegisName: Haze_Dragon_TH
+    Script: |
+      bonus bMatk,100;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"SS_RAIDENPOU",25;
+      bonus2 bSkillAtk,"SS_KINRYUUHOU",25;
+      bonus bVariableCastrate,-15;
+  # Poenitentia Ring (Shinkiro&Shiranui): Adds its missing cast time reduction.
+  - Id: 490774
+    AegisName: Poenitentia_Ring_SS
+    Script: |
+      bonus bMatk,100;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"SS_RAIDENPOU",25;
+      bonus2 bSkillAtk,"SS_KINRYUUHOU",25;
+      bonus bVariableCastrate,-15;
+  # Enhanced Restoration Ring-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 490818
+    AegisName: Recovery_Ring_LT
+    Script: |
+      bonus bAllStats,12;
+      bonus bMaxHPrate,15;
+      bonus bMdef,10;
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,10;
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,12;
+        bonus bSmatk,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (Class != Job_Cardinal) {
+          skill "CD_MEDIALE_VOTUM",5;
+          bonus2 bSkillCooldown,"CD_MEDIALE_VOTUM",120000;
+        }
+      }
+  # Chaos Necklace: Adds its missing cast time reduction.
+  - Id: 490836
+    AegisName: Chaos_Necklace_US
+    Script: |
+      bonus bBaseAtk,70;
+      bonus bAllTraitStats,7;
+      bonus bDelayrate,-15;
+      bonus2 bAddSize,Size_All,20;
+      if (BaseLevel >= 100) {
+        bonus bPow,7;
+        bonus bCrt,7;
+        bonus bCon,7;
+      }
+      if (BaseLevel >= 100) {
+        bonus2 bAddSize,Size_All,1*(BaseLevel/6);
+      }
+      if (BaseLevel < 100) {
+        bonus bFixedCast,-300;
+      }
+  # Ring of Evil (Imperial Guard): Adds its missing cast time reduction.
+  - Id: 490840
+    AegisName: IG_Evil_Ring_TH
+    Script: |
+      bonus bMatk,100;
+      bonus bSpl,10;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddClass,Class_All,15;
+      bonus bFixedCast,-500;
+  # Ring of Evil (Elemental Master): Adds its missing cast time reduction.
+  - Id: 490844
+    AegisName: EM_Evil_Ring_TH
+    Script: |
+      bonus bMatk,100;
+      bonus bSpl,10;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddClass,Class_All,15;
+      bonus bFixedCast,-500;
+  # Celine's Brooch-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 490866
+    AegisName: Celine_Brooch_LT
+    Script: |
+      bonus bMatkRate,10;
+      bonus bMaxHP,3000;
+      bonus bMaxSP,500;
+      bonus bVariableCastrate,-30;
+      bonus bAspd,2;
+      if (getrefine() >= 7) {
+        bonus bDelayrate,-7;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        skill "WL_RECOGNIZEDSPELL",3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddClass,Class_Boss,10;
+      }
+  # Celine Kimi Pendant-LT: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 490867
+    AegisName: Cel_Design_Pendant_LT
+    Script: |
+      bonus2 bMagicAtkEle,Ele_All,15;
+      bonus bSpl,5;
+      if (getrefine() >= 7) {
+        bonus bDelayrate,-7;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddClass,Class_Boss,10;
+      }
+  # Enhanced Restoration Ring: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 490957
+    AegisName: Recovery_Ring_UPD
+    Script: |
+      bonus bAllStats,10;
+      bonus bMaxHPrate,12;
+      bonus bMdef,10;
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,8;
+        bonus2 bMagicAddEle,Ele_All,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,8;
+        bonus bSmatk,8;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,80;
+        bonus bMatk,80;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (Class != Job_Cardinal) {
+          skill "CD_MEDIALE_VOTUM",3;
+          bonus2 bSkillCooldown,"CD_MEDIALE_VOTUM",160000;
+        }
+      }
+  # Spin Ball: Adds its missing Grade D, C, B bonuses.
+  - Id: 491013
+    AegisName: Spin_Ball_US
+    Script: |
+      bonus bPow,15;
+      bonus bCon,15;
+      bonus bFlee2,50;
+      bonus2 bSkillAtk,"RK_WINDCUTTER",50;
+      .@r = getrefine();
+      bonus bPow,3*(.@r/2);
+      bonus bCon,3*(.@r/2);
+      if (.@r >= 7) {
+        bonus bVariableCastrate,-15;
+        bonus bDelayrate,-15;
+      }
+      if (.@r >= 8) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bSkillAtk,"GC_ROLLINGCUTTER",50;
+      }
+      if (.@r >= 9) {
+        bonus bDelayrate,-15;
+        bonus2 bSkillAtk,"NC_AXETORNADO",50;
+      }
+      if (.@r >= 10) {
+        bonus2 bAddEle,Ele_All,25;
+        bonus2 bSkillAtk,"GN_CART_TORNADO",50;
+      }
+      if (.@r >= 11) {
+        bonus bPow,8;
+        bonus bCon,8;
+      }
+      if (.@r >= 12) {
+        bonus4 bAutoSpellOnSkill,"GC_ROLLINGCUTTER","GC_ROLLINGCUTTER",5,800;
+        bonus4 bAutoSpellOnSkill,"NC_AXETORNADO","NC_AXETORNADO",5,800;
+        bonus4 bAutoSpellOnSkill,"GN_CART_TORNADO","GN_CART_TORNADO",10,800;
+      }
+      if (.@r >= 13) {
+        bonus4 bAutoSpellOnSkill,"GC_ROLLINGCUTTER","RK_WINDCUTTER",5,400;
+        bonus4 bAutoSpellOnSkill,"NC_AXETORNADO","RK_WINDCUTTER",5,400;
+        bonus4 bAutoSpellOnSkill,"GN_CART_TORNADO","RK_WINDCUTTER",5,400;
+      }
+      if (.@r >= 14) {
+        bonus2 bSkillAtk,"RK_WINDCUTTER",120;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bAllTraitStats,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_WINDCUTTER",150;
+      }
+  # Purple Haze: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 491057
+    AegisName: Purple_Haze_US
+    Script: |
+      bonus2 bHPLossRate,666,5000;
+      bonus bMdef,25;
+      bonus bPow,15;
+      bonus bSpl,15;
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",50;
+      bonus2 bSkillAtk,"SC_FATALMENACE",50;
+      autobonus3 "{ bonus bSpeedRate,25; bonus bPatk,20; bonus bSmatk,20; }",1000,20000,"SC_REPRODUCE";
+      autobonus3 "{ bonus bSpeedRate,25; bonus bPatk,20; bonus bSmatk,20; }",1000,20000,"GC_WEAPONBLOCKING";
+      bonus bPow,3*(getrefine()/2);
+      bonus bSpl,3*(getrefine()/2);
+      if (getrefine() >= 8) {
+        bonus bVariableCastrate,-15;
+        bonus bDelayrate,-15;
+        bonus bAspd,3;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+        bonus2 bMagicAtkEle,Ele_Poison,20;
+        bonus2 bSkillAtk,"GC_CROSSIMPACT",50;
+        bonus2 bSkillAtk,"SC_FATALMENACE",50;
+      }
+      if (getrefine() >= 10) {
+        bonus4 bAutoSpellOnSkill,"GC_CROSSIMPACT","SO_POISON_BUSTER",5,600;
+        bonus4 bAutoSpellOnSkill,"SC_FATALMENACE","SO_POISON_BUSTER",5,600;
+      }
+      if (getrefine() >= 11) {
+        bonus5 bAutoSpell,"EM_VENOM_SWAMP",5,100,BF_SHORT|BF_LONG|BF_WEAPON|BF_NORMAL,1;
+        bonus5 bAutoSpellWhenHit,"EM_VENOM_SWAMP",5,100,BF_SHORT|BF_WEAPON,1;
+      }
+      if (getrefine() >= 12) {
+        bonus bPow,8;
+        bonus bSpl,8;
+        bonus4 bAutoSpellOnSkill,"EM_VENOM_SWAMP","SO_CLOUD_KILL",5,1000;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddEle,Ele_All,30;
+        bonus2 bMagicAddEle,Ele_All,30;
+        bonus2 bMagicAtkEle,Ele_Poison,30;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"GC_CROSSIMPACT",70;
+        bonus2 bSkillAtk,"SC_FATALMENACE",70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,30;
+        bonus2 bMagicAddSize,Size_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bAllTraitStats,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"SO_POISON_BUSTER",100;
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",100;
+      }
+  # Ring of Ice Lord: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 491102
+    AegisName: Ice_Lord_Ring_US
+    Script: |
+      bonus bShortAtkRate,15;
+      bonus bLongAtkRate,15;
+      bonus bMatkRate,15;
+      bonus bPow,4*(getrefine()/2);
+      bonus bSpl,4*(getrefine()/2);
+      bonus bCon,4*(getrefine()/2);
+      if (getrefine() >= 9) {
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bAddClass,Class_All,20;
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,20;
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+  # Agni Sword: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 500118
+    AegisName: Agni_Sword_US
+    Script: |
+      bonus bAtkEle,Ele_Fire;
+      bonus bUnbreakableWeapon;
+      bonus bMatk,300;
+      bonus bAspd,10;
+      skill "MG_FIREBOLT",10;
+      skill "SM_MAGNUM",10;
+      if (BaseLevel <= 99) {
+        bonus2 bSubRace,RC_DemiHuman,-70;
+        bonus2 bSubRace,RC_Player_Human,-70;
+      }
+      .@lv = min(BaseLevel,250);
+      bonus2 bSkillAtk,"MG_FIREBOLT",10*.@lv;
+      bonus2 bSkillAtk,"SM_MAGNUM",10*.@lv;
+      .@r = getrefine();
+      bonus bPow,.@r;
+      bonus bSpl,.@r;
+      bonus2 bAddClass,Class_All,12*.@r;
+      bonus2 bMagicAddClass,Class_All,12*.@r;
+      if (.@r >= 10) {
+        bonus bAllStats,10;
+      }
+      if (.@r >= 11) {
+        bonus bStr,25;
+        bonus bInt,25;
+      }
+      if (.@r >= 12) {
+        bonus5 bAutoSpell,"MG_FIREBOLT",10,500,BF_SHORT|BF_WEAPON|BF_NORMAL,1;
+        bonus5 bAutoSpell,"SM_MAGNUM",10,500,BF_SHORT|BF_WEAPON|BF_NORMAL,0;
+      }
+      if (.@r >= 13) {
+        bonus2 bAddClass,Class_All,25;
+        bonus2 bMagicAddClass,Class_All,25;
+      }
+      if (.@r >= 14) {
+        bonus2 bSkillAtk,"RK_IGNITIONBREAK",60;
+        bonus2 bSkillAtk,"WL_CRIMSONROCK",60;
+      }
+      if (.@r >= 15) {
+        skill "MG_ENERGYCOAT",1;
+        bonus2 bAddClass,Class_All,40;
+        bonus2 bMagicAddClass,Class_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bIgnoreDefRaceRate,RC_All,30;
+        bonus2 bIgnoreMdefRaceRate,RC_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,10;
+        bonus bSmatk,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Vlad The Impaler: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 500133
+    AegisName: Vlad_Impaler_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bMatk,300;
+      bonus bDef,150;
+      bonus bMdef,50;
+      bonus bAspd,10;
+      bonus bDelayrate,-15;
+      bonus bSpl,1*getrefine();
+      bonus bPow,1*getrefine();
+      bonus bBaseAtk,10*getrefine();
+      bonus bMatk,10*getrefine();
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bMagicAddSize,Size_All,10;
+      if (getrefine() >= 10) {
+        bonus bMaxHPrate,20;
+        bonus bLongAtkRate,20;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",70;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",70;
+      }
+      if (getrefine() >= 14) {
+        bonus4 bAutoSpellOnSkill,"RK_HUNDREDSPEAR","LG_CANNONSPEAR",5,500;
+      }
+      if (getrefine() >= 14) {
+        bonus4 bAutoSpellOnSkill,"LG_RAYOFGENESIS","RK_IGNITIONBREAK",5,500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bComaClass,Class_Normal,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",70;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 15) {
+          bonus2 bIgnoreDefRaceRate,RC_All,100;
+          bonus2 bIgnoreDefRaceRate,RC_Player_Human,-100;
+          bonus2 bIgnoreDefRaceRate,RC_Player_Doram,-100;
+        }
+      }
+  # Kiri no Tsuyu-LT: Adds its missing Grade D, C, B bonuses.
+  - Id: 510060
+    AegisName: Fog_Dew_Sword_LT
+    Script: |
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bAtkRate,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,15;
+        bonus bPatk,1;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPow,3;
+        bonus bPatk,2;
+      }
+  # Blood Ruby Dagger: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 510222
+    AegisName: Ruby_Dagger_US
+    Script: |
+      bonus bMatk,250;
+      skill "WL_CRIMSONROCK",5;
+      bonus2 bHPDrainRate,500,2;
+      bonus2 bSkillAtk,"WL_CRIMSONROCK",50;
+      bonus2 bSkillAtk,"RK_DRAGONBREATH",50;
+      bonus2 bSkillAtk,"GN_CARTCANNON",50;
+      bonus2 bSubClass,Class_Normal,30;
+      bonus2 bSkillAtk,"WL_CRIMSONROCK",15*getrefine();
+      bonus2 bSkillAtk,"RK_DRAGONBREATH",15*getrefine();
+      bonus2 bSkillAtk,"GN_CARTCANNON",15*getrefine();
+      if (getrefine() >= 11) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+        bonus5 bAutoSpell,"WL_CRIMSONROCK",5,70,BF_SHORT|BF_WEAPON|BF_NORMAL,1;
+      }
+      if (getrefine() >= 13) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+        bonus2 bSkillCooldown,"WL_CRIMSONROCK",-4800;
+        bonus bFixedCast,-500;
+      }
+      if (getrefine() >= 14) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getrefine() >= 15) {
+        bonus bLongAtkRate,40;
+        bonus2 bMagicAtkEle,Ele_Fire,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bAllStats,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,20;
+        bonus2 bMagicAtkEle,Ele_Fire,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,20;
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Thorn Breaker: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 520062
+    AegisName: Thorn_Breaker_US
+    Script: |
+      bonus bAtkEle,Ele_Earth;
+      bonus bUnbreakableWeapon;
+      bonus bBaseAtk,250;
+      bonus bMatk,250;
+      skill "BO_EXPLOSIVE_POWDER",5;
+      bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",50;
+      bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",50;
+      bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",12*getrefine();
+      bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",12*getrefine();
+      if (getrefine() >= 11) {
+        bonus bMaxHPrate,25;
+        bonus bMaxSPrate,25;
+        bonus2 bSubClass,Class_Normal,25;
+      }
+      if (getrefine() >= 12) {
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+        bonus bAllStats,20;
+      }
+      if (getrefine() >= 13) {
+        bonus bLongAtkRate,20;
+        bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",70;
+        bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",70;
+      }
+      if (getrefine() >= 14) {
+        bonus bPow,15;
+        bonus bCon,15;
+        bonus bLongAtkRate,30;
+        bonus2 bSkillCooldown,"BO_MAYHEMIC_THORNS",-500;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddClass,Class_All,40;
+        bonus bDelayrate,-30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bIgnoreDefRaceRate,RC_All,75;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllStats,12;
+        bonus bAllTraitStats,12;
+      }
+  # Polluted Grimoire: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 540124
+    AegisName: Polluted_Follower_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bMatk,250;
+      bonus bAspd,10;
+      bonus bDelayrate,-10;
+      bonus2 bSubClass,Class_All,30;
+      bonus2 bAddSize,Size_All,30;
+      bonus2 bMagicAddSize,Size_All,30;
+      bonus bSpl,3*(getrefine()/2);
+      bonus bMaxHPrate,3*(getrefine()/2);
+      bonus2 bSkillAtk,"SO_DIAMONDDUST",20*(getrefine()/2);
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",20*(getrefine()/2);
+      bonus bPow,4*(getrefine()/3);
+      bonus bMaxHPrate,4*(getrefine()/3);
+      bonus2 bSkillAtk,"SKE_MIDNIGHT_KICK",30*(getrefine()/3);
+      bonus2 bSkillAtk,"SKE_NOON_BLAST",30*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus bSpl,6;
+        bonus bPow,6;
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"SO_DIAMONDDUST",-4000;
+        bonus2 bSkillCooldown,"SO_PSYCHIC_WAVE",-4000;
+        bonus2 bSkillCooldown,"SKE_MIDNIGHT_KICK",-700;
+        bonus2 bSkillCooldown,"SKE_NOON_BLAST",-700;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+      }
+      if (getrefine() >= 14) {
+        bonus bAllTraitStats,15;
+        bonus2 bMagicAtkEle,Ele_All,20;
+        bonus2 bAddClass,Class_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,6;
+        bonus bSpl,6;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bVariableCastrate,-30;
+      }
+  # Time Distortion: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 540126
+    AegisName: Time_Distortion_US
+    Script: |
+      bonus bMatk,300;
+      bonus bUnbreakableWeapon;
+      bonus bDelayrate,-10;
+      bonus2 bMagicAddSize,Size_All,30;
+      bonus2 bMagicAddSize,Size_All,12*getrefine();
+      bonus2 bSkillAtk,"SO_DIAMONDDUST",25*(getrefine()/2);
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",25*(getrefine()/2);
+      bonus2 bSkillAtk,"SO_EARTHGRAVE",25*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus bDelayrate,-10;
+        bonus bSpl,10;
+      }
+      if (getrefine() >= 11) {
+        bonus bMatk,150;
+        bonus2 bSkillCooldown,"SO_DIAMONDDUST",-5000;
+        bonus2 bSkillCooldown,"SO_PSYCHIC_WAVE",-3000;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"EM_CONFLAGRATION",30;
+        bonus2 bSkillCooldown,"EM_CONFLAGRATION",-2000;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bMatk,250;
+        bonus bMaxHPrate,25;
+      }
+      if (getrefine() >= 14) {
+        bonus bAllTraitStats,15;
+        bonus2 bMagicAtkEle,Ele_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatk,150;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddSize,Size_All,40;
+      }
+  # Purified Forbidden Grimoire: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 540149
+    AegisName: Purified_Grimoire_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bMatk,300;
+      bonus2 bSubClass,Class_All,30;
+      bonus2 bSkillAtk,"CD_ARBITRIUM",30;
+      bonus2 bSkillAtk,"CD_PETITIO",30;
+      bonus2 bSkillAtk,"CD_ARBITRIUM",10*getrefine();
+      bonus2 bSkillAtk,"CD_PETITIO",10*getrefine();
+      bonus bHplus,10*getrefine();
+      bonus bHealPower,15*getrefine();
+      if (getrefine() >= 10) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus bMatk,200;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"CD_PETITIO",-400;
+      }
+      if (getrefine() >= 11) {
+        bonus4 bAutoSpellOnSkill,"CD_PETITIO","CD_PETITIO",10,300;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillCooldown,"CD_ARBITRIUM",-1400;
+      }
+      if (getrefine() >= 12) {
+        bonus4 bAutoSpellOnSkill,"CD_ARBITRIUM","CD_FRAMEN",5,200;
+      }
+      if (getrefine() >= 12) {
+        bonus4 bAutoSpellOnSkill,"CD_ARBITRIUM","CD_ARBITRIUM",10,300;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllTraitStats,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bAddSize,Size_All,30;
+        bonus2 bMagicAddSize,Size_All,30;
+      }
+      if (getrefine() >= 14) {
+        bonus4 bAutoSpellOnSkill,"CD_PETITIO","AB_VITUPERATUM",5,100;
+      }
+      if (getrefine() >= 14) {
+        bonus4 bAutoSpellOnSkill,"CD_ARBITRIUM","AB_VITUPERATUM",5,100;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddClass,Class_All,50;
+        bonus2 bMagicAddClass,Class_All,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bNoGemStone;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddEle,Ele_All,40;
+        bonus2 bMagicAddEle,Ele_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bNoWalkDelay;
+      }
+  # Fenrir Staff: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 550169
+    AegisName: Fenrir_Staff_US
+    Script: |
+      bonus bMatk,300;
+      bonus2 bSubClass,Class_All,20;
+      bonus2 bMagicAddSize,Size_All,30;
+      if (getrefine() >= 11) {
+        bonus bMaxHPrate,20;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,20;
+        bonus bMatk,200;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"WL_COMET",70;
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",70;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSpl,7;
+        bonus bCon,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+  # Coatneis Knuckle: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 560077
+    AegisName: Coatneis_Knuckle_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bAspd,10;
+      bonus bDelayrate,-10;
+      bonus2 bSubClass,Class_All,30;
+      bonus2 bAddSize,Size_All,30;
+      bonus2 bAddSize,Size_All,12*getrefine();
+      bonus bPow,3*(getrefine()/2);
+      bonus bMaxHPrate,3*(getrefine()/2);
+      bonus2 bSkillAtk,"SR_EARTHSHAKER",20*(getrefine()/2);
+      bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",20*(getrefine()/2);
+      bonus2 bSkillAtk,"SR_GATEOFHELL",20*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus bPow,15;
+        bonus bDelayrate,-20;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"SR_RAMPAGEBLASTER",-10000;
+        bonus2 bSkillCooldown,"SR_EARTHSHAKER",-3000;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"IQ_EXPOSION_BLASTER",30;
+        bonus2 bSkillCooldown,"IQ_EXPOSION_BLASTER",-1000;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMaxHPrate,25;
+      }
+      if (getrefine() >= 14) {
+        bonus bLongAtkRate,30;
+        bonus bAllTraitStats,13;
+      }
+      if (getrefine() >= 15) {
+        bonus bLongAtkDef,40;
+        bonus2 bSubEle,Ele_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"SR_EARTHSHAKER",50;
+        bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",50;
+        bonus2 bSkillAtk,"SR_GATEOFHELL",50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,7;
+        bonus bAllStats,7;
+      }
+  # Abydos Morning Star: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 590093
+    AegisName: Tomb_Club_US
+    Script: |
+      bonus2 bSubClass,Class_All,10;
+      bonus bLongAtkRate,30;
+      if (getrefine() >= 11) {
+        bonus bMaxHPrate,15;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,15;
+        bonus bBaseAtk,50;
+        bonus bMatk,50;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",50;
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bLongAtkRate,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPow,7;
+        bonus bCon,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,20;
+      }
+  # Divine Mace: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  - Id: 590109
+    AegisName: Divine_Mace_US
+    Script: |
+      bonus bMatk,300;
+      bonus bAspd,10;
+      skill "PA_PRESSURE",5;
+      bonus2 bSkillAtk,"PA_PRESSURE",10*(BaseLevel/2);
+      if (getrefine() >= 10) {
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",40;
+        bonus2 bSkillAtk,"AB_ADORAMUS",40;
+      }
+      if (getrefine() >= 11) {
+        bonus bInt,25;
+        bonus bVit,25;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,25;
+      }
+      if (getrefine() >= 13) {
+        skill "AB_RENOVATIO",4;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",80;
+        bonus2 bSkillAtk,"AB_ADORAMUS",80;
+      }
+      if (getrefine() >= 15) {
+        skill "MG_ENERGYCOAT",1;
+        bonus2 bMagicAddSize,Size_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bWis,5;
+        bonus bSpl,5;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bVariableCastrate,"LG_RAYOFGENESIS",-100;
+        bonus2 bVariableCastrate,"AB_ADORAMUS",-100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus2 bIgnoreMdefRaceRate,RC_All,70;
+      }
+  # Chaos Sword: Adds its missing Grade D, C, B bonuses (with cast time).
+  - Id: 600055
+    AegisName: Chaos_Sword_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bAspd,10;
+      bonus bDelayrate,-10;
+      bonus2 bSubClass,Class_All,20;
+      bonus2 bAddSize,Size_All,30+12*getrefine();
+      bonus bPow,3*(getrefine()/2);
+      bonus bMaxHPrate,3*(getrefine()/2);
+      bonus2 bSkillAtk,"RK_DRAGONBREATH",20*(getrefine()/2);
+      bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",20*(getrefine()/2);
+      bonus2 bSkillAtk,"RK_WINDCUTTER",20*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-20;
+        bonus bPow,10;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus bLongAtkRate,20;
+      }
+      if (getrefine() >= 13) {
+        bonus bMaxHPrate,20;
+        bonus2 bSubClass,Class_All,40;
+      }
+      if (getrefine() >= 14) {
+        bonus bLongAtkDef,30;
+      }
+      if (getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-500;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"DK_MADNESS_CRUSHER",25;
+        bonus2 bSkillAtk,"DK_HACKANDSLASHER",25;
+      }
+  # Demigod Katar: Effects wait for their refine level again; Grade D, C, B, A bonuses.
+  - Id: 610103
+    AegisName: Demigod_Katar_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bPatk,20;
+      bonus2 bSkillAtk,"SHC_SAVAGE_IMPACT",30;
+      bonus2 bSkillAtk,"SHC_ETERNAL_SLASH",30;
+      bonus2 bSkillAtk,"SHC_SAVAGE_IMPACT",7*getrefine();
+      bonus2 bSkillAtk,"SHC_ETERNAL_SLASH",7*getrefine();
+      if (getrefine() >= 10) {
+        bonus2 bSubClass,Class_All,20;
+        bonus bVit,100;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillCooldown,"SHC_SAVAGE_IMPACT",-700;
+      }
+      if (getrefine() >= 11) {
+        bonus4 bAutoSpellOnSkill,"SHC_SAVAGE_IMPACT","SHC_ETERNAL_SLASH",5,1000;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddSize,Size_All,30;
+        bonus bAllTraitStats,10;
+      }
+      if (getrefine() >= 13) {
+        bonus bShortAtkRate,30;
+        bonus2 bSkillAtk,"SHC_SAVAGE_IMPACT",50;
+        bonus2 bSkillAtk,"SHC_ETERNAL_SLASH",50;
+      }
+      if (getrefine() >= 14) {
+        bonus bPow,15;
+        bonus bCrt,15;
+        bonus bShortAtkRate,30;
+      }
+      if (getrefine() >= 14) {
+        bonus4 bAutoSpellOnSkill,"SHC_ETERNAL_SLASH","SHC_ETERNAL_SLASH",5,300;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddClass,Class_All,40;
+        bonus bDelayrate,-30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bAddEle,Ele_All,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus bCritAtkRate,50;
+        }
+      }
+  # Mugen Shuriken: Adds its missing Grade A bonuses.
+  - Id: 650066
+    AegisName: Mugen_Shuriken_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bMatk,300;
+      bonus bDef,100;
+      bonus bMdef,20;
+      bonus bAspd,10;
+      skill "RK_WINDCUTTER",5;
+      skill "WL_CHAINLIGHTNING",5;
+      bonus bDelayrate,-15;
+      if (getrefine() >= 9) {
+        bonus bAllStats,15;
+        bonus2 bSkillAtk,"RK_WINDCUTTER",50;
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",50;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bSkillAtk,"SS_KAGENOMAI",50;
+        bonus2 bSkillAtk,"SS_KAGEGISSEN",50;
+        bonus2 bSkillCooldown,"SS_KAGENOMAI",-400;
+        bonus2 bSkillCooldown,"SS_KAGEGISSEN",-400;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bSkillAtk,"SS_FUUMASHOUAKU",70;
+        bonus2 bSkillAtk,"SS_FUUMAKOUCHIKU",70;
+        bonus2 bSkillCooldown,"SS_FUUMASHOUAKU",-1000;
+        bonus2 bSkillCooldown,"SS_FUUMAKOUCHIKU",-1000;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"SS_KUNAIWAIKYOKU",100;
+        bonus2 bSkillAtk,"SS_KUNAIKUSSETSU",100;
+        bonus2 bSkillCooldown,"SS_KUNAIWAIKYOKU",-350;
+        bonus2 bSkillCooldown,"SS_KUNAIKUSSETSU",-2000;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"SS_KUNAIKAITEN",100;
+        bonus2 bSkillCooldown,"SS_KUNAIKAITEN",-2000;
+      }
+      if (getrefine() >= 14) {
+        bonus bVariableCastrate,-20;
+        bonus bDelayrate,-20;
+        bonus bFixedCast,-200;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddClass,Class_All,40;
+        bonus2 bMagicAddClass,Class_All,40;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bSpl,10;
+        bonus2 bMagicAtkEle,Ele_All,15;
+        bonus2 bIgnoreMdefRaceRate,RC_All,50;
+      }
+  # Lycanthrope Bow: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 700126
+    AegisName: Lycan_Bow_US
+    Script: |
+      bonus bMatk,250;
+      bonus bCon,10;
+      bonus bAspd,10;
+      bonus bDelayrate,-10;
+      bonus2 bAddClass,Class_All,20;
+      bonus2 bAddEle,Ele_All,10*getrefine();
+      bonus bPow,2*(getrefine()/2);
+      bonus bCrt,2*(getrefine()/2);
+      bonus2 bSkillAtk,"ABC_FRENZY_SHOT",15*(getrefine()/2);
+      bonus2 bSkillAtk,"ABC_CHAIN_REACTION_SHOT",15*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus bCon,15;
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 11) {
+        bonus bCrt,15;
+        bonus bCritAtkRate,15;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"ABC_FRENZY_SHOT",30;
+        bonus2 bSkillAtk,"ABC_CHAIN_REACTION_SHOT",30;
+        bonus2 bSkillCooldown,"ABC_CHAIN_REACTION_SHOT",-700;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMaxHPrate,25;
+      }
+      if (getrefine() >= 14) {
+        bonus bAllTraitStats,10;
+        bonus2 bAddClass,Class_All,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bSpl,3;
+        bonus bCon,3;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bMaxHPrate,50;
+      }
+  # Vayu Follower Bow: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 700144
+    AegisName: Vayu_Follower_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus bMatk,350;
+      bonus2 bSkillAtk,"WH_CRESCIVE_BOLT",40;
+      bonus2 bSkillAtk,"WH_GALESTORM",40;
+      bonus4 bAutoSpellOnSkill,"WH_CRESCIVE_BOLT","WH_GALESTORM",10,300;
+      bonus2 bSkillAtk,"WH_CRESCIVE_BOLT",12*getrefine();
+      bonus2 bSkillAtk,"WH_GALESTORM",12*getrefine();
+      bonus bCon,5*(getrefine()/2);
+      bonus2 bAddSize,Size_All,20*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus bLongAtkRate,30;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,25;
+        bonus bBaseAtk,250;
+        bonus bMaxHPrate,25;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllTraitStats,15;
+        bonus bLongAtkRate,50;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"WH_CRESCIVE_BOLT",70;
+        bonus2 bSkillCooldown,"WH_CRESCIVE_BOLT",-350;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"WH_GALESTORM",70;
+        bonus2 bSkillCooldown,"WH_GALESTORM",-1200;
+      }
+      if (getrefine() >= 15) {
+        bonus2 bAddClass,Class_All,40;
+        bonus bDelayrate,-20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bSpeedRate,25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bPatk,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bCRate,30;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,60;
+      }
+  # Dead Man's Revolver: Adds its missing Grade D, C, B, A bonuses.
+  - Id: 800048
+    AegisName: Dead_Revolver_US
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus2 bSubClass,Class_Boss,50;
+      bonus2 bSubRace,RC_Player_Human,40;
+      bonus2 bSubRace,RC_Player_Doram,40;
+      bonus bLongAtkRate,50;
+      if (getrefine() >= 9) {
+        bonus bSpeedRate,25;
+        bonus bAspd,5;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,15;
+        bonus bBaseAtk,50;
+        bonus bMatk,50;
+      }
+      if (getrefine() >= 13) {
+        bonus bCritAtkRate,50;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bCRate,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus bCon,10;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        if (getrefine() >= 14) {
+          bonus2 bSkillAtk,"NW_MAGAZINE_FOR_ONE",120;
+          bonus2 bSkillAtk,"NW_BASIC_GRENADE",120;
+          bonus2 bSkillAtk,"NW_HASTY_FIRE_IN_THE_HOLE",120;
+        }
+      }
+  # Sanctified Shadow Shield: Adds its missing cast time reduction.
+  - Id: 1270049
+    AegisName: Clear_Shield_Shadow3_TW
+    Script: |
+      bonus bMaxHPrate,2*(getrefine()/2);
+      bonus bMaxSPrate,2*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bAllTraitStats,8;
+      }
+      if (getrefine() >= 9) {
+        bonus bShortAtkRate,10;
+        bonus bLongAtkRate,10;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bIgnoreDefRaceRate,RC_All,100;
+        bonus2 bIgnoreMdefRaceRate,RC_All,100;
+      }
+      bonus bFixedCast,-100*(getrefine()/3);

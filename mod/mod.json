@@ -1,8 +1,8 @@
 {
   "name": "item-repair-hub",
-  "version": "2.12.0",
+  "version": "2.14.0",
   "author": "DaggerHashimoto",
-  "description": "Renewal and pre-renewal. Give weapons and armor optional skills and attack autocasts, adjust class access and transfer rules, and change the gear you wear live in game with no restart (Live changes). In renewal it also restores iRO item effects (missing refine tiers, autocasts and Base Level bonuses) for 77 items. Save & Export, replace the mod folder, then Apply & restart for lasting edits.",
+  "description": "Renewal and pre-renewal. Give weapons and armor optional skills and attack autocasts, adjust class access and transfer rules, and change the gear you wear live in game with no restart (Live changes). In renewal it also restores iRO item effects (missing refine tiers, autocasts and Base Level bonuses) for 77 items and missing cast time and Grade bonuses for 149. A Stone Enchanter in Prontera puts costume stones, effects and footprints on your costumes. Save & Export, replace the mod folder, then Apply & restart for lasting edits.",
   "requires": {
     "app": ">=1.7.4",
     "era": "any"
@@ -166,6 +166,18 @@
       "type": "boolean",
       "default": true,
       "label": "iRO effect repairs (76 items)"
+    },
+    {
+      "key": "fx_iro_grades",
+      "type": "boolean",
+      "default": true,
+      "label": "Cast time & Grade repairs (149 items)"
+    },
+    {
+      "key": "npc_stones",
+      "type": "boolean",
+      "default": true,
+      "label": "Stone Enchanter NPC (Prontera and Malangdo)"
     },
     {
       "key": "show_support",
