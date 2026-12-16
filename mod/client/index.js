@@ -1,6 +1,8 @@
-// Item Repair Hub v2.14.1: native game window and Save & Export workflow.
-import {badgeLauncher} from './launcher-v2.14.1.js';
-// v2.14.1: the window frame and sizes, as in Item Collection UI. The client writes its own width and height on the
+// Item Repair Hub v2.15.1: native game window and Save & Export workflow.
+import {badgeLauncher} from './launcher-v2.15.1.js';
+import {hatsAboveHair,widePictures} from './costume-view-v2.15.1.js';
+import {previewStage} from './preview-stage-v2.15.1.js';
+// v2.15.1: the window frame and sizes, as in Item Collection UI. The client writes its own width and height on the
 // window at every drag, so the player's size wins with !important and never passes the screen.
 const FRAME_STYLE=`
 .frame { background: #dfe6fa; border: 1px solid #7f97d8; border-radius: 12px; box-shadow: 0 10px 34px rgba(36, 44, 96, .45); }
@@ -15,6 +17,7 @@ const FRAME_STYLE=`
 .frame.moving { will-change: transform; }
 `;
 export const WINDOW_SIZES={small:[680,540],normal:[780,620],large:[920,700],largest:[1080,800]};
+const HATS_KEY='hats-above-hair-v1';
 const DISPLAY_KEY='display-v1',LEVELS=['small','normal','large','largest'];
 const cleanDisplay=v=>({window:LEVELS.includes(v?.window)?v.window:'normal',text:LEVELS.includes(v?.text)?v.text:'normal',image:LEVELS.includes(v?.image)?v.image:'normal'});
 export default function init(parameters,api){
@@ -34,6 +37,17 @@ export default function init(parameters,api){
   applyWindow();
   Promise.resolve(api.preferences.get(DISPLAY_KEY,null)).then(v=>{display=cleanDisplay(v);applyWindow();}).catch(()=>{});
   const frame=document.createElement('iframe');frame.src=new URL('./editor/index.html',import.meta.url).href;frame.title='Item Repair Hub editor';frame.style.cssText='width:100%;height:100%;border:0;display:block';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads');
+  // Hats above costume hair (on unless switched off in the Preview tab), and wider pictures in the equipment windows.
+  const hats=hatsAboveHair(api),narrowPictures=widePictures(api);let hatsOn=true;
+  Promise.resolve(api.preferences.get(HATS_KEY,true)).then(v=>{hatsOn=v!==false;hats.set(hatsOn);}).catch(()=>{});
+  // The editor is same-origin, so it reads the character's picture straight from this page.
+  const stage=previewStage(api,()=>win.isOpen());let wanted=false;
+  frame.addEventListener('load',()=>{try{frame.contentWindow.irhStage=stage;if(wanted){wanted=false;frame.contentWindow.irhOpenPreview();}}catch{}});
+  const offEvent=api.on('server:event',({command,text})=>{
+    if(command!=='irh'||String(text).trim()!=='preview')return;
+    win.show();
+    if(frame.contentWindow?.irhStage)frame.contentWindow.irhOpenPreview();else wanted=true;
+  });
   async function receive(event){
     if(event.source!==frame.contentWindow||event.origin!==location.origin||event.data?.type!=='irh-native-request')return;
     const {id,op,value}=event.data;if(!Number.isSafeInteger(id)||id<1)return;
@@ -43,6 +57,8 @@ export default function init(parameters,api){
       else if(op==='draft'){if(value!=='renewal'&&value!=='pre-renewal')throw Error('Invalid era.');result=await api.preferences.get(draftKey(value),null);}
       else if(op==='save'){if(!value||value.schema!==1||!Array.isArray(value.entries)||JSON.stringify(value).length>1024*1024)throw Error('Invalid or oversized draft.');await api.preferences.set(draftKey(value.era),value);result={saved:true};}
       else if(op==='probe'){if(!Number.isSafeInteger(value)||value<1||value>2147483647)throw Error('Invalid item ID.');result=await api.server.request('irhprobe',String(value),{timeout:5000});}
+      else if(op==='look')result=await api.server.request('irhprobe','look',{timeout:5000});
+      else if(op==='hats'){if(value!==null&&typeof value!=='boolean')throw Error('Invalid choice.');if(value!==null){hatsOn=value;hats.set(value);await api.preferences.set(HATS_KEY,value);}result={on:hatsOn,supported:hats.installed()};}
       else if(op==='live'){if(typeof value!=='string'||value.length>200)throw Error('Invalid live request.');result=await api.server.request('irhapply',value,{timeout:6000});}
       // Names, descriptions and icons from the client's own item tables (Live changes, Included repairs).
       else if(op==='item'){if(!Array.isArray(value)||value.length>40||!value.every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid item list.');result=[];for(const id of value){let it=null,icon=null;try{it=api.items?await api.items.get(id):null;}catch{}try{icon=api.items?await api.items.icon(id):null;}catch{}result.push({id,name:typeof it?.name==='string'?it.name:null,description:Array.isArray(it?.description)||typeof it?.description==='string'?it.description:null,icon:typeof icon==='string'?icon:null});}}
@@ -55,7 +71,7 @@ export default function init(parameters,api){
     }catch(e){frame.contentWindow.postMessage({type:'irh-native-reply',id,error:e.message||String(e)},location.origin);}
   }
   window.addEventListener('message',receive);win.body.style.cssText='padding:0;display:flex;flex-direction:column;overflow:hidden';frame.style.flex='1';frame.style.minHeight='0';win.body.append(frame);
-  // The IRH badge: only in game, left of the RODEX icon, draggable (v2.14.1).
+  // The IRH badge: only in game, left of the RODEX icon, draggable (v2.15.1).
   const pictures={};for(const state of ['rest','hover','down'])pictures[state]=new URL(`./launcher-badge-${state}.png`,import.meta.url).href;
   const launcher=badgeLauncher(api,()=>win.toggle(),pictures);
   // Escape menu: open the editor, and put the badge back by RODEX. api.ui.menuButton is absent in an older app.
@@ -65,5 +81,5 @@ export default function init(parameters,api){
     add('open','Item Repairs',()=>win.toggle());
     add('reset','Reset Item Repairs icon',()=>launcher.reset());
   }
-  const dispose=()=>{launcher.dispose();for(const off of menu){try{off?.();}catch{}}window.removeEventListener('message',receive);win.hide();};api.cleanup(dispose);return dispose;
+  const dispose=()=>{launcher.dispose();hats.dispose();narrowPictures();stage.stop();offEvent?.();for(const off of menu){try{off?.();}catch{}}window.removeEventListener('message',receive);win.hide();};api.cleanup(dispose);return dispose;
 }
