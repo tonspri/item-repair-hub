@@ -1,0 +1,2650 @@
+# Set bonuses of the server that repeat a Grade bonus its item gives itself with Item Repair Hub on.
+# Same sets, same bonuses; the repeated Grade lines wait while $@irh_own_grade says the item gives them.
+Header:
+  Type: COMBO_DB
+  Version: 1
+
+Body:
+  - Combos:
+      - Combo:
+          - Fog_Dew_Sword_LT
+          - Sharp_Wind_Sword
+    Script: |
+      .@own = ($@irh_own_grade[510060] == 1);
+      .@sum = getequiprefinerycnt(EQI_HAND_R)+getequiprefinerycnt(EQI_HAND_L);
+      bonus bBaseAtk,15*(.@sum/3);
+      bonus bAtkRate,4*(.@sum/5);
+      if (BaseLevel >= 210) {
+         bonus bPAtk,1;
+         bonus bPow,2;
+      }
+      if (.@sum >= 14) {
+         bonus2 bSkillCooldown,"KO_JYUMONJIKIRI",-2000;
+         bonus2 bSkillAtk,"KO_JYUMONJIKIRI",35;
+         if (.@sum >= 16) {
+            .@a = getskilllv("OB_ZANGETSU");
+            .@b = getskilllv("KG_KAGEHUMI");
+            if (.@a > .@b)
+               skill "OB_ZANGETSU",.@a;
+            else
+               skill "KG_KAGEHUMI",.@b;
+            bonus2 bAddEle,Ele_All,15;
+            if (.@sum >= 18) {
+               bonus2 bSkillAtk,"KO_JYUMONJIKIRI",25;
+               if (.@sum >= 20) {
+                  bonus2 bAddSize,Size_All,15;
+               }
+            }
+         }
+      }
+      if (getequipid(EQI_HAND_R) == 510060)
+         .@g = getenchantgrade(EQI_HAND_R);
+      else
+         .@g = getenchantgrade(EQI_HAND_L);
+      if (!.@own && .@g >= ENCHANTGRADE_D) {
+         bonus bAtkRate,3;
+         if (.@g >= ENCHANTGRADE_C) {
+            bonus bLongAtkRate,15;
+            bonus bPAtk,1;
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus bPAtk,2;
+               bonus bPow,3;
+            }
+         }
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Melee1
+          - Thanos_Spear_AD
+    Script: |
+      .@own = ($@irh_own_grade[313712] == 1);
+      bonus2 bSkillAtk,"LG_HESPERUSLIT",10;
+      bonus2 bSkillAtk,"IG_OVERSLASH",10;
+      bonus2 bSkillAtk,"IG_OVERSLASH",1*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bPow,1;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,1;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Melee2
+          - Thanos_Spear_AD
+    Script: |
+      .@own = ($@irh_own_grade[313713] == 1);
+      bonus2 bSkillAtk,"LG_HESPERUSLIT",15;
+      bonus2 bSkillAtk,"IG_OVERSLASH",15;
+      bonus2 bSkillAtk,"IG_OVERSLASH",2*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bPow,2;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,2;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Melee3
+          - Thanos_Spear_AD
+    Script: |
+      .@own = ($@irh_own_grade[313714] == 1);
+      bonus2 bSkillAtk,"LG_HESPERUSLIT",25;
+      bonus2 bSkillAtk,"IG_OVERSLASH",25;
+      bonus2 bSkillAtk,"IG_OVERSLASH",3*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,3;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Range1
+          - Thanos_Violin_AD
+    Script: |
+      .@own = ($@irh_own_grade[313715] == 1);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",10;
+      bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",10;
+      bonus bLongAtkRate,2*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bCon,1;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,1;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Range2
+          - Thanos_Violin_AD
+    Script: |
+      .@own = ($@irh_own_grade[313716] == 1);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",15;
+      bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",15;
+      bonus bLongAtkRate,4*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bCon,2;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,2;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Range3
+          - Thanos_Violin_AD
+    Script: |
+      .@own = ($@irh_own_grade[313717] == 1);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",25;
+      bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",25;
+      bonus bLongAtkRate,6*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bCon,3;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,3;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Magic1
+          - Thanos_Dagger_AD
+    Script: |
+      .@own = ($@irh_own_grade[313718] == 1);
+      bonus2 bSkillAtk,"ABC_FROM_THE_ABYSS",10;
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",10;
+      bonus2 bSkillAtk,"ABC_FROM_THE_ABYSS",3*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bSpl,1;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bSmatk,1;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Magic2
+          - Thanos_Dagger_AD
+    Script: |
+      .@own = ($@irh_own_grade[313719] == 1);
+      bonus2 bSkillAtk,"ABC_FROM_THE_ABYSS",15;
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",15;
+      bonus2 bSkillAtk,"ABC_FROM_THE_ABYSS",6*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bSpl,2;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bSmatk,2;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Magic3
+          - Thanos_Dagger_AD
+    Script: |
+      .@own = ($@irh_own_grade[313720] == 1);
+      bonus2 bSkillAtk,"ABC_FROM_THE_ABYSS",25;
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",25;
+      bonus2 bSkillAtk,"ABC_FROM_THE_ABYSS",9*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bSpl,3;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bSmatk,3;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Fight1
+          - Thanos_Katar_AD
+    Script: |
+      .@own = ($@irh_own_grade[313721] == 1);
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",10;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",10;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",6*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bSta,1;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,1;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Fight2
+          - Thanos_Katar_AD
+    Script: |
+      .@own = ($@irh_own_grade[313722] == 1);
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",15;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",15;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",9*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bSta,2;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,2;
+      }
+  - Combos:
+      - Combo:
+          - Thanos_Fight3
+          - Thanos_Katar_AD
+    Script: |
+      .@own = ($@irh_own_grade[313723] == 1);
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",25;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",25;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",12*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_D) {
+        bonus bSta,3;
+      }
+      if (!.@own && getenchantgrade(None) >= ENCHANTGRADE_C) {
+        bonus bPatk,3;
+      }
+  - Combos:
+      - Combo:
+          - Eremes_Card
+          - Rekenber_Celestial_US
+    Script: |
+      .@own = ($@irh_own_grade[400718] == 1);
+      bonus bPatk,10;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bAtkRate,15;
+      }
+  - Combos:
+      - Combo:
+          - P_Soldier_Skeleton_Card
+          - Bijou_Hat_US
+    Script: |
+      .@own = ($@irh_own_grade[400738] == 1);
+      bonus bCritAtkRate,25;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,10;
+        bonus bMaxSPrate,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bPow,15;
+        bonus bSpl,15;
+      }
+  - Combos:
+      - Combo:
+          - Sealed_Mistress_Card
+          - Misst_J_Tiara
+    Script: |
+      .@own = ($@irh_own_grade[400936] == 1);
+      bonus bFixedCast,-100;
+      bonus2 bMagicAddClass,Class_Boss,7;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus2 bSkillAtk,"EM_CONFLAGRATION",30;
+        bonus2 bSkillAtk,"EM_LIGHTNING_LAND",30;
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",30;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"EM_DIAMOND_STORM",30;
+        bonus2 bSkillAtk,"EM_TERRA_DRIVE",30;
+      }
+  - Combos:
+      - Combo:
+          - RepairRobot_T_Card
+          - Robotic_Valk_US
+    Script: |
+      .@own = ($@irh_own_grade[400948] == 1);
+      bonus bPow,15;
+      bonus bDelayrate,-20;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,150;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus bMaxHPrate,40;
+        bonus bMaxSPrate,40;
+      }
+  - Combos:
+      - Combo:
+          - Yoyo_Egg
+          - Great_Yoyo_US
+    Script: |
+      .@own = ($@irh_own_grade[400974] == 1);
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,8;
+        bonus bAllStats,8;
+      }
+  - Combos:
+      - Combo:
+          - Iara_Card
+          - Boitata_Cap_US
+    Script: |
+      .@own = ($@irh_own_grade[401002] == 1);
+      bonus bPow,3;
+      bonus bCritAtkRate,10;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bCrt,3;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus bPow,7;
+        bonus bCrt,7;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bCritAtkRate,30;
+      }
+  - Combos:
+      - Combo:
+          - Piranha_Card
+          - Boitata_Cap_US
+    Script: |
+      .@own = ($@irh_own_grade[401002] == 1);
+      bonus bPow,3;
+      bonus bCritAtkRate,10;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bCrt,3;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus bPow,7;
+        bonus bCrt,7;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bCritAtkRate,30;
+      }
+  - Combos:
+      - Combo:
+          - CUITE_Card_J
+          - Great_Wolf_US
+    Script: |
+      .@own = ($@irh_own_grade[401012] == 1);
+      bonus bMaxHPrate,100;
+      bonus bMaxSPrate,50;
+      bonus bAllTraitStats,25;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bAllStats,8;
+        bonus bAllTraitStats,8;
+      }
+  - Combos:
+      - Combo:
+          - Aliot_EGG
+          - Great_Kiel_US
+    Script: |
+      .@own = ($@irh_own_grade[401043] == 1);
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bAllStats,8;
+        bonus bAllTraitStats,8;
+      }
+  - Combos:
+      - Combo:
+          - Mole_Card
+          - Bankrupt_Headgear_US
+    Script: |
+      .@own = ($@irh_own_grade[401290] == 1);
+      bonus2 bSkillAtk,"MC_MAMMONITE",100*getequiprefinerycnt(EQI_HEAD_TOP);
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bMaxHP,20000;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,150;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus bSpeedRate,25;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bPatk,10;
+        bonus bPow,10;
+        bonus bAllStats,10;
+      }
+  - Combos:
+      - Combo:
+          - Gryphon_Card
+          - Great_Gryphon_US
+    Script: |
+      .@own = ($@irh_own_grade[401307] == 1);
+      bonus bAllStats,7;
+      bonus bAllTraitStats,7;
+      bonus bCritical,30;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,8;
+        bonus bAllStats,8;
+      }
+  - Combos:
+      - Combo:
+          - Tendrilion_Card
+          - Future_Tiger_US
+    Script: |
+      .@own = ($@irh_own_grade[401459] == 1);
+      bonus bPatk,5;
+      bonus2 bAddSize,Size_All,20;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,20;
+        bonus bMaxSPrate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus bAllStats,10;
+        bonus bAllTraitStats,10;
+      }
+  - Combos:
+      - Combo:
+          - Aquila_Card
+          - Blighted_Skullcap_US
+    Script: |
+      .@own = ($@irh_own_grade[401544] == 1);
+      skill "AG_DEADLY_PROJECTION",5;
+      bonus4 bAutoSpellOnSkill,"AG_DEADLY_PROJECTION","EM_VENOM_SWAMP",5,300;
+      bonus2 bSkillAtk,"EM_VENOM_SWAMP",300;
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_D) {
+        bonus2 bMagicAtkEle,Ele_Poison,20;
+        bonus2 bMagicAtkEle,Ele_Dark,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HEAD_TOP) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",50;
+        bonus2 bSkillAtk,"AG_DEADLY_PROJECTION",50;
+      }
+  - Combos:
+      - Combo:
+          - Piece_Of_Angent_Skin
+          - Violent_D_S_Armor_LT
+    Script: |
+      .@own = ($@irh_own_grade[450357] == 1);
+      bonus2 bMagicAddRace,RC_All,12;
+      bonus2 bMagicAddEle,Ele_All,2*(getequiprefinerycnt(EQI_ARMOR)/2);
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,12;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Drag_Manteau
+          - Abbys_L_H_Armor_LT
+    Script: |
+      .@own = ($@irh_own_grade[450358] == 1);
+      bonus2 bAddRace,RC_All,12;
+      bonus2 bAddEle,Ele_All,2*(getequiprefinerycnt(EQI_ARMOR)/2);
+      bonus2 bAddClass,Class_Boss,7;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bAtkRate,12;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Orc_Load_Card
+          - Orc_Ancestor_US
+    Script: |
+      .@own = ($@irh_own_grade[450374] == 1);
+      bonus bPow,10;
+      bonus bDef,200;
+      if (getequiprefinerycnt(EQI_ARMOR) >= 11) {
+        bonus2 bAddSize,Size_All,25;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bAtkRate,7;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bPow,7;
+        bonus bPatk,10;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_ARMOR) >= 12) {
+        bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",50;
+      }
+  - Combos:
+      - Combo:
+          - Lord_Of_Death_Card
+          - Rest_In_Peace_US
+    Script: |
+      .@own = ($@irh_own_grade[450439] == 1);
+      bonus bPow,25;
+      bonus bSpl,25;
+      bonus2 bAddClass,Class_Boss,30;
+      bonus2 bMagicAddClass,Class_Boss,30;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus2 bAddRace,RC_All,15;
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        skill "GC_HALLUCINATIONWALK",5;
+        bonus2 bSkillCooldown,"GC_HALLUCINATIONWALK",-180000;
+      }
+  - Combos:
+      - Combo:
+          - Unknown_Swordman_Card
+          - Saint_Knight_US
+    Script: |
+      .@own = ($@irh_own_grade[450442] == 1);
+      bonus bMaxHPrate,30;
+      bonus bMaxSPrate,30;
+      skill "MG_ENERGYCOAT",1;
+      if (getequiprefinerycnt(EQI_ARMOR) >= 13) {
+        bonus2 bAddClass,Class_All,40;
+        bonus2 bMagicAddClass,Class_All,40;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bVariableCastrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bSmatk,15;
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-1000;
+      }
+  - Combos:
+      - Combo:
+          - Chaos_Acolyte_Card
+          - Dark_Acolyte_US
+    Script: |
+      .@own = ($@irh_own_grade[450444] == 1);
+      bonus bPow,6;
+      bonus bSpl,6;
+      bonus bDelayrate,-6;
+      bonus bSpeedRate,25;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bVariableCastrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bSmatk,15;
+        bonus bPatk,15;
+      }
+  - Combos:
+      - Combo:
+          - Marine_Sphere_Card
+          - Iron_Will_US
+    Script: |
+      .@own = ($@irh_own_grade[450464] == 1);
+      bonus bBaseAtk,200;
+      bonus2 bAddSize,Size_All,20;
+      if (getequiprefinerycnt(EQI_ARMOR) >= 12) {
+        bonus bPow,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bAtkRate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus4 bAutoSpellOnSkill,"NC_SELFDESTRUCTION","RK_IGNITIONBREAK",5,1000;
+        bonus4 bAutoSpellOnSkill,"NC_SELFDESTRUCTION","LG_EARTHDRIVE",5,1000;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_ARMOR) >= 14) {
+        bonus bShortAtkRate,40;
+        bonus bLongAtkRate,40;
+      }
+  - Combos:
+      - Combo:
+          - Alicel_Card
+          - Kiel_Uniform_US
+    Script: |
+      .@own = ($@irh_own_grade[450468] == 1);
+      if (getequiprefinerycnt(EQI_ARMOR) >= 12) {
+        bonus bLongAtkRate,30;
+      }
+      if (getequiprefinerycnt(EQI_ARMOR) >= 12) {
+        bonus2 bSkillAtk,"MT_A_MACHINE",75;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus2 bIgnoreDefClassRate,Class_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus bShortAtkRate,15;
+        bonus bLongAtkRate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"MT_A_MACHINE",75;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_ARMOR) >= 14) {
+        bonus bShortAtkRate,40;
+        bonus bLongAtkRate,40;
+      }
+  - Combos:
+      - Combo:
+          - Silva_Papilia_Card
+          - Thorn_Armor_US
+    Script: |
+      .@own = ($@irh_own_grade[450516] == 1);
+      bonus bPow,25;
+      bonus bCon,25;
+      bonus2 bAddEle,Ele_All,25;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus bVariableCastrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-20;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",50;
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",50;
+      }
+  - Combos:
+      - Combo:
+          - LivingDead_Card
+          - Tiara_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[450526] == 1);
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bMatk,100;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+  - Combos:
+      - Combo:
+          - Smile_Giver_Card
+          - Doram_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[450535] == 1);
+      bonus bMatk,200;
+      bonus2 bMagicAtkEle,Ele_All,20;
+      if (getequiprefinerycnt(EQI_ARMOR) >= 13) {
+        bonus bSpl,15;
+      }
+      if (getequiprefinerycnt(EQI_ARMOR) >= 14) {
+        bonus2 bSkillCooldown,"SH_HYUN_ROKS_BREEZE",-1500;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,20;
+        bonus2 bMagicAtkEle,Ele_All,20;
+      }
+  - Combos:
+      - Combo:
+          - Deviling_Card
+          - Novice_Follower1_US
+    Script: |
+      .@own = ($@irh_own_grade[450536] == 1);
+      if (getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        skill "GC_DARKCROW",5;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+        bonus bPow,5;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        skill "GN_REMODELING_CART",5;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        skill "GN_CARTBOOST",1;
+        autobonus3 "{ bonus bAllStats,30; }",1000,15000,"GN_CARTBOOST";
+      }
+  - Combos:
+      - Combo:
+          - Knight_Windstorm_Card
+          - November_Rain_US
+    Script: |
+      .@own = ($@irh_own_grade[450566] == 1);
+      bonus bMatk,250;
+      bonus2 bMagicAtkEle,Ele_Water,50;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Water,20;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus2 bSkillCooldown,"AG_CRYSTAL_IMPACT",-1000;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"AG_CRYSTAL_IMPACT",50;
+      }
+  - Combos:
+      - Combo:
+          - Faceworm_D_Card
+          - Kage_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[450578] == 1);
+      bonus bPow,10;
+      bonus2 bAddSize,Size_All,20;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,20;
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        autobonus3 "{ bonus bAllStats,60; bonus bFlee2,60; }",1000,30000,"NJ_NEN";
+      }
+  - Combos:
+      - Combo:
+          - Garm_Card
+          - Stormy_December_US
+    Script: |
+      .@own = ($@irh_own_grade[450601] == 1);
+      bonus bSmatk,20;
+      bonus2 bMagicAtkEle,Ele_Water,50;
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Water,20;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_B) {
+        bonus bMatk,200;
+      }
+      if (!.@own && getenchantgrade(EQI_ARMOR) >= ENCHANTGRADE_A) {
+        bonus bSmatk,20;
+      }
+  - Combos:
+      - Combo:
+          - Dark_Priest_Egg
+          - Apostate_Shield_US
+    Script: |
+      .@own = ($@irh_own_grade[460111] == 1);
+      bonus bBaseAtk,150;
+      bonus bMatk,150;
+      bonus2 bSubClass,Class_Normal,15;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+  - Combos:
+      - Combo:
+          - OminousTurtleG_Card
+          - Hard_T_shell_LT
+    Script: |
+      .@own = ($@irh_own_grade[460115] == 1);
+      bonus2 bSubRace,RC_All,30;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMres,30;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_A) {
+        bonus2 bAddSize,Size_All,3*(getequiprefinerycnt(EQI_HAND_L)/4);
+      }
+  - Combos:
+      - Combo:
+          - Saint_Knight_US
+          - Dragonic_Shield_US
+    Script: |
+      .@own = ($@irh_own_grade[460117] == 1);
+      bonus bBaseAtk,200;
+      bonus bMatk,200;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",75;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",75;
+      }
+  - Combos:
+      - Combo:
+          - Ancient_Sta_Golem_Card
+          - Stone_Shield_US
+    Script: |
+      .@own = ($@irh_own_grade[460130] == 1);
+      bonus bMaxHP,10000;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,10;
+      }
+  - Combos:
+      - Combo:
+          - Cocytus_Armor_US
+          - Wind_Insect_Shield_US
+    Script: |
+      .@own = ($@irh_own_grade[460136] == 1);
+      bonus bSpl,-100;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bSpl,7;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",60;
+        bonus2 bSkillAtk,"WZ_VERMILION",60;
+      }
+  - Combos:
+      - Combo:
+          - Basilisk1_Card
+          - Trap_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[460138] == 1);
+      bonus bBaseAtk,200;
+      bonus2 bSkillAtk,"WH_SOLIDTRAP",20;
+      bonus2 bSkillAtk,"WH_FLAMETRAP",20;
+      bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",20;
+      bonus2 bSkillAtk,"WH_SWIFTTRAP",20;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"WH_SOLIDTRAP",70;
+        bonus2 bSkillAtk,"WH_FLAMETRAP",70;
+        bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",70;
+        bonus2 bSkillAtk,"WH_SWIFTTRAP",70;
+      }
+  - Combos:
+      - Combo:
+          - Mysteltainn_Card
+          - GEMS_DarkBlood_UPD
+    Script: |
+      .@own = ($@irh_own_grade[460167] == 1);
+      bonus2 bAddSize,Size_All,20;
+      bonus2 bMagicAddSize,Size_All,20;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bDef,50;
+        bonus bMdef,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bPow,2;
+        bonus bSpl,2;
+        bonus bCon,2;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,8;
+        bonus2 bMagicAddRace,RC_All,8;
+      }
+  - Combos:
+      - Combo:
+          - Tirfing_Card
+          - GEMS_DarkBlood_UPD
+    Script: |
+      .@own = ($@irh_own_grade[460167] == 1);
+      bonus2 bAddSize,Size_All,20;
+      bonus2 bMagicAddSize,Size_All,20;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bDef,50;
+        bonus bMdef,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bPow,2;
+        bonus bSpl,2;
+        bonus bCon,2;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,8;
+        bonus2 bMagicAddRace,RC_All,8;
+      }
+  - Combos:
+      - Combo:
+          - Executioner_Card
+          - GEMS_DarkBlood_UPD
+    Script: |
+      .@own = ($@irh_own_grade[460167] == 1);
+      bonus2 bAddSize,Size_All,20;
+      bonus2 bMagicAddSize,Size_All,20;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_D) {
+        bonus bDef,50;
+        bonus bMdef,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bPow,2;
+        bonus bSpl,2;
+        bonus bCon,2;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,8;
+        bonus2 bMagicAddRace,RC_All,8;
+      }
+  - Combos:
+      - Combo:
+          - MD_Airboat_Card7
+          - Venom_Shield_US
+    Script: |
+      .@own = ($@irh_own_grade[460185] == 1);
+      bonus bPatk,30;
+      bonus bPow,30;
+      bonus2 bAddSize,Size_All,60;
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"SO_POISON_BUSTER",50*(BaseLevel/20);
+        bonus2 bSkillAtk,"SO_CLOUD_KILL",50*(BaseLevel/20);
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_L) >= ENCHANTGRADE_A) {
+        skill "CR_FULLPROTECTION",2;
+      }
+  - Combos:
+      - Combo:
+          - Lord_Of_Death_Card
+          - Knight_Shoes_US
+    Script: |
+      .@own = ($@irh_own_grade[470340] == 1);
+      bonus bBaseAtk,150;
+      bonus bPow,20;
+      bonus2 bAddSize,Size_All,6*(getequiprefinerycnt(EQI_SHOES)/2);
+      if (Class == JOB_SWORDMAN) {
+        bonus bBaseAtk,250;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bAllTraitStats,10;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bMaxHPrate,50;
+      }
+  - Combos:
+      - Combo:
+          - Sealed_F_Bishop_Card
+          - Corruption_Boots_US
+    Script: |
+      .@own = ($@irh_own_grade[470343] == 1);
+      bonus2 bMagicAddClass,Class_Boss,20;
+      if (getequiprefinerycnt(EQI_SHOES) >= 14) {
+        autobonus "{ bonus bInt,100; bonus bDex,100; bonus bLuk,100; bonus bSpl,25; }",20,5000,BF_MAGIC;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddClass,Class_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bSpl,8*(getequiprefinerycnt(EQI_SHOES)/2);
+      }
+  - Combos:
+      - Combo:
+          - Abbys_L_H_Armor_LT
+          - Dragon_Shoes_US
+    Script: |
+      .@own = ($@irh_own_grade[470345] == 1);
+      bonus bBaseAtk,200;
+      bonus2 bAddEle,Ele_All,20;
+      if (getequiprefinerycnt(EQI_SHOES) >= 13) {
+        bonus2 bAddClass,Class_All,25;
+      }
+      autobonus "{ bonus bStr,150; bonus bDex,150; bonus bLuk,150; }",50,20000,BF_SHORT|BF_WEAPON;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+        bonus bPatk,20;
+      }
+  - Combos:
+      - Combo:
+          - Dragon_Shoes_US
+          - Battle_Aura_Manteau_LT
+    Script: |
+      .@own = ($@irh_own_grade[470345] == 1);
+      bonus bBaseAtk,200;
+      bonus2 bAddEle,Ele_All,20;
+      if (getequiprefinerycnt(EQI_SHOES) >= 13) {
+        bonus2 bAddClass,Class_All,25;
+      }
+      autobonus "{ bonus bStr,150; bonus bDex,150; bonus bLuk,150; }",50,20000,BF_SHORT|BF_WEAPON;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+        bonus bPatk,20;
+      }
+  - Combos:
+      - Combo:
+          - Hell_Poodle_Card
+          - Dark_Chaser_US
+    Script: |
+      .@own = ($@irh_own_grade[470349] == 1);
+      bonus bMatk,100;
+      bonus bSpl,10;
+      bonus2 bMagicAtkEle,Ele_All,20;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bSpl,5;
+        skill "WL_RECOGNIZEDSPELL",1;
+      }
+  - Combos:
+      - Combo:
+          - Schmidt_Card
+          - Ancient_Royal_US
+    Script: |
+      .@own = ($@irh_own_grade[470352] == 1);
+      bonus bBaseAtk,350;
+      bonus bMatk,350;
+      bonus bPow,35;
+      bonus bSpl,35;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bSubClass,Class_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bAllTraitStats,12;
+      }
+  - Combos:
+      - Combo:
+          - Osiris_Card
+          - Applause_Sandal_LT
+    Script: |
+      .@own = ($@irh_own_grade[470354] == 1);
+      bonus bDelayrate,-10;
+      bonus bAllStats,1*getequiprefinerycnt(EQI_SHOES);
+      bonus bAtkRate,1*getequiprefinerycnt(EQI_SHOES);
+      bonus bMatkRate,1*getequiprefinerycnt(EQI_SHOES);
+      bonus bAllTraitStats,2*(getequiprefinerycnt(EQI_SHOES)/2);
+      bonus bPatk,2*(getequiprefinerycnt(EQI_SHOES)/2);
+      bonus bSmatk,2*(getequiprefinerycnt(EQI_SHOES)/2);
+      bonus bShortAtkRate,25;
+      bonus bLongAtkRate,25;
+      bonus2 bMagicAtkEle,Ele_All,25;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bSpl,3;
+        bonus bCon,3;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bAddEle,Ele_All,12;
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus2 bAddClass,Class_All,12;
+        bonus2 bMagicAddClass,Class_All,12;
+      }
+  - Combos:
+      - Combo:
+          - Ceres_Armor_TW_LT
+          - Apollo_Armor_TW_LT
+          - Mars_Armor_TW_LT
+          - Vinus_Armor_TW_LT
+          - Vulcan_Armor_TW_LT
+          - Olympian_Boots_US
+    Script: |
+      .@own = ($@irh_own_grade[470355] == 1);
+      bonus bBaseAtk,200;
+      bonus bMatk,200;
+      bonus2 bAddEle,Ele_All,20;
+      bonus2 bMagicAddEle,Ele_All,20;
+      if (getequiprefinerycnt(EQI_SHOES) >= 14) {
+        bonus bAllStats,10;
+        bonus bAllTraitStats,10;
+        bonus2 bAddClass,Class_All,30;
+        bonus2 bMagicAddClass,Class_All,30;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bSmatk,20;
+        bonus bPatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_SHOES) >= 14) {
+        autobonus "{ bonus bStr,175; bonus bInt,175; bonus bDex,175; bonus bLuk,175; }",50,10000,BF_WEAPON|BF_MAGIC;
+      }
+  - Combos:
+      - Combo:
+          - Jupiter_Armor_TW_LT
+          - Apollo_Armor_TW_LT
+          - Mars_Armor_TW_LT
+          - Vinus_Armor_TW_LT
+          - Vulcan_Armor_TW_LT
+          - Olympian_Boots_US
+    Script: |
+      .@own = ($@irh_own_grade[470355] == 1);
+      bonus bBaseAtk,200;
+      bonus bMatk,200;
+      bonus2 bAddEle,Ele_All,20;
+      bonus2 bMagicAddEle,Ele_All,20;
+      if (getequiprefinerycnt(EQI_SHOES) >= 14) {
+        bonus bAllStats,10;
+        bonus bAllTraitStats,10;
+        bonus2 bAddClass,Class_All,30;
+        bonus2 bMagicAddClass,Class_All,30;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bSmatk,20;
+        bonus bPatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_SHOES) >= 14) {
+        autobonus "{ bonus bStr,175; bonus bInt,175; bonus bDex,175; bonus bLuk,175; }",50,10000,BF_WEAPON|BF_MAGIC;
+      }
+  - Combos:
+      - Combo:
+          - Flush_Sandals_US
+          - F_Ein_1HDAGGER
+    Script: |
+      .@own = ($@irh_own_grade[470362] == 1);
+      bonus bPow,15;
+      bonus bPatk,15;
+      bonus2 bSkillAtk,"SHC_SHADOW_STAB",20;
+      bonus2 bAddSize,Size_All,10*getequiprefinerycnt(EQI_HAND_R);
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,7;
+      }
+  - Combos:
+      - Combo:
+          - Mocadas_Boots_US
+          - Mocadas_Knuckle
+    Script: |
+      .@own = ($@irh_own_grade[470363] == 1);
+      bonus bPow,15;
+      bonus bPatk,15;
+      bonus2 bSkillAtk,"IQ_THIRD_FLAME_BOMB",20;
+      bonus2 bAddSize,Size_All,10*getequiprefinerycnt(EQI_HAND_R);
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bMaxHPrate,15;
+        bonus bMaxSPrate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,7;
+      }
+  - Combos:
+      - Combo:
+          - Goblin_Leader_Card
+          - Ancient_Sky_US
+    Script: |
+      .@own = ($@irh_own_grade[470372] == 1);
+      if (getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bPow,15;
+        bonus bCon,15;
+        bonus bSpeedRate,25;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bSkillCooldown,"SKE_TWINKLING_GALAXY",-5000;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_SHOES) >= 15) {
+        bonus bAllTraitStats,20;
+        bonus2 bAddClass,Class_All,20;
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+  - Combos:
+      - Combo:
+          - Poison_Toad_Card
+          - Poison_Shoes
+          - Poison_Shoes_US
+    Script: |
+      .@own = ($@irh_own_grade[470382] == 1);
+      bonus bAllStats,15;
+      bonus bBaseAtk,150;
+      bonus bMatk,150;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bPow,4;
+        bonus bSpl,4;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bAllTraitStats,12;
+      }
+  - Combos:
+      - Combo:
+          - Grand_Pere_Card
+          - Last_Performer_US
+    Script: |
+      .@own = ($@irh_own_grade[470404] == 1);
+      bonus bPow,25;
+      bonus bCon,25;
+      bonus bLongAtkRate,30;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM",20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bSkillAtk,"TR_ROSEBLOSSOM",20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"TR_RHYTHMSHOOTING",20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-500;
+      }
+  - Combos:
+      - Combo:
+          - Circul_Follower_US
+          - Circul_Of_Life_Spring
+          - Circul_Of_Life_Summer
+          - Circul_Of_Life_Autumn
+          - Circul_Of_Life_Winter
+    Script: |
+      .@own = ($@irh_own_grade[470414] == 1);
+      bonus bPatk,25;
+      bonus bSmatk,25;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,70;
+        bonus bMatk,70;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bAspd,10;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_SHOES) >= 14) {
+        bonus2 bAddClass,Class_Normal,30;
+        bonus2 bMagicAddClass,Class_Normal,30;
+      }
+  - Combos:
+      - Combo:
+          - Nightmare_Terror_Card
+          - Fierce_Kick_Boots
+    Script: |
+      .@own = ($@irh_own_grade[470417] == 1);
+      bonus bPatk,8;
+      bonus bShortAtkRate,30;
+      bonus bLongAtkRate,30;
+      if (getequiprefinerycnt(EQI_SHOES) >= 12) {
+        bonus2 bAddSize,Size_All,30;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus bPatk,2;
+        bonus bSmatk,2;
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      bonus2 bMagicAtkEle,Ele_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+  - Combos:
+      - Combo:
+          - Bomi_Card
+          - Grand_Arcanist_US
+    Script: |
+      .@own = ($@irh_own_grade[470426] == 1);
+      bonus bMatk,250;
+      bonus2 bMagicAtkEle,Ele_Ghost,25;
+      bonus bSpl,30;
+      bonus2 bMagicAtkEle,Ele_Ghost,100;
+      bonus bSpl,30;
+      bonus2 bMagicAtkEle,Ele_Wind,100;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        bonus bAllTraitStats,12;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-700;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"WL_CHAINLIGHTNING",100;
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",100;
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Acolyte_US
+    Script: |
+      .@own = ($@irh_own_grade[470443] == 1);
+      bonus bPatk,15;
+      bonus bSmatk,15;
+      bonus bDelayrate,-15;
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        if (Class == JOB_CARDINAL) {
+          skill "IQ_EXPOSION_BLASTER",5;
+        }
+        if (Class == JOB_INQUISITOR) {
+          skill "CD_FRAMEN",5;
+        }
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bSpeedRate,50; bonus bStr,100; bonus bInt,100; }",1000,10000,"MG_ENERGYCOAT";
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Swordman_US
+    Script: |
+      .@own = ($@irh_own_grade[470451] == 1);
+      bonus bPatk,15;
+      bonus bSmatk,15;
+      bonus bDelayrate,-15;
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        if (Class == JOB_IMPERIAL_GUARD || Class == JOB_IMPERIAL_GUARD2) {
+          skill "DK_HACKANDSLASHER",10;
+        }
+        if (Class == JOB_DRAGON_KNIGHT || Class == JOB_DRAGON_KNIGHT2) {
+          skill "IG_CROSS_RAIN",10;
+        }
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,50; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Thief_US
+    Script: |
+      .@own = ($@irh_own_grade[470457] == 1);
+      bonus bPatk,15;
+      bonus bSmatk,15;
+      bonus bDelayrate,-15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        if (Class == JOB_ABYSS_CHASER) {
+          skill "GC_CROSSIMPACT",5;
+        }
+        if (Class == JOB_SHADOW_CROSS) {
+          skill "ABC_ABYSS_SQUARE",5;
+        }
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,50; }",1000,10000,"MG_ENERGYCOAT";
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Merchant_US
+    Script: |
+      .@own = ($@irh_own_grade[470461] == 1);
+      bonus bPatk,15;
+      bonus bSmatk,15;
+      bonus bDelayrate,-15;
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        if (Class == JOB_BIOLO) {
+          skill "MT_MIGHTY_SMASH",5;
+        }
+        if (Class == JOB_MEISTER || Class == JOB_MEISTER2) {
+          skill "BO_EXPLOSIVE_POWDER",5;
+        }
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,50; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Taekwon_US
+    Script: |
+      .@own = ($@irh_own_grade[470467] == 1);
+      bonus bPatk,15;
+      bonus bSmatk,15;
+      bonus bDelayrate,-20;
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        skill "MER_INCAGI",10;
+        skill "AL_BLESSING",10;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,50; }",1000,10000,"MG_ENERGYCOAT";
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bAddRace,RC_All,25;
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Mage_US
+    Script: |
+      .@own = ($@irh_own_grade[470468] == 1);
+      bonus bSmatk,15;
+      bonus bDelayrate,-15;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        if (Class == JOB_ELEMENTAL_MASTER) {
+          skill "AG_RAIN_OF_CRYSTAL",5;
+        }
+        if (Class == JOB_ARCH_MAGE) {
+          skill "EM_DIAMOND_STORM",5;
+        }
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bInt,120; bonus bSpeedRate,50; }",1000,15000,"MG_ENERGYCOAT";
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddRace,RC_All,25;
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card_
+          - Stray_Ninja_US
+    Script: |
+      .@own = ($@irh_own_grade[470470] == 1);
+      bonus bPatk,15;
+      bonus bSmatk,15;
+      bonus bDelayrate,-15;
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_D) {
+        skill "BS_MAXIMIZE",5;
+        skill "WL_RECOGNIZEDSPELL",5;
+      }
+      if (!.@own && getenchantgrade(EQI_SHOES) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bStr,100; bonus bInt,100; bonus bSpeedRate,50; }",1000,15000,"KO_IZAYOI";
+      }
+  - Combos:
+      - Combo:
+          - Rutilus_Stick_OS
+          - Devil_Flame_Manteau_LT
+    Script: |
+      .@own = ($@irh_own_grade[480399] == 1);
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus2 bMagicAtkEle,Ele_Dark,15;
+      bonus2 bSkillAtk,"WL_HELLINFERNO",20*(getequiprefinerycnt(EQI_HAND_R)/3);
+      bonus2 bSkillAtk,"WL_CRIMSONROCK",20*(getequiprefinerycnt(EQI_HAND_R)/3);
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Fire,20;
+        bonus2 bMagicAtkEle,Ele_Dark,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Devil_Flame_Manteau_LT
+          - Rutilus_Stick_AD
+    Script: |
+      .@own = ($@irh_own_grade[480399] == 1);
+      bonus2 bMagicAtkEle,Ele_Fire,15;
+      bonus2 bMagicAtkEle,Ele_Dark,15;
+      bonus2 bSkillAtk,"WL_HELLINFERNO",20*(getequiprefinerycnt(EQI_HAND_R)/3);
+      bonus2 bSkillAtk,"WL_CRIMSONROCK",20*(getequiprefinerycnt(EQI_HAND_R)/3);
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Fire,20;
+        bonus2 bMagicAtkEle,Ele_Dark,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Ultio_Spes_OS
+          - Ultio_Cape_LT_TW
+    Script: |
+      .@own = ($@irh_own_grade[480428] == 1);
+      bonus2 bMagicAtkEle,Ele_Holy,10;
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      bonus2 bSkillCooldown,"AB_ADORAMUS",-500;
+      bonus2 bSkillAtk,"AB_ADORAMUS",20*(getequiprefinerycnt(EQI_HAND_R)/3);
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Holy,20;
+        bonus2 bMagicAtkEle,Ele_Neutral,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Ultio_Cape_LT_TW
+          - Ultio_Spes_AD
+    Script: |
+      .@own = ($@irh_own_grade[480428] == 1);
+      bonus2 bMagicAtkEle,Ele_Holy,10;
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      bonus2 bSkillCooldown,"AB_ADORAMUS",-500;
+      bonus2 bSkillAtk,"AB_ADORAMUS",20*(getequiprefinerycnt(EQI_HAND_R)/3);
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Holy,20;
+        bonus2 bMagicAtkEle,Ele_Neutral,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Loud_Park
+          - Performer_Manteau_US
+    Script: |
+      .@own = ($@irh_own_grade[480455] == 1);
+      bonus2 bMagicAtkEle,Ele_Neutral,7*getequiprefinerycnt(EQI_ARMOR);
+      if (getequiprefinerycnt(EQI_ARMOR) >= 11) {
+        bonus bMatk,150;
+        bonus2 bMagicAddClass,Class_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMres,30;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Neutral,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_GARMENT) >= 13) {
+        bonus2 bSkillAtk,"WM_METALICSOUND",60;
+      }
+  - Combos:
+      - Combo:
+          - Katrinn_Card
+          - Tele_WG_Cape_LT
+    Script: |
+      .@own = ($@irh_own_grade[480482] == 1);
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+      bonus2 bMagicAtkEle,Ele_Ghost,3*(getequiprefinerycnt(EQI_GARMENT)/2);
+      if (getequiprefinerycnt(EQI_GARMENT) >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAtkEle,Ele_Wind,20;
+        bonus2 bMagicAtkEle,Ele_Ghost,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+  - Combos:
+      - Combo:
+          - Constell_Blessing_US
+          - Signet_Of_Wis_Star
+    Script: |
+      .@own = ($@irh_own_grade[480527] == 1);
+      bonus bWis,15;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,150;
+        bonus bMatk,150;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus bFixedCast,-300;
+      }
+  - Combos:
+      - Combo:
+          - IFN_Osiris_Card
+          - Black_Cat_US
+    Script: |
+      .@own = ($@irh_own_grade[480557] == 1);
+      bonus2 bAddClass,Class_Boss,30;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"ABC_DEFT_STAB",30*(getequiprefinerycnt(EQI_GARMENT)/3);
+      }
+  - Combos:
+      - Combo:
+          - Grave_Mummy_Card
+          - Royal_Morroc_US
+    Script: |
+      .@own = ($@irh_own_grade[480597] == 1);
+      bonus bMaxHPrate,20;
+      bonus bCritAtkRate,20;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_GARMENT) >= 14) {
+        bonus2 bSkillAtk,"GC_CROSSIMPACT",70;
+        bonus2 bSkillAtk,"SC_FATALMENACE",70;
+      }
+  - Combos:
+      - Combo:
+          - Mad_Bunny_K_LT
+          - Giant_Mad_Bunny_TW_LT
+    Script: |
+      .@own = ($@irh_own_grade[480599] == 1);
+      bonus2 bAddClass,Class_Boss,15;
+      bonus2 bMagicAddClass,Class_Boss,15;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMres,30;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bAddClass,Class_Boss,12;
+        bonus2 bMagicAddClass,Class_Boss,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bAddEle,Ele_All,12;
+        bonus2 bMagicAddEle,Ele_All,12;
+      }
+  - Combos:
+      - Combo:
+          - PlayingPere_Card
+          - Mel_Wing
+    Script: |
+      .@own = ($@irh_own_grade[480604] == 1);
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bRes,30;
+        bonus bMres,30;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,10;
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bSkillCooldown,"TR_KVASIR_SONATA",-30000;
+        bonus2 bSkillCooldown,"CG_SPECIALSINGER",-30000;
+      }
+  - Combos:
+      - Combo:
+          - C_White_Knight_Card
+          - White_Knight_US
+    Script: |
+      .@own = ($@irh_own_grade[480607] == 1);
+      skill "WL_SOULEXPANSION",5;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus2 bMagicAtkEle,Ele_Holy,15;
+        bonus2 bMagicAtkEle,Ele_Ghost,15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bSkillCooldown,"AB_ADORAMUS",-500;
+        bonus2 bSkillCooldown,"WL_SOULEXPANSION",-500;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",25;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",25;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        autobonus "{ bonus bInt,150; bonus bSpl,15; }",50,15000,BF_MAGIC;
+      }
+  - Combos:
+      - Combo:
+          - Wraith_Card
+          - Royal_Monastery_US
+    Script: |
+      .@own = ($@irh_own_grade[480615] == 1);
+      bonus bMaxHPrate,20;
+      bonus bFixedCast,-500;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bPatk,10;
+        bonus bSmatk,10;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"AB_ADORAMUS",100;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",100;
+        bonus2 bSkillAtk,"SR_TIGERCANNON",100;
+      }
+  - Combos:
+      - Combo:
+          - Sealed_Ktullanux_Card
+          - Comet_Cavalry_US
+    Script: |
+      .@own = ($@irh_own_grade[480621] == 1);
+      bonus bPow,10;
+      bonus bSpl,10;
+      bonus2 bAddClass,Class_All,20;
+      bonus2 bMagicAddClass,Class_All,20;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bPow,10;
+        bonus bSpl,10;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bPatk,17;
+        bonus bSmatk,17;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_GARMENT) >= 14) {
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+        bonus2 bSkillAtk,"WL_COMET",150;
+      }
+  - Combos:
+      - Combo:
+          - Crystal_Arrow
+          - Boreas_Wings_US
+    Script: |
+      .@own = ($@irh_own_grade[480639] == 1);
+      bonus bMatk,200;
+      bonus bLongAtkRate,20;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bPow,12;
+        bonus bSpl,12;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bPatk,17;
+        bonus bSmatk,17;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_GARMENT) >= 14) {
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+        bonus2 bSkillAtk,"SO_DIAMONDDUST",150;
+      }
+  - Combos:
+      - Combo:
+          - Nahtzigger_Card
+          - N_Avenger_Cape_TW_LT
+    Script: |
+      .@own = ($@irh_own_grade[480650] == 1);
+      bonus bPatk,10;
+      bonus2 bAddEle,Ele_Neutral,30;
+      bonus2 bAddClass,Class_Boss,40;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bShortAtkRate,20;
+        bonus bLongAtkRate,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,10;
+      }
+  - Combos:
+      - Combo:
+          - Nahtzigger_Card
+          - N_Spirit_Cape_TW_LT
+    Script: |
+      .@own = ($@irh_own_grade[480651] == 1);
+      bonus bSmatk,10;
+      bonus2 bMagicAddEle,Ele_Neutral,30;
+      bonus2 bMagicAddClass,Class_Boss,40;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMatk,80;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddSize,Size_All,10;
+      }
+  - Combos:
+      - Combo:
+          - Randgris_Card
+          - Fallen_Valkyrie_US
+    Script: |
+      .@own = ($@irh_own_grade[480663] == 1);
+      bonus bPow,10;
+      bonus bSpl,10;
+      bonus2 bAddClass,Class_All,25;
+      bonus2 bMagicAddClass,Class_All,25;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bDelayrate,-20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bPow,10;
+        bonus bSpl,10;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+        bonus bSmatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_GARMENT) >= 15) {
+        bonus2 bAddSize,Size_All,40;
+        bonus2 bMagicAddSize,Size_All,40;
+      }
+  - Combos:
+      - Combo:
+          - E_Inter_Rgan_Card
+          - Juncea_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[480681] == 1);
+      bonus bPow,3;
+      bonus bSpl,3;
+      bonus bCon,3;
+      bonus bCrate,5;
+      bonus bCritAtkRate,15;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+        bonus bMatk,80;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bAddEle,Ele_All,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-700;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,30;
+        bonus2 bMagicAddRace,RC_All,30;
+      }
+  - Combos:
+      - Combo:
+          - Wood_Goblin_Card
+          - Royal_Moscovia_US
+    Script: |
+      .@own = ($@irh_own_grade[480697] == 1);
+      bonus bPow,3;
+      bonus bSpl,3;
+      bonus2 bSkillAtk,"GN_HELLS_PLANT",20;
+      bonus2 bSkillAtk,"AG_ALL_BLOOM",20;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"GC_ROLLINGCUTTER",100;
+        bonus2 bSkillAtk,"SR_GATEOFHELL",100;
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
+      }
+  - Combos:
+      - Combo:
+          - Vavayaga_Card
+          - Royal_Moscovia_US
+    Script: |
+      .@own = ($@irh_own_grade[480697] == 1);
+      bonus bPow,3;
+      bonus bSpl,3;
+      bonus2 bSkillAtk,"GN_HELLS_PLANT",20;
+      bonus2 bSkillAtk,"AG_ALL_BLOOM",20;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"GC_ROLLINGCUTTER",100;
+        bonus2 bSkillAtk,"SR_GATEOFHELL",100;
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
+      }
+  - Combos:
+      - Combo:
+          - Ferus_P_Card
+          - Royal_Dragon_US
+    Script: |
+      .@own = ($@irh_own_grade[480698] == 1);
+      bonus bMaxHPrate,15;
+      bonus bLongAtkRate,15;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,75;
+        bonus bMatk,75;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_GARMENT) >= 15) {
+        bonus2 bSkillAtk,"DK_DRAGONIC_BREATH",100;
+        bonus2 bSkillAtk,"DK_MADNESS_CRUSHER",100;
+      }
+  - Combos:
+      - Combo:
+          - ILL_Sropho_Card
+          - Abysmal_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[480823] == 1);
+      bonus bMatk,250;
+      bonus2 bMagicAtkEle,Ele_Dark,30;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_Fire,30;
+        bonus2 bMagicAtkEle,Ele_Dark,30;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"AG_ALL_BLOOM",100;
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",100;
+      }
+  - Combos:
+      - Combo:
+          - Ifrit_Card
+          - Battle_Aura_Manteau_UPD
+    Script: |
+      .@own = ($@irh_own_grade[480869] == 1);
+      autobonus3 "{ bonus bBaseAtk,200; }",1000,10000,"MO_EXPLOSIONSPIRITS";
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,80;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bPerfectHitAddRate,10;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,8;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_A) {
+        bonus bDelayrate,-7;
+      }
+      if (!.@own && getequiprefinerycnt(EQI_GARMENT) >= 13) {
+        bonus2 bAddRace,RC_All,10;
+      }
+  - Combos:
+      - Combo:
+          - EL_A17T_Card
+          - Dark_Scientist_US
+    Script: |
+      .@own = ($@irh_own_grade[480899] == 1);
+      bonus bAllTraitStats,10;
+      bonus2 bAddClass,Class_All,33;
+      skill "GC_CROSSIMPACT",5;
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_D) {
+        bonus bMaxHPrate,30;
+        bonus bMaxSPrate,30;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-700;
+      }
+      if (!.@own && getenchantgrade(EQI_GARMENT) >= ENCHANTGRADE_B) {
+        skill "DK_SERVANTWEAPON",5;
+      }
+  - Combos:
+      - Combo:
+          - Recovery_Ring
+          - Bacsojin_Card
+          - Recovery_Ring_LT
+    Script: |
+      .@own = ($@irh_own_grade[490818] == 1);
+      bonus2 bAddRace,RC_All,30;
+      bonus2 bMagicAddRace,RC_All,30;
+      skill "CD_ARGUTUS_TELUM",5;
+      skill "CD_ARGUTUS_VITA",5;
+      bonus2 bSkillCooldown,"CD_ARGUTUS_TELUM",180000;
+      bonus2 bSkillCooldown,"CD_ARGUTUS_VITA",180000;
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_D) {
+        bonus bPatk,12;
+        bonus bSmatk,12;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,15;
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+  - Combos:
+      - Combo:
+          - B_Celine_D_LT_TW
+          - Celine_Brooch_LT
+    Script: |
+      .@own = ($@irh_own_grade[490866] == 1);
+      bonus bMatk,200;
+      bonus2 bMagicAtkEle,Ele_All,10;
+      bonus2 bMagicAddEle,Ele_All,35;
+      bonus3 bAutoSpell,"WL_SOULEXPANSION",5,50;
+      bonus3 bAutoSpell,"AG_SOUL_VC_STRIKE",4,50;
+      bonus5 bAutoSpell,"WL_TELEKINESIS_INTENSE",4,10,BF_MAGIC,1;
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_D) {
+        skill "WL_RECOGNIZEDSPELL",3;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_All,10;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_B) {
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddClass,Class_Boss,10;
+      }
+  - Combos:
+      - Combo:
+          - Celine_Brooch_LT
+          - Cel_Design_Pendant_LT
+    Script: |
+      .@own = ($@irh_own_grade[490867] == 1);
+      bonus2 bMagicAtkEle,Ele_Dark,20;
+      bonus3 bAutoSpell,"AG_MYSTERY_ILLUSION",4,30;
+      bonus3 bAutoSpell,"SS_ANTENPOU",8,30;
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_D) {
+        bonus bMatkRate,8;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_C) {
+        bonus2 bMagicAddEle,Ele_All,10;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_B) {
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddClass,Class_Boss,10;
+      }
+  - Combos:
+      - Combo:
+          - Bacsojin_Card
+          - Recovery_Ring_UPD
+    Script: |
+      .@own = ($@irh_own_grade[490957] == 1);
+      bonus2 bAddRace,RC_All,20;
+      bonus2 bMagicAddRace,RC_All,20;
+      skill "CD_ARGUTUS_TELUM",4;
+      skill "CD_ARGUTUS_VITA",4;
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_D) {
+        bonus bPatk,8;
+        bonus bSmatk,8;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_C) {
+        bonus bBaseAtk,80;
+        bonus bMatk,80;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_B) {
+        bonus2 bAddSize,Size_All,12;
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+  - Combos:
+      - Combo:
+          - B_Ygnizem_Card
+          - Spin_Ball_US
+    Script: |
+      .@own = ($@irh_own_grade[491013] == 1);
+      bonus bPow,30;
+      bonus2 bAddClass,Class_All,40;
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,30;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_C) {
+        bonus bAllTraitStats,10;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_R) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_WINDCUTTER",150;
+      }
+  - Combos:
+      - Combo:
+          - P_Amdarais_Card
+          - Purple_Haze_US
+    Script: |
+      .@own = ($@irh_own_grade[491057] == 1);
+      bonus bPow,15;
+      bonus bSpl,15;
+      bonus2 bAddClass,Class_All,30;
+      bonus2 bMagicAddClass,Class_All,30;
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_D) {
+        bonus2 bAddSize,Size_All,30;
+        bonus2 bMagicAddSize,Size_All,30;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_C) {
+        bonus bAllTraitStats,10;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_A) {
+        bonus2 bSkillAtk,"SO_POISON_BUSTER",100;
+        bonus2 bSkillAtk,"EM_VENOM_SWAMP",100;
+      }
+  - Combos:
+      - Combo:
+          - Angel_Iceslug_Card
+          - Ice_Lord_Ring_US
+    Script: |
+      .@own = ($@irh_own_grade[491102] == 1);
+      bonus bPatk,5;
+      bonus bSmatk,5;
+      bonus2 bAddEle,Ele_All,15;
+      bonus2 bMagicAddEle,Ele_All,15;
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,250;
+        bonus bMatk,250;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_B) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_ACC_L) >= ENCHANTGRADE_A) {
+        bonus2 bAddRace,RC_All,20;
+        bonus2 bMagicAddRace,RC_All,20;
+      }
+  - Combos:
+      - Combo:
+          - Sealed_Ifrit_Card
+          - Agni_Sword_US
+    Script: |
+      .@own = ($@irh_own_grade[500118] == 1);
+      bonus bPow,12;
+      bonus bSpl,12;
+      bonus2 bAddClass,Class_All,12;
+      bonus2 bMagicAddClass,Class_All,12;
+      bonus4 bAutoSpellOnSkill,"RK_SONICWAVE","WL_HELLINFERNO",5,500;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bPatk,10;
+        bonus bSmatk,10;
+      }
+  - Combos:
+      - Combo:
+          - Doppelganger_Card
+          - Vlad_Impaler_US
+    Script: |
+      .@own = ($@irh_own_grade[500133] == 1);
+      bonus bPow,10;
+      bonus bSpl,10;
+      bonus2 bAddClass,Class_All,20;
+      bonus2 bMagicAddClass,Class_All,20;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPow,5;
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",70;
+        bonus2 bSkillAtk,"LG_RAYOFGENESIS",70;
+      }
+  - Combos:
+      - Combo:
+          - Banaspaty_Card
+          - Ruby_Dagger_US
+    Script: |
+      .@own = ($@irh_own_grade[510222] == 1);
+      bonus bSpl,7;
+      bonus bPow,7;
+      bonus2 bAddRace,RC_All,12;
+      bonus2 bMagicAddRace,RC_All,12;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bAllStats,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,20;
+        bonus2 bMagicAtkEle,Ele_Fire,20;
+      }
+  - Combos:
+      - Combo:
+          - Lady_Tanee_Card
+          - Thorn_Breaker_US
+    Script: |
+      .@own = ($@irh_own_grade[520062] == 1);
+      bonus bPow,30;
+      bonus bCon,30;
+      bonus2 bAddClass,Class_All,50;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPatk,25;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus bAllStats,12;
+        bonus bAllTraitStats,12;
+      }
+  - Combos:
+      - Combo:
+          - Polluted_Dark_L_Card
+          - Polluted_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[540124] == 1);
+      bonus bAllTraitStats,20;
+      bonus bAllTraitStats,20;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bBaseAtk,100;
+        bonus bMatk,100;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bPow,6;
+        bonus bSpl,6;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus bVariableCastrate,-30;
+      }
+  - Combos:
+      - Combo:
+          - Time_Keeper_Card
+          - Time_Distortion_US
+    Script: |
+      .@own = ($@irh_own_grade[540126] == 1);
+      bonus bSpl,5;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bMatk,150;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-300;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddSize,Size_All,40;
+      }
+  - Combos:
+      - Combo:
+          - Fallen_Valkyrie_US
+          - Purified_Grimoire_US
+    Script: |
+      .@own = ($@irh_own_grade[540149] == 1);
+      bonus bAllTraitStats,10;
+      bonus2 bSkillAtk,"AG_VIOLENT_QUAKE",100;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus2 bAddEle,Ele_All,40;
+        bonus2 bMagicAddEle,Ele_All,40;
+      }
+  - Combos:
+      - Combo:
+          - Fenrir_Card
+          - Fenrir_Staff_US
+    Script: |
+      .@own = ($@irh_own_grade[550169] == 1);
+      bonus bSpl,30;
+      bonus bCon,30;
+      bonus2 bMagicAddRace,RC_All,40;
+      skill "EM_SPELL_ENCHANTING",5;
+      if (getequiprefinerycnt(EQI_HAND_R) >= 14) {
+        bonus2 bSkillAtk,"WL_COMET",120;
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",120;
+        bonus bVariableCastrate,-30;
+        bonus bDelayrate,-30;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus2 bMagicAddRace,RC_All,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bSpl,7;
+        bonus bCon,7;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bSmatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus2 bMagicAddSize,Size_All,20;
+      }
+  - Combos:
+      - Combo:
+          - Sura_Card
+          - Coatneis_Knuckle_US
+    Script: |
+      .@own = ($@irh_own_grade[560077] == 1);
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",200;
+      bonus2 bAddClass,Class_All,30;
+      bonus bAllTraitStats,20;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bLongAtkRate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus2 bSkillAtk,"SR_EARTHSHAKER",50;
+        bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",50;
+        bonus2 bSkillAtk,"SR_GATEOFHELL",50;
+      }
+  - Combos:
+      - Combo:
+          - Osiris_Card
+          - Tomb_Club_US
+    Script: |
+      .@own = ($@irh_own_grade[590093] == 1);
+      bonus bPow,30;
+      bonus bCon,30;
+      bonus bLongAtkRate,30;
+      skill "AB_RENOVATIO",4;
+      if (getequiprefinerycnt(EQI_HAND_R) >= 14) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",70;
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",70;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bLongAtkRate,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bPow,7;
+        bonus bCon,7;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,20;
+      }
+  - Combos:
+      - Combo:
+          - Reginleif_Card
+          - Divine_Mace_US
+    Script: |
+      .@own = ($@irh_own_grade[590109] == 1);
+      bonus bWis,30;
+      bonus bSpl,30;
+      bonus2 bMagicAddSize,Size_All,40;
+      skill "IG_HOLY_SHIELD",5;
+      skill "CD_RELIGIO",5;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bWis,5;
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bSmatk,15;
+      }
+  - Combos:
+      - Combo:
+          - Ingrid_Card
+          - Divine_Mace_US
+    Script: |
+      .@own = ($@irh_own_grade[590109] == 1);
+      bonus bWis,30;
+      bonus bSpl,30;
+      bonus2 bMagicAddSize,Size_All,40;
+      skill "IG_HOLY_SHIELD",5;
+      skill "CD_RELIGIO",5;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bWis,5;
+        bonus bSpl,5;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bSmatk,15;
+      }
+  - Combos:
+      - Combo:
+          - RuneKnight_Card
+          - Chaos_Sword_US
+    Script: |
+      .@own = ($@irh_own_grade[600055] == 1);
+      bonus bPow,30;
+      bonus bCon,30;
+      bonus2 bAddRace,RC_All,30;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bFixedCast,-500;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        autobonus "{ bonus bStr,150; bonus bPow,15; }",50,15000,BF_WEAPON;
+      }
+  - Combos:
+      - Combo:
+          - Real_Eremes_Card
+          - Demigod_Katar_US
+    Script: |
+      .@own = ($@irh_own_grade[610103] == 1);
+      bonus bBaseAtk,200;
+      bonus2 bAddSize,Size_All,20;
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",30;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",30;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bDelayrate,-20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus2 bAddEle,Ele_All,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_HAND_R) >= 14) {
+        bonus bCritAtkRate,50;
+      }
+  - Combos:
+      - Combo:
+          - Drake_Card
+          - Mugen_Shuriken_US
+    Script: |
+      .@own = ($@irh_own_grade[650066] == 1);
+      bonus bPow,20;
+      bonus bCon,20;
+      bonus2 bAddSize,Size_All,20;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPow,7;
+        bonus bSpl,7;
+        bonus bPatk,7;
+        bonus bSmatk,7;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bBaseAtk,200; bonus bMatk,200; }",1000,20000,"NJ_NEN";
+      }
+  - Combos:
+      - Combo:
+          - Lycanthrope_US
+          - Lycan_Bow_US
+    Script: |
+      .@own = ($@irh_own_grade[700126] == 1);
+      skill "RA_UNLIMIT",5;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bPow,3;
+        bonus bSpl,3;
+        bonus bCon,3;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bDelayrate,-15;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus bMaxHPrate,50;
+      }
+  - Combos:
+      - Combo:
+          - Shecil_Card
+          - Vayu_Follower_US
+    Script: |
+      .@own = ($@irh_own_grade[700144] == 1);
+      bonus bBaseAtk,200;
+      bonus2 bSkillAtk,"WH_CRESCIVE_BOLT",20;
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bSpeedRate,25;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bPatk,30;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bCrate,30;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A) {
+        bonus bLongAtkRate,60;
+      }
+  - Combos:
+      - Combo:
+          - NightW_Heart_US
+          - Dead_Revolver_US
+    Script: |
+      .@own = ($@irh_own_grade[800048] == 1);
+      bonus bCon,10;
+      if (getequiprefinerycnt(EQI_HAND_R) >= 13) {
+        bonus2 bSkillAtk,"NW_MAGAZINE_FOR_ONE",70;
+        bonus2 bSkillAtk,"NW_BASIC_GRENADE",70;
+        bonus2 bSkillAtk,"NW_HASTY_FIRE_IN_THE_HOLE",70;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_D) {
+        bonus bCrate,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+        bonus bCon,10;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_B) {
+        bonus bPatk,20;
+      }
+      if (!.@own && getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_A && getequiprefinerycnt(EQI_HAND_R) >= 14) {
+        bonus2 bSkillAtk,"NW_MAGAZINE_FOR_ONE",120;
+        bonus2 bSkillAtk,"NW_BASIC_GRENADE",120;
+        bonus2 bSkillAtk,"NW_HASTY_FIRE_IN_THE_HOLE",120;
+      }

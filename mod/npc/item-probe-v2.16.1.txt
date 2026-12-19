@@ -1,0 +1,50 @@
+// Item Repair Hub v2.16.1: read-only ID/name baseline check and era query; no app integration.
+-	script	IRHNativeProbeV21	-1,{
+OnInit:
+    bindatcmd "irhprobe", strnpcinfo(3) + "::OnProbe", 0, 99;
+    end;
+OnProbe:
+    .@req$ = .@atcmd_parameters$[0];
+    // "era": which era this server runs, so the editor loads the matching items and skills.
+    if (.@atcmd_parameters$[1] == "era") {
+        dispbottom "@@reply " + .@req$ + " 1/1 OK|era|" + (checkre(0) ? "renewal" : "pre-renewal");
+        end;
+    }
+    // "look": class, hair, colours and everything worn (id, look number, and the cards of costumes: effects sit there).
+    if (.@atcmd_parameters$[1] == "look") {
+        setarray .@eqi, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_GARMENT, EQI_HAND_R, EQI_HAND_L, EQI_ARMOR, EQI_SHOES, EQI_ACC_R, EQI_ACC_L,
+            EQI_SHADOW_ARMOR, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L,
+            EQI_COSTUME_HEAD_TOP, EQI_COSTUME_HEAD_MID, EQI_COSTUME_HEAD_LOW, EQI_COSTUME_GARMENT;
+        setarray .@at$, "top", "mid", "low", "robe", "right", "left", "armor", "shoes", "accr", "accl",
+            "sarmor", "sweapon", "sshield", "sshoes", "saccr", "saccl", "ctop", "cmid", "clow", "crobe";
+        .@n = 1;
+        .@part$[0] = "OK|look|" + Class + "," + Sex + "," + getlook(LOOK_HAIR) + "," + getlook(LOOK_HAIR_COLOR) + "," + getlook(LOOK_CLOTHES_COLOR) + "," + getlook(LOOK_BODY2) + "|";
+        for (.@i = 0; .@i < 20; .@i++) {
+            .@worn = getequipid(.@eqi[.@i]);
+            if (.@worn <= 0)
+                continue;
+            // A weapon in the left hand (second weapon, or a two-handed one) is not a shield.
+            if (.@i == 5) {
+                if (getiteminfo(.@worn, ITEMINFO_TYPE) != IT_ARMOR)
+                    .@at$[5] = "left2";
+            }
+            .@text$ = .@at$[.@i] + "," + .@worn + "," + getiteminfo(.@worn, ITEMINFO_VIEW);
+            if (.@i > 15) {
+                for (.@c = 0; .@c < 4; .@c++)
+                    .@text$ += "," + getequipcardid(.@eqi[.@i], .@c);
+            }
+            .@part$[.@n] = .@text$ + ";";
+            .@n++;
+        }
+        for (.@i = 0; .@i < .@n; .@i++)
+            dispbottom "@@reply " + .@req$ + " " + (.@i + 1) + "/" + .@n + " " + .@part$[.@i];
+        end;
+    }
+    .@id = atoi(.@atcmd_parameters$[1]);
+    if (.@id <= 0 || getitemname(.@id) == "null") {
+        dispbottom "@@reply " + .@req$ + " 1/1 MISSING";
+        end;
+    }
+    dispbottom "@@reply " + .@req$ + " 1/1 OK|" + .@id + "|" + getiteminfo(.@id, ITEMINFO_AEGISNAME);
+    end;
+}

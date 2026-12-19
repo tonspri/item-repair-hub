@@ -1,0 +1,1865 @@
+[
+  {
+    "key": "agni",
+    "id": 500118,
+    "name": "Agni Sword",
+    "category": "equipment",
+    "categoryLabel": "Equipment access",
+    "aliases": "Agni_Sword_US swordsman knight crusader merchant thief",
+    "summary": "Restore the Swordsman family alongside Merchant and Thief.",
+    "description": "Allows both Swordsman advancement branches, alongside Merchant and Thief families, through normal and advanced job tiers. The item keeps its existing level requirement, stats and effects.",
+    "toggles": [
+      {
+        "key": "agni_family",
+        "label": "Enable the class-family repair"
+      }
+    ],
+    "permissions": "agni",
+    "scope": "Agni Sword only",
+    "categories": [
+      "equipment",
+      "permissions"
+    ],
+    "eras": [
+      "renewal"
+    ]
+  },
+  {
+    "key": "cocytus",
+    "id": 450481,
+    "name": "Cocytus Armor",
+    "category": "effects",
+    "categoryLabel": "Bonuses & autocasts",
+    "aliases": "Cocytus_Armor_US cold bolt storm gust jack frost grade refine armor",
+    "summary": "Keep the working bonuses, grade effects and +12 autocasts together.",
+    "description": "Restores refine and grade bonuses. At +12, normal melee attacks can trigger Cold Bolt and Storm Gust (20% each, rolled separately). Grade A adds Cold Bolt → Jack Frost. This switch enables the complete armor repair.",
+    "toggles": [
+      {
+        "key": "cocytus_base",
+        "label": "Enable bonuses and autocasts repair"
+      }
+    ],
+    "permissions": "cocytus",
+    "scope": "Cocytus Armor only",
+    "notice": "The supplied repair blocks dropping, trading, personal storage and cart by default. The menus below can override trading, storage and cart. Keep original adds no extra permission patch; the active armor repair and other mods still apply.",
+    "categories": [
+      "effects",
+      "permissions"
+    ],
+    "eras": [
+      "renewal"
+    ]
+  },
+  {
+    "key": "item_100906",
+    "id": 100906,
+    "name": "All-in-One Buff Potion",
+    "category": "permissions",
+    "categoryLabel": "Trade & storage",
+    "aliases": " ",
+    "summary": "Individual transfer permission repair.",
+    "description": "Allows trading, personal storage, mail. Turn this repair off to inherit the server’s restrictions after a restart. Other mods, item binding and server rules can still apply.",
+    "toggles": [
+      {
+        "key": "item_100906_permissions",
+        "label": "Enable transfer permission repair"
+      }
+    ],
+    "migratedPermissionKey": "item_100906_permissions",
+    "scope": "All-in-One Buff Potion only",
+    "eras": [
+      "renewal"
+    ]
+  },
+  {
+    "key": "iro_effects",
+    "name": "iRO effect repairs",
+    "category": "effects",
+    "categoryLabel": "Bonuses & autocasts",
+    "aliases": "Future Wolf King Hat Great_Wolf_US hyper novice hells drive meteor storm buster jupitel shinkiro shiranui Blighted Skullcap Blighted_Skullcap_US venom swamp deadly projection serpens elemental master abyss chaser Saint Knight Armor Saint_Knight_US royal guard imperial guard rune knight dragon knight hundred spear genesis ray tuna belly Dark Apostate Armor Dark_Acolyte_US acolyte meteor assault hell inferno tuna belly Stormy December Stormy_December_US cold blooded cannon reiketsuhou diamond storm jack frost nova November Rain Robe November_Rain_US crystal rain rain of crystal frozen slash abyss chaser Iron Will Iron_Will_US mechanic meister ice launcher cold slower flame launcher self destruction arm cannon merchant Spin Ball Spin_Ball_US rolling cutter axe tornado cart tornado wind cutter accessory Robotic Valkyrie Hairband Robotic_Valk_US meister triple laser spark blaster merchant ranged Legendary Stone Shield Stone_Shield_US earth drive royal guard gemstone shield Thundershell Ward Wind_Insect_Shield_US lightning bolt lord of vermilion chain lightning shield Agni Sword Agni_Sword_US  Dark Chaser Boots Dark_Chaser_US judex genesis ray from the abyss tetra vortex summon ball shoes Starry Sky Twin Prime Starry_Sky_Twin_Prime shoes constellation perfect hit holy Kshatra Vairya Kshatra_Vairya shoes divine blessing Save the King Save_The_King royal guard sword holy cross grand cross heal Squirrel Ear Hat Squirrel_Ear_Hat headgear critical ranged Brilliant Brilliant sura armor knuckle arrow lightning ride rising dragon Mad Linker Glove Soul_Glove_US soul linker soul strike soul expansion soul cutter talisman white tiger Infinity Blade Magic_Sword_J soul destroyer asc breaker size penalty Thorn Armor Thorn_Armor_US earth property reflect striking mayhemic thorns rose blossom Awakened Old King's Double Edge Kings_Double_Edge_A guillotine cross cross impact cross ripper slasher rolling cutter occult impaction Vayu Follower Bow Vayu_Follower_US windhawk crescive bolt gale storm Poison Shoes Poison_Shoes_US acolyte thief meteor assault poison burst killing cloud Purple Haze Purple_Haze_US guillotine cross shadow chaser reproduce weapon blocking poison burst venom swamp killing cloud Blood Ruby Dagger Ruby_Dagger_US crimson rock dragon breath cart cannon hp drain Mesarthim Mesarthim royal guard shield aries ghost poison resist Royal Morroc Cape Royal_Morroc_US knockback dancing knife cross impact fatal menace shield spell Howling Tiger Pajama Howling_Tiger_Pajama spirit handler doram chulho hogogong hiss Legendary Performer Manteau Performer_Manteau_US minstrel wanderer troubadour trouvere voice lessons reverberation metallic sound Boreas Wings Boreas_Wings_US frost diver diamond dust sorcerer elemental master Novice Follower Suit Novice_Follower1_US super novice hyper novice cart tornado exp Gate of Netherworld GatesofNetherworld fixed cast aspd bug Bear Aimed Bag Bear_Aimed_Bag_TH ranger main ranger arrow storm aimed bolt size penalty Melody Wing Melody_Wing_TH minstrel wanderer severe rainstorm arrow vulcan size penalty Screaming Ghost Party Screaming_Ghoost_Party cursed orb all stats atk matk after cast delay Orc Ancestor Armor Orc_Ancestor_US sura inquisitor rampage blast first faith power Giant Shield Giant_Shield_TH explosion blaster cooldown critical damage Archangel Aegis Arc_A_G_Shield hyper novice tiger cannon weaponry research Ignis Flame Guard Ignis_Guard_TH floral flare road all bloom crimson arrow int proc Ancient Royal Guard Greaves Ancient_Royal_US royal guard imperial guard genesis ray earth drive Constellation Blessing Constell_Blessing_US tower constellations all stats trait stats Coatneis Knuckle Coatneis_Knuckle_US sura inquisitor rampage earth shaker gates of hell explosion blaster Kuraokami's Feather Robe Triad_God_Mail_J_ okami robe aspd physical damage Fairy of Eden Fairy_Of_Eden energy coat knockback all stats Authority Sandals Authority_Sandals all stats ignore defense Stylish Silent Shoes Chic_Silent_Shoes greed damage all properties Legacy of Wise One Legacy_of_Wise_One_J after cast delay max hp max sp Ghost Whisper Ghost_Whisper guillotine cross meteor assault soul destroyer Awaking Bloom Awaking_Bloom after cast delay max hp all stats Twinhead Dragon Mail Twinhead_dragon_Mail_J rune knight dragon breath dragon training knockback Four of a Kind Four_of_a_kind warlock tetra vortex comet radius neutral magic Loud Park Loud_Park minstrel wanderer metallic sound frigg song gloomy shyness deep sleep Spenta Armaiti Spenta_Armaiti shield holy neutral faith resist Gracies Aranea Glacies_Aranea glacies shield movement speed fixed cast Pursuiter Shoes Chaser_Shoes_ shadow chaser fatal menace feint bomb Cylinder Boots Cylinder_Boots_ geneticist cart cannon cart tornado pharmacy Demon Hunting Shoes HalfBloodPrincess_Shoes occult impaction ice pick Prana Boots Prana_Boots healing received On Bolt Magic iRO_28634 book fire bolt cold bolt lightning bolt mage Wound Maker iRO_28770 dagger ninja throw shuriken haze slasher kasumikiri Flush Sandals Flush_Sandals_US merchant thief acid bomb cart ram soul destroyer back stab Fierce Boots Fierce_Kick_Boots ignore defense Chaos Sword Chaos_Sword_US rune knight dragon breath wind cutter Purity Shadow Shield Clear_Shield_Shadow1_TW shadow gear Corrupted Shadow Shield Clear_Shield_Shadow2_TW shadow gear 'Merica Hat IRO_Flag_Hat flag hat movement speed Varmundt Energy Suit Bar_Ab_E_Suits varmundt Rasgand's Soutane Rasgand_Soutane_US after cast delay Grudge iRO_28139 axe aspd Wolf Rayet Wolf_Rayet imperial guard overslash Boitata Cap Boitata_Cap_US brasilis perfect hit enchant poison Alpha Beast Armor Alphabeast_Armor_US ranger warg strike hawk rush windhawk Speculation Speculation arch mage crimson arrow Bougainvillea Bougainvillea soul ascetic talisman Tir na nog Tirnanog tirnanog sorcerer elemental master call agni spirit iro refine autocast Heretic Taekwon Boots Stray_Taekwon_US Heretic Ninja Boots Stray_Ninja_US Royal Monastery Muffler Royal_Monastery_US Royal Dragon Cape Royal_Dragon_US Royal Geffen Cape Royal_Geffen_US",
+    "summary": "Restores missing iRO refine tiers, autocasts and Base Level effects on 81 items.",
+    "description": "Matches the official iRO item descriptions. Future Wolf King Hat: Adds the missing +11, +12 and +13 bonuses and autocasts. Blighted Skullcap: Adds the missing +11, +12, +13 and +15 bonuses, cooldowns and autocasts. Saint Knight Armor: Adds the class skills, +10 Tuna Belly autocast and +13 skill damage. Dark Apostate Armor: Adds the Acolyte-class skills, +10 Tuna Belly autocast and +11 skill damage. Stormy December: Adds the +12, +13 and +14 cooldowns and chain autocasts. November Rain Robe: Adds the +13 and +14 Crystal Rain autocasts. Iron Will: Adds the missing +11, +13 and +14 bonuses. Spin Ball: Adds the +12 and +13 autocasts and fixes the +7 After Cast Delay. Robotic Valkyrie Hairband: Adds the +9, +12 and +13 bonuses and fixes the Merchant-class bonus. Legendary Stone Shield: Adds the per-refine stats and the +12, +13 and +14 bonuses. Thundershell Ward: Adds the Base Level effects and the +12 autocasts. Agni Sword: Adds the Base Level effects and the +12 autocasts. Dark Chaser Boots: Adds the missing +9 and +11 autocasts; +10 now works for ranged attacks too. Starry Sky Twin Prime: Uses iRO refine tiers (+10/+12/+14) and per-refine bonuses. Kshatra Vairya: Moves the refine tiers to iRO's +10/+11/+12/+13. Save the King: Adds MATK +130 and the +11/+12 tiers; heal tiers move to +9/+10. Squirrel Ear Hat: Moves the refine tiers to iRO's +10/+11/+12. Brilliant: Uses iRO tiers (+7/+9/+11) and adds the +12 and +13 bonuses. Mad Linker Glove: Adds the Base Level 99-or-below and 100-or-above effects. Infinity Blade: Uses iRO tiers: Soul Destroyer Lv.5 and no size penalty at +11, ATK +20% at +12. Thorn Armor: Adds Earth property, 30% reflect and the +13 Striking skill and buff. Awakened Old King's Double Edge: Uses iRO tiers: extra skill damage at +11 and +13, penetration and cooldown at +14, capped at Base Lv 240. Vayu Follower Bow: Adds the missing +13, +14 and +15 bonuses. Poison Shoes: Adds per-refine stats, Meteor Assault scaling and +11 bonuses; class bonus only for Acolyte and Thief. Purple Haze: Adds the HP drain, the Reproduce/Weapon Blocking buff, the +10 Poison Burst autocast and the when-hit Venom Swamp. Blood Ruby Dagger: Adds the HP drain and the missing +12 stats and Crimson Rock autocast. Mesarthim: Adds POW/SPL +15 and uses iRO tiers (+9 Ghost, +11 Poison resistance). Royal Morroc Cape: Adds knockback immunity, the +9 and +12 damage and the +14 Dancing Knife autocast. Howling Tiger Pajama: Adds the missing +10 and +12 bonuses. Legendary Performer Manteau: Adds the Voice Lessons bonus and the +11 and +12 bonuses. Boreas Wings: Adds the +10 Frost Diver autocast and the Base Level damage scaling. Novice Follower Suit: Adds the Super/Hyper Novice bonus and the +14 Cart Tornado effects. Gate of Netherworld: Fixes the +7 and +9 bonuses, which never applied, and uses damage to all properties. Bear Aimed Bag: Adds the Main Ranger bonus and the missing +12 and +13 effects. Melody Wing: Adds the missing +7 SP reduction and +13 no size penalty. Screaming Ghost Party: Adds the missing +12 and +13 bonuses. Orc Ancestor Armor: Makes the size damage scale with First Faith Power at +12, and adds the +13 Rampage Blast damage. Giant Shield: Adds the +9 cooldown and +11 delay, and moves critical damage to +11. Archangel Aegis: Adds the missing +12 Tiger Cannon skill and cooldown. Ignis Flame Guard: Adds the +9 cooldowns, the +11 HP and SP drain, and the +12 skill damage. Ancient Royal Guard Greaves: Adds the per-3-refine, +10 and +11 bonuses, and moves Genesis Ray and Earth Drive damage to +13. Constellation Blessing: Makes all stats and trait stats scale per refine, and adds the +11 and +12 bonuses. Coatneis Knuckle: Adds indestructible, per-2-refine skill damage, and the missing +13 and +15 bonuses. Kuraokami's Feather Robe: Uses iRO values: ASPD +1% per 2 refines, damage at +8 and +10. Fairy of Eden: Uses iRO tiers: +9 stats and no knockback, +11 Energy Coat. Authority Sandals: Uses iRO tiers: all stats +10 at +10 and +11. Stylish Silent Shoes: Uses iRO tiers: Greed and damage at +10, more damage at +11. Legacy of Wise One: Uses iRO effects: After Cast Delay -20%, +10 damage and player resist, +12 Max HP and SP. Ghost Whisper: Uses iRO tiers: skill damage at +11 and +12, capped at Base Lv 210; delay capped at +12. Awaking Bloom: Uses iRO tiers: +10 and +12. Twinhead Dragon Mail: Uses iRO tiers: +9, +10 and +12. Four of a Kind: Uses iRO tiers: +10, +11 and +12, with Neutral magic damage added. Loud Park: Uses iRO effects: ASPD +10%, DEF from Deep Sleep Lullaby, kill recovery, Metallic Sound at +9 and +11. Spenta Armaiti: Uses iRO tiers: Holy resistance at +9, Neutral at +11. Gracies Aranea: Uses iRO tiers: movement speed at +11, fixed cast at +14. Pursuiter Shoes: Uses iRO's +11 and +12 tiers (MHP, MSP +7%, ASPD +5% each). Cylinder Boots: Uses iRO's +9 and +12 tiers; defense bypass needs both Pharmacy skills. Demon Hunting Shoes: Uses iRO's +11 and +14 tiers and MHP +7% per refine. Prana Boots: Uses iRO's +9 and +11 tiers; player damage reduction covers Doram too. On Bolt Magic: Adds the missing +7 and +9 bolt damage bonuses. Wound Maker: Adds the missing +7 and +9 Throw Shuriken and Haze Slasher bonuses. Flush Sandals: Adds the missing +12 Merchant and Thief bonuses. Fierce Boots: Adds the missing +13 bonus: ignore 50% DEF and MDEF. Chaos Sword: Adds size damage +12% per refine and the missing +13 and +14 tiers. Purity Shadow Shield: Damage +5% now starts at +9 as on iRO; adds the +10 fixed cast bonus. Corrupted Shadow Shield: Damage +5% now starts at +9 as on iRO; adds the +10 fixed cast bonus. 'Merica Hat: Adds the missing +7 bonus: LUK +10, FLEE +10. Varmundt Energy Suit: Adds the missing +13 bonus: melee, ranged and magic damage +15%. Rasgand's Soutane: Adds the missing +13 bonus: after cast delay -20%. Grudge: Adds the missing +7 bonus: ASPD +10%. Wolf Rayet: Adds the missing +10 bonus: Perfect Hit +25, after cast delay -20%. Boitata Cap: Adds Perfect Hit +20, the +9 tier, and +5% damage per 2 refines. Alpha Beast Armor: Adds the Hawk Rush bonus, +9 knockback immunity and the +10 skill damage. Speculation: The +9 bonus now applies to Crimson Arrow; adds the +12 tier. Bougainvillea: Adds the +12 tier; drops a +10 bonus iRO does not list. Tir na nog: The +9 bonus now cuts the spirit summon cooldowns; adds the +12 tier. Heretic Taekwon Boots: Adds the per-refine and +12 skill damage; Energy Coat needs +12 and Fixed Cast -1 sec needs +13. Heretic Ninja Boots: Adds the per-refine magic, melee and ranged damage and the three missing +14 autocasts. Royal Monastery Muffler: Adds knockback immunity, the Acolyte and Swordman class bonuses and the +14 Cross Rain. Royal Dragon Cape: Adds knockback immunity and the +14 breath autocasts; Swordman bonuses reach every Swordman class, POW and CON at +12. Royal Geffen Cape: The +9 bonus is magic damage against every property of enemy, not magic of every property.",
+    "toggles": [
+      {
+        "key": "fx_iro_effects",
+        "label": "Enable iRO effect repairs for all 81 items"
+      }
+    ],
+    "notice": "Starry Sky Twin Prime, Kshatra Vairya, Save the King, Squirrel Ear Hat, Brilliant, Infinity Blade, Awakened Old King's Double Edge, Mesarthim, Kuraokami's Feather Robe, Fairy of Eden, Authority Sandals, Stylish Silent Shoes, Legacy of Wise One, Ghost Whisper, Awaking Bloom, Twinhead Dragon Mail, Four of a Kind, Loud Park, Spenta Armaiti, Gracies Aranea, Pursuiter Shoes, Cylinder Boots, Demon Hunting Shoes, Prana Boots use iRO's refine levels, which are higher than before, so lower refines get weaker. To turn off one item only, add it under Add items in the in-game Item Repairs editor, choose Remove item.",
+    "affected": [
+      401012,
+      401544,
+      450442,
+      450444,
+      450601,
+      450566,
+      450464,
+      491013,
+      400948,
+      460130,
+      460136,
+      500118,
+      470349,
+      470180,
+      470312,
+      13465,
+      19140,
+      450247,
+      490794,
+      500005,
+      450516,
+      610029,
+      700144,
+      470382,
+      491057,
+      510222,
+      460079,
+      480597,
+      450368,
+      480455,
+      480639,
+      450536,
+      400101,
+      480417,
+      480465,
+      450338,
+      450374,
+      460107,
+      460118,
+      460178,
+      470352,
+      480527,
+      560077,
+      15421,
+      20991,
+      22214,
+      22244,
+      400287,
+      400396,
+      400566,
+      450216,
+      450226,
+      450258,
+      460057,
+      460074,
+      470057,
+      470061,
+      470097,
+      470206,
+      28634,
+      28770,
+      470362,
+      470417,
+      600055,
+      1270047,
+      1270048,
+      5877,
+      450431,
+      450583,
+      28139,
+      400582,
+      401002,
+      450360,
+      450401,
+      450404,
+      450411,
+      470467,
+      470470,
+      480615,
+      480698,
+      480520
+    ],
+    "scope": "the 81 items listed",
+    "categories": [
+      "effects"
+    ],
+    "items": [
+      {
+        "id": 401012,
+        "name": "Future Wolf King Hat",
+        "summary": "Adds the missing +11, +12 and +13 bonuses and autocasts.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 401544,
+        "name": "Blighted Skullcap",
+        "summary": "Adds the missing +11, +12, +13 and +15 bonuses, cooldowns and autocasts.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 450442,
+        "name": "Saint Knight Armor",
+        "summary": "Adds the class skills, +10 Tuna Belly autocast and +13 skill damage.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450444,
+        "name": "Dark Apostate Armor",
+        "summary": "Adds the Acolyte-class skills, +10 Tuna Belly autocast and +11 skill damage.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450601,
+        "name": "Stormy December",
+        "summary": "Adds the +12, +13 and +14 cooldowns and chain autocasts.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450566,
+        "name": "November Rain Robe",
+        "summary": "Adds the +13 and +14 Crystal Rain autocasts.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450464,
+        "name": "Iron Will",
+        "summary": "Adds the missing +11, +13 and +14 bonuses.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 491013,
+        "name": "Spin Ball",
+        "summary": "Adds the +12 and +13 autocasts and fixes the +7 After Cast Delay.",
+        "slot": "Accessory",
+        "retier": false
+      },
+      {
+        "id": 400948,
+        "name": "Robotic Valkyrie Hairband",
+        "summary": "Adds the +9, +12 and +13 bonuses and fixes the Merchant-class bonus.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 460130,
+        "name": "Legendary Stone Shield",
+        "summary": "Adds the per-refine stats and the +12, +13 and +14 bonuses.",
+        "slot": "Shield",
+        "retier": false
+      },
+      {
+        "id": 460136,
+        "name": "Thundershell Ward",
+        "summary": "Adds the Base Level effects and the +12 autocasts.",
+        "slot": "Shield",
+        "retier": false
+      },
+      {
+        "id": 500118,
+        "name": "Agni Sword",
+        "summary": "Adds the Base Level effects and the +12 autocasts.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 470349,
+        "name": "Dark Chaser Boots",
+        "summary": "Adds the missing +9 and +11 autocasts; +10 now works for ranged attacks too.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 470180,
+        "name": "Starry Sky Twin Prime",
+        "summary": "Uses iRO refine tiers (+10/+12/+14) and per-refine bonuses.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 470312,
+        "name": "Kshatra Vairya",
+        "summary": "Moves the refine tiers to iRO's +10/+11/+12/+13.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 13465,
+        "name": "Save the King",
+        "summary": "Adds MATK +130 and the +11/+12 tiers; heal tiers move to +9/+10.",
+        "slot": "Weapon",
+        "retier": true
+      },
+      {
+        "id": 19140,
+        "name": "Squirrel Ear Hat",
+        "summary": "Moves the refine tiers to iRO's +10/+11/+12.",
+        "slot": "Headgear",
+        "retier": true
+      },
+      {
+        "id": 450247,
+        "name": "Brilliant",
+        "summary": "Uses iRO tiers (+7/+9/+11) and adds the +12 and +13 bonuses.",
+        "slot": "Armor",
+        "retier": true
+      },
+      {
+        "id": 490794,
+        "name": "Mad Linker Glove",
+        "summary": "Adds the Base Level 99-or-below and 100-or-above effects.",
+        "slot": "Accessory",
+        "retier": false
+      },
+      {
+        "id": 500005,
+        "name": "Infinity Blade",
+        "summary": "Uses iRO tiers: Soul Destroyer Lv.5 and no size penalty at +11, ATK +20% at +12.",
+        "slot": "Weapon",
+        "retier": true
+      },
+      {
+        "id": 450516,
+        "name": "Thorn Armor",
+        "summary": "Adds Earth property, 30% reflect and the +13 Striking skill and buff.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 610029,
+        "name": "Awakened Old King's Double Edge",
+        "summary": "Uses iRO tiers: extra skill damage at +11 and +13, penetration and cooldown at +14, capped at Base Lv 240.",
+        "slot": "Weapon",
+        "retier": true
+      },
+      {
+        "id": 700144,
+        "name": "Vayu Follower Bow",
+        "summary": "Adds the missing +13, +14 and +15 bonuses.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 470382,
+        "name": "Poison Shoes",
+        "summary": "Adds per-refine stats, Meteor Assault scaling and +11 bonuses; class bonus only for Acolyte and Thief.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 491057,
+        "name": "Purple Haze",
+        "summary": "Adds the HP drain, the Reproduce/Weapon Blocking buff, the +10 Poison Burst autocast and the when-hit Venom Swamp.",
+        "slot": "Accessory",
+        "retier": false
+      },
+      {
+        "id": 510222,
+        "name": "Blood Ruby Dagger",
+        "summary": "Adds the HP drain and the missing +12 stats and Crimson Rock autocast.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 460079,
+        "name": "Mesarthim",
+        "summary": "Adds POW/SPL +15 and uses iRO tiers (+9 Ghost, +11 Poison resistance).",
+        "slot": "Shield",
+        "retier": true
+      },
+      {
+        "id": 480597,
+        "name": "Royal Morroc Cape",
+        "summary": "Adds knockback immunity, the +9 and +12 damage and the +14 Dancing Knife autocast.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 450368,
+        "name": "Howling Tiger Pajama",
+        "summary": "Adds the missing +10 and +12 bonuses.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 480455,
+        "name": "Legendary Performer Manteau",
+        "summary": "Adds the Voice Lessons bonus and the +11 and +12 bonuses.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 480639,
+        "name": "Boreas Wings",
+        "summary": "Adds the +10 Frost Diver autocast and the Base Level damage scaling.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 450536,
+        "name": "Novice Follower Suit",
+        "summary": "Adds the Super/Hyper Novice bonus and the +14 Cart Tornado effects.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 400101,
+        "name": "Gate of Netherworld",
+        "summary": "Fixes the +7 and +9 bonuses, which never applied, and uses damage to all properties.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 480417,
+        "name": "Bear Aimed Bag",
+        "summary": "Adds the Main Ranger bonus and the missing +12 and +13 effects.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 480465,
+        "name": "Melody Wing",
+        "summary": "Adds the missing +7 SP reduction and +13 no size penalty.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 450338,
+        "name": "Screaming Ghost Party",
+        "summary": "Adds the missing +12 and +13 bonuses.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450374,
+        "name": "Orc Ancestor Armor",
+        "summary": "Makes the size damage scale with First Faith Power at +12, and adds the +13 Rampage Blast damage.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 460107,
+        "name": "Giant Shield",
+        "summary": "Adds the +9 cooldown and +11 delay, and moves critical damage to +11.",
+        "slot": "Shield",
+        "retier": false
+      },
+      {
+        "id": 460118,
+        "name": "Archangel Aegis",
+        "summary": "Adds the missing +12 Tiger Cannon skill and cooldown.",
+        "slot": "Shield",
+        "retier": false
+      },
+      {
+        "id": 460178,
+        "name": "Ignis Flame Guard",
+        "summary": "Adds the +9 cooldowns, the +11 HP and SP drain, and the +12 skill damage.",
+        "slot": "Shield",
+        "retier": false
+      },
+      {
+        "id": 470352,
+        "name": "Ancient Royal Guard Greaves",
+        "summary": "Adds the per-3-refine, +10 and +11 bonuses, and moves Genesis Ray and Earth Drive damage to +13.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 480527,
+        "name": "Constellation Blessing",
+        "summary": "Makes all stats and trait stats scale per refine, and adds the +11 and +12 bonuses.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 560077,
+        "name": "Coatneis Knuckle",
+        "summary": "Adds indestructible, per-2-refine skill damage, and the missing +13 and +15 bonuses.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 15421,
+        "name": "Kuraokami's Feather Robe",
+        "summary": "Uses iRO values: ASPD +1% per 2 refines, damage at +8 and +10.",
+        "slot": "Armor",
+        "retier": true
+      },
+      {
+        "id": 20991,
+        "name": "Fairy of Eden",
+        "summary": "Uses iRO tiers: +9 stats and no knockback, +11 Energy Coat.",
+        "slot": "Garment",
+        "retier": true
+      },
+      {
+        "id": 22214,
+        "name": "Authority Sandals",
+        "summary": "Uses iRO tiers: all stats +10 at +10 and +11.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 22244,
+        "name": "Stylish Silent Shoes",
+        "summary": "Uses iRO tiers: Greed and damage at +10, more damage at +11.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 400287,
+        "name": "Legacy of Wise One",
+        "summary": "Uses iRO effects: After Cast Delay -20%, +10 damage and player resist, +12 Max HP and SP.",
+        "slot": "Headgear",
+        "retier": true
+      },
+      {
+        "id": 400396,
+        "name": "Ghost Whisper",
+        "summary": "Uses iRO tiers: skill damage at +11 and +12, capped at Base Lv 210; delay capped at +12.",
+        "slot": "Headgear",
+        "retier": true
+      },
+      {
+        "id": 400566,
+        "name": "Awaking Bloom",
+        "summary": "Uses iRO tiers: +10 and +12.",
+        "slot": "Headgear",
+        "retier": true
+      },
+      {
+        "id": 450216,
+        "name": "Twinhead Dragon Mail",
+        "summary": "Uses iRO tiers: +9, +10 and +12.",
+        "slot": "Armor",
+        "retier": true
+      },
+      {
+        "id": 450226,
+        "name": "Four of a Kind",
+        "summary": "Uses iRO tiers: +10, +11 and +12, with Neutral magic damage added.",
+        "slot": "Armor",
+        "retier": true
+      },
+      {
+        "id": 450258,
+        "name": "Loud Park",
+        "summary": "Uses iRO effects: ASPD +10%, DEF from Deep Sleep Lullaby, kill recovery, Metallic Sound at +9 and +11.",
+        "slot": "Armor",
+        "retier": true
+      },
+      {
+        "id": 460057,
+        "name": "Spenta Armaiti",
+        "summary": "Uses iRO tiers: Holy resistance at +9, Neutral at +11.",
+        "slot": "Shield",
+        "retier": true
+      },
+      {
+        "id": 460074,
+        "name": "Gracies Aranea",
+        "summary": "Uses iRO tiers: movement speed at +11, fixed cast at +14.",
+        "slot": "Shield",
+        "retier": true
+      },
+      {
+        "id": 470057,
+        "name": "Pursuiter Shoes",
+        "summary": "Uses iRO's +11 and +12 tiers (MHP, MSP +7%, ASPD +5% each).",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 470061,
+        "name": "Cylinder Boots",
+        "summary": "Uses iRO's +9 and +12 tiers; defense bypass needs both Pharmacy skills.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 470097,
+        "name": "Demon Hunting Shoes",
+        "summary": "Uses iRO's +11 and +14 tiers and MHP +7% per refine.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 470206,
+        "name": "Prana Boots",
+        "summary": "Uses iRO's +9 and +11 tiers; player damage reduction covers Doram too.",
+        "slot": "Shoes",
+        "retier": true
+      },
+      {
+        "id": 28634,
+        "name": "On Bolt Magic",
+        "summary": "Adds the missing +7 and +9 bolt damage bonuses.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 28770,
+        "name": "Wound Maker",
+        "summary": "Adds the missing +7 and +9 Throw Shuriken and Haze Slasher bonuses.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 470362,
+        "name": "Flush Sandals",
+        "summary": "Adds the missing +12 Merchant and Thief bonuses.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 470417,
+        "name": "Fierce Boots",
+        "summary": "Adds the missing +13 bonus: ignore 50% DEF and MDEF.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 600055,
+        "name": "Chaos Sword",
+        "summary": "Adds size damage +12% per refine and the missing +13 and +14 tiers.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 1270047,
+        "name": "Purity Shadow Shield",
+        "summary": "Damage +5% now starts at +9 as on iRO; adds the +10 fixed cast bonus.",
+        "slot": "Shadow gear",
+        "retier": false
+      },
+      {
+        "id": 1270048,
+        "name": "Corrupted Shadow Shield",
+        "summary": "Damage +5% now starts at +9 as on iRO; adds the +10 fixed cast bonus.",
+        "slot": "Shadow gear",
+        "retier": false
+      },
+      {
+        "id": 5877,
+        "name": "'Merica Hat",
+        "summary": "Adds the missing +7 bonus: LUK +10, FLEE +10.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 450431,
+        "name": "Varmundt Energy Suit",
+        "summary": "Adds the missing +13 bonus: melee, ranged and magic damage +15%.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450583,
+        "name": "Rasgand's Soutane",
+        "summary": "Adds the missing +13 bonus: after cast delay -20%.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 28139,
+        "name": "Grudge",
+        "summary": "Adds the missing +7 bonus: ASPD +10%.",
+        "slot": "Weapon",
+        "retier": false
+      },
+      {
+        "id": 400582,
+        "name": "Wolf Rayet",
+        "summary": "Adds the missing +10 bonus: Perfect Hit +25, after cast delay -20%.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 401002,
+        "name": "Boitata Cap",
+        "summary": "Adds Perfect Hit +20, the +9 tier, and +5% damage per 2 refines.",
+        "slot": "Headgear",
+        "retier": false
+      },
+      {
+        "id": 450360,
+        "name": "Alpha Beast Armor",
+        "summary": "Adds the Hawk Rush bonus, +9 knockback immunity and the +10 skill damage.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450401,
+        "name": "Speculation",
+        "summary": "The +9 bonus now applies to Crimson Arrow; adds the +12 tier.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450404,
+        "name": "Bougainvillea",
+        "summary": "Adds the +12 tier; drops a +10 bonus iRO does not list.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 450411,
+        "name": "Tir na nog",
+        "summary": "The +9 bonus now cuts the spirit summon cooldowns; adds the +12 tier.",
+        "slot": "Armor",
+        "retier": false
+      },
+      {
+        "id": 470467,
+        "name": "Heretic Taekwon Boots",
+        "summary": "Adds the per-refine and +12 skill damage; Energy Coat needs +12 and Fixed Cast -1 sec needs +13.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 470470,
+        "name": "Heretic Ninja Boots",
+        "summary": "Adds the per-refine magic, melee and ranged damage and the three missing +14 autocasts.",
+        "slot": "Shoes",
+        "retier": false
+      },
+      {
+        "id": 480615,
+        "name": "Royal Monastery Muffler",
+        "summary": "Adds knockback immunity, the Acolyte and Swordman class bonuses and the +14 Cross Rain.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 480698,
+        "name": "Royal Dragon Cape",
+        "summary": "Adds knockback immunity and the +14 breath autocasts; Swordman bonuses reach every Swordman class, POW and CON at +12.",
+        "slot": "Garment",
+        "retier": false
+      },
+      {
+        "id": 480520,
+        "name": "Royal Geffen Cape",
+        "summary": "The +9 bonus is magic damage against every property of enemy, not magic of every property.",
+        "slot": "Garment",
+        "retier": false
+      }
+    ],
+    "eras": [
+      "renewal"
+    ]
+  },
+  {
+    "key": "iro_grades",
+    "name": "Cast time & Grade repairs",
+    "category": "effects",
+    "categoryLabel": "Bonuses & autocasts",
+    "eras": [
+      "renewal"
+    ],
+    "aliases": "Glorious Arc Wand Krieger_Onehand_Staff1 Glorious Cure Wand Krieger_Onehand_Staff2 Harvester Hat Harvester_Hat_ Night Sparrow Hat Night_Sparrow_Hat Aqua Bunny Band Aqua_Bunny_Band Maroon Bunny Band Maroon_Bunny_Band Golden Bunny Band Golden_Bunny_Band Anti Magic Manteau Anti_Magic_Manteau Thanatos Mark (Warrior) Lv.1 Thanos_Melee1 Thanatos Mark (Warrior) Lv.2 Thanos_Melee2 Thanatos Mark (Warrior) Lv.3 Thanos_Melee3 Thanatos Mark (Shooter) Lv.1 Thanos_Range1 Thanatos Mark (Shooter) Lv.2 Thanos_Range2 Thanatos Mark (Shooter) Lv.3 Thanos_Range3 Thanatos Mark (Magic) Lv.1 Thanos_Magic1 Thanatos Mark (Magic) Lv.2 Thanos_Magic2 Thanatos Mark (Magic) Lv.3 Thanos_Magic3 Thanatos Mark (Fighter) Lv.1 Thanos_Fight1 Thanatos Mark (Fighter) Lv.2 Thanos_Fight2 Thanatos Mark (Fighter) Lv.3 Thanos_Fight3 Biolab Capricorn Crown BioWeapon_Helm_SC Rekenber's Celestial Hat Rekenber_Celestial_US Disciple of Bijou Bijou_Hat_US Queen Bee Jeweled Crown Misst_J_Tiara Robotic Valkyrie Hairband Robotic_Valk_US Future Yoyo King Hat Great_Yoyo_US Boitata Cap Boitata_Cap_US Future Wolf King Hat Great_Wolf_US Kiel Successor Doll Great_Kiel_US Bankrupt Headgear Bankrupt_Headgear_US Future Gryphon Hat Great_Gryphon_US Eddga Follower Doll Future_Tiger_US Blighted Skullcap Blighted_Skullcap_US Rabbit Family Balloon-LT RabbitFamilyBalloon_LT Violent Dragon Shadow Armor-LT Violent_D_S_Armor_LT Abyss Lake Roaring Armor-LT Abbys_L_H_Armor_LT Alpha Beast Armor Alphabeast_Armor_US Orc Ancestor Armor Orc_Ancestor_US Varmundt Energy Suit Bar_Ab_E_Suits Rest in Peace Rest_In_Peace_US Saint Knight Armor Saint_Knight_US Dark Apostate Armor Dark_Acolyte_US Iron Will Iron_Will_US Kiel Academy Uniform Kiel_Uniform_US Thorn Armor Thorn_Armor_US Tiara Follower Dress Tiara_Follower_US Doram Follower Suit Doram_Follower_US Novice Follower Suit Novice_Follower1_US November Rain Robe November_Rain_US Kage Follower Suit Kage_Follower_US Stormy December Stormy_December_US Heavenly Oath Pactum_Celestialis_TH Kitten Shield Kitten_Shield_US Dark Apostate Shield Apostate_Shield_US Odin Grace Shield-LT Odin_Grace_Sheild_LT Hard Shell Shield-LT Hard_T_shell_LT Themis Libra-LT Themis_Balance_TH_LT Dragonic Shield Dragonic_Shield_US Archangel's Aegis-LT Arc_A_G_Shield_LT Legendary Stone Shield Stone_Shield_US Thundershell Ward Wind_Insect_Shield_US Trap Follower Shield Trap_Follower_US Biolab Shield Biolab_Shield_US Enhanced Archangel's Shield Arc_A_G_Shield_Upd Enhanced God-Devouring Demonic Shield GEMS_DarkBlood_UPD Venom Shield Venom_Shield_US Ancient Knight Shoes Knight_Shoes_US Corruption Boots Corruption_Boots_US Legendary Dragon Shoes Dragon_Shoes_US Dark Chaser Boots Dark_Chaser_US Ancient Royal Guard Greaves Ancient_Royal_US Applause Sandals-LT Applause_Sandal_LT Pantheon Boots Olympian_Boots_US Flush Sandals Flush_Sandals_US Muqaddas Shoes Mocadas_Boots_US Ancient Sky Emperor Shoes Ancient_Sky_US Poison Shoes Poison_Shoes_US Last Performer Last_Performer_US Cycle Follower Greaves Circul_Follower_US Fierce Boots Fierce_Kick_Boots Grand Arcanist Boots Grand_Arcanist_US Heretic Acolyte Boots Stray_Acolyte_US Heretic Swordman Boots Stray_Swordman_US Wandering Thief Shoes Stray_Thief_US Heretic Merchant Boots Stray_Merchant_US Heretic Taekwon Boots Stray_Taekwon_US Heretic Mage Boots Stray_Mage_US Heretic Ninja Boots Stray_Ninja_US Scarlet Hero Manteau Scarlet_Hero_Manteau_TH Devil Flame Manteau-LT Devil_Flame_Manteau_LT Ultio Magic Cloak-LT Ultio_Cape_LT_TW Legendary Performer Manteau Performer_Manteau_US Wind God Cloak-LT Tele_WG_Cape_LT Constellation Blessing Constell_Blessing_US Will of Ingrid Will_Ingrid_US Black Cat Backpack Black_Cat_US Colorful Potion Cape-LT Potion_P_Cape_LT Royal Morroc Cape Royal_Morroc_US Giant Mad Bunny-LT Giant_Mad_Bunny_TW_LT Wings of Melody Mel_Wing White Knight Cape White_Knight_US Royal Monastery Muffler Royal_Monastery_US Comet Cavalry Comet_Cavalry_US Boreas Wings Boreas_Wings_US Avenger Cloak of Naght Sieger-LT N_Avenger_Cape_TW_LT Spirit Cloak of Naght Sieger-LT N_Spirit_Cape_TW_LT Fallen Valkyrie Fallen_Valkyrie_US Juncea Follower Wing Juncea_Follower_US Royal Moscovia Cape Royal_Moscovia_US Royal Dragon Cape Royal_Dragon_US Enhanced Reforming Magic Cloak C_M_Cape_UPD Abysmal Follower Cape Abysmal_Follower_US Enhanced Battle Aura Manteau Battle_Aura_Manteau_UPD Dark Scientist Robe Dark_Scientist_US Divine Bell Divine_Bell_TH Fake Alloy G Module Fake_Alloy_G_Module Gentle Breeze Fan Fan_Of_Breeze_TH Poenitentia Ring (Spirit Handler) Poenitentia_Ring_SH Haze of Dragon Necklace Haze_Dragon_TH Poenitentia Ring (Shinkiro&Shiranui) Poenitentia_Ring_SS Enhanced Restoration Ring-LT Recovery_Ring_LT Chaos Necklace Chaos_Necklace_US Ring of Evil (Imperial Guard) IG_Evil_Ring_TH Ring of Evil (Elemental Master) EM_Evil_Ring_TH Celine's Brooch-LT Celine_Brooch_LT Celine Kimi Pendant-LT Cel_Design_Pendant_LT Enhanced Restoration Ring Recovery_Ring_UPD Spin Ball Spin_Ball_US Purple Haze Purple_Haze_US Ring of Ice Lord Ice_Lord_Ring_US Agni Sword Agni_Sword_US Vlad The Impaler Vlad_Impaler_US Kiri no Tsuyu-LT Fog_Dew_Sword_LT Blood Ruby Dagger Ruby_Dagger_US Thorn Breaker Thorn_Breaker_US Polluted Grimoire Polluted_Follower_US Time Distortion Time_Distortion_US Purified Forbidden Grimoire Purified_Grimoire_US Fenrir Staff Fenrir_Staff_US Coatneis Knuckle Coatneis_Knuckle_US Abydos Morning Star Tomb_Club_US Divine Mace Divine_Mace_US Chaos Sword Chaos_Sword_US Demigod Katar Demigod_Katar_US Mugen Shuriken Mugen_Shuriken_US Lycanthrope Bow Lycan_Bow_US Vayu Follower Bow Vayu_Follower_US Dead Man's Revolver Dead_Revolver_US Sanctified Shadow Shield Clear_Shield_Shadow3_TW fct vct fixed variable cast time grade enchantgrade stone",
+    "summary": "Restores missing cast time and Grade bonuses on 149 items.",
+    "description": "Matches the official iRO item descriptions. Set bonuses are not included.",
+    "toggles": [
+      {
+        "key": "fx_iro_grades",
+        "label": "Enable cast time and Grade repairs for all 149 items"
+      }
+    ],
+    "notice": "36 of these items also contain their earlier iRO effect repair: to undo both, turn off this switch and iRO effect repairs. To turn off one item only, add it under Add items in the in-game Item Repairs editor, choose Remove item.",
+    "affected": [
+      1640,
+      1641,
+      5902,
+      18795,
+      18887,
+      18888,
+      18889,
+      20944,
+      313712,
+      313713,
+      313714,
+      313715,
+      313716,
+      313717,
+      313718,
+      313719,
+      313720,
+      313721,
+      313722,
+      313723,
+      400120,
+      400718,
+      400738,
+      400936,
+      400948,
+      400974,
+      401002,
+      401012,
+      401043,
+      401290,
+      401307,
+      401459,
+      401544,
+      420260,
+      450357,
+      450358,
+      450360,
+      450374,
+      450431,
+      450439,
+      450442,
+      450444,
+      450464,
+      450468,
+      450516,
+      450526,
+      450535,
+      450536,
+      450566,
+      450578,
+      450601,
+      460100,
+      460106,
+      460111,
+      460113,
+      460115,
+      460116,
+      460117,
+      460119,
+      460130,
+      460136,
+      460138,
+      460146,
+      460153,
+      460167,
+      460185,
+      470340,
+      470343,
+      470345,
+      470349,
+      470352,
+      470354,
+      470355,
+      470362,
+      470363,
+      470372,
+      470382,
+      470404,
+      470414,
+      470417,
+      470426,
+      470443,
+      470451,
+      470457,
+      470461,
+      470467,
+      470468,
+      470470,
+      480369,
+      480399,
+      480428,
+      480455,
+      480482,
+      480527,
+      480543,
+      480557,
+      480594,
+      480597,
+      480599,
+      480604,
+      480607,
+      480615,
+      480621,
+      480639,
+      480650,
+      480651,
+      480663,
+      480681,
+      480697,
+      480698,
+      480759,
+      480823,
+      480869,
+      480899,
+      490553,
+      490628,
+      490741,
+      490742,
+      490773,
+      490774,
+      490818,
+      490836,
+      490840,
+      490844,
+      490866,
+      490867,
+      490957,
+      491013,
+      491057,
+      491102,
+      500118,
+      500133,
+      510060,
+      510222,
+      520062,
+      540124,
+      540126,
+      540149,
+      550169,
+      560077,
+      590093,
+      590109,
+      600055,
+      610103,
+      650066,
+      700126,
+      700144,
+      800048,
+      1270049
+    ],
+    "scope": "the 149 items listed",
+    "items": [
+      {
+        "id": 1640,
+        "name": "Glorious Arc Wand",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 1641,
+        "name": "Glorious Cure Wand",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 5902,
+        "name": "Harvester Hat",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 18795,
+        "name": "Night Sparrow Hat",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 18887,
+        "name": "Aqua Bunny Band",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 18888,
+        "name": "Maroon Bunny Band",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 18889,
+        "name": "Golden Bunny Band",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 20944,
+        "name": "Anti Magic Manteau",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Garment"
+      },
+      {
+        "id": 313712,
+        "name": "Thanatos Mark (Warrior) Lv.1",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313713,
+        "name": "Thanatos Mark (Warrior) Lv.2",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313714,
+        "name": "Thanatos Mark (Warrior) Lv.3",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313715,
+        "name": "Thanatos Mark (Shooter) Lv.1",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313716,
+        "name": "Thanatos Mark (Shooter) Lv.2",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313717,
+        "name": "Thanatos Mark (Shooter) Lv.3",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313718,
+        "name": "Thanatos Mark (Magic) Lv.1",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313719,
+        "name": "Thanatos Mark (Magic) Lv.2",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313720,
+        "name": "Thanatos Mark (Magic) Lv.3",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313721,
+        "name": "Thanatos Mark (Fighter) Lv.1",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313722,
+        "name": "Thanatos Mark (Fighter) Lv.2",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 313723,
+        "name": "Thanatos Mark (Fighter) Lv.3",
+        "summary": "Adds its missing Grade D, C bonuses.",
+        "slot": "Card",
+        "card": true
+      },
+      {
+        "id": 400120,
+        "name": "Biolab Capricorn Crown",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 400718,
+        "name": "Rekenber's Celestial Hat",
+        "summary": "Adds its missing Grade C bonuses. Not included: the Grade B area hit.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 400738,
+        "name": "Disciple of Bijou",
+        "summary": "Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Headgear"
+      },
+      {
+        "id": 400936,
+        "name": "Queen Bee Jeweled Crown",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Headgear"
+      },
+      {
+        "id": 400948,
+        "name": "Robotic Valkyrie Hairband",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Headgear"
+      },
+      {
+        "id": 400974,
+        "name": "Future Yoyo King Hat",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401002,
+        "name": "Boitata Cap",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401012,
+        "name": "Future Wolf King Hat",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401043,
+        "name": "Kiel Successor Doll",
+        "summary": "Effects wait for their refine level again; Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401290,
+        "name": "Bankrupt Headgear",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401307,
+        "name": "Future Gryphon Hat",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401459,
+        "name": "Eddga Follower Doll",
+        "summary": "Effects wait for their refine level again; Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 401544,
+        "name": "Blighted Skullcap",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 420260,
+        "name": "Rabbit Family Balloon-LT",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Headgear"
+      },
+      {
+        "id": 450357,
+        "name": "Violent Dragon Shadow Armor-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Armor"
+      },
+      {
+        "id": 450358,
+        "name": "Abyss Lake Roaring Armor-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Armor"
+      },
+      {
+        "id": 450360,
+        "name": "Alpha Beast Armor",
+        "summary": "Adds its missing Grade D bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450374,
+        "name": "Orc Ancestor Armor",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450431,
+        "name": "Varmundt Energy Suit",
+        "summary": "Adds its missing Grade C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450439,
+        "name": "Rest in Peace",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450442,
+        "name": "Saint Knight Armor",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Armor"
+      },
+      {
+        "id": 450444,
+        "name": "Dark Apostate Armor",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Armor"
+      },
+      {
+        "id": 450464,
+        "name": "Iron Will",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450468,
+        "name": "Kiel Academy Uniform",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450516,
+        "name": "Thorn Armor",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Armor"
+      },
+      {
+        "id": 450526,
+        "name": "Tiara Follower Dress",
+        "summary": "Adds its missing Grade D, C, B bonuses. Not included: the Grade A Mineas drops in the Tomb of Remorse.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450535,
+        "name": "Doram Follower Suit",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450536,
+        "name": "Novice Follower Suit",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450566,
+        "name": "November Rain Robe",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450578,
+        "name": "Kage Follower Suit",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 450601,
+        "name": "Stormy December",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Armor"
+      },
+      {
+        "id": 460100,
+        "name": "Heavenly Oath",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460106,
+        "name": "Kitten Shield",
+        "summary": "Adds its missing Grade C, B, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460111,
+        "name": "Dark Apostate Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shield"
+      },
+      {
+        "id": 460113,
+        "name": "Odin Grace Shield-LT",
+        "summary": "Adds its missing Grade B bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460115,
+        "name": "Hard Shell Shield-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460116,
+        "name": "Themis Libra-LT",
+        "summary": "Adds its missing Grade A bonuses. Not included: the Grade A \"Cross Line\" cooldown (no such skill).",
+        "slot": "Shield"
+      },
+      {
+        "id": 460117,
+        "name": "Dragonic Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shield"
+      },
+      {
+        "id": 460119,
+        "name": "Archangel's Aegis-LT",
+        "summary": "Adds its missing Grade D bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460130,
+        "name": "Legendary Stone Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shield"
+      },
+      {
+        "id": 460136,
+        "name": "Thundershell Ward",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460138,
+        "name": "Trap Follower Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460146,
+        "name": "Biolab Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shield"
+      },
+      {
+        "id": 460153,
+        "name": "Enhanced Archangel's Shield",
+        "summary": "Adds its missing Grade D, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460167,
+        "name": "Enhanced God-Devouring Demonic Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 460185,
+        "name": "Venom Shield",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shield"
+      },
+      {
+        "id": 470340,
+        "name": "Ancient Knight Shoes",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470343,
+        "name": "Corruption Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470345,
+        "name": "Legendary Dragon Shoes",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470349,
+        "name": "Dark Chaser Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470352,
+        "name": "Ancient Royal Guard Greaves",
+        "summary": "Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470354,
+        "name": "Applause Sandals-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470355,
+        "name": "Pantheon Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470362,
+        "name": "Flush Sandals",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470363,
+        "name": "Muqaddas Shoes",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470372,
+        "name": "Ancient Sky Emperor Shoes",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470382,
+        "name": "Poison Shoes",
+        "summary": "Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470404,
+        "name": "Last Performer",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470414,
+        "name": "Cycle Follower Greaves",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470417,
+        "name": "Fierce Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time). Not included: the buff listed under Grade A (unclear if it is part of it).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470426,
+        "name": "Grand Arcanist Boots",
+        "summary": "Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470443,
+        "name": "Heretic Acolyte Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470451,
+        "name": "Heretic Swordman Boots",
+        "summary": "Adds its missing cast time reduction; Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470457,
+        "name": "Wandering Thief Shoes",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470461,
+        "name": "Heretic Merchant Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470467,
+        "name": "Heretic Taekwon Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470468,
+        "name": "Heretic Mage Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 470470,
+        "name": "Heretic Ninja Boots",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Shoes"
+      },
+      {
+        "id": 480369,
+        "name": "Scarlet Hero Manteau",
+        "summary": "Adds its missing cast time reduction. Not included: the Rune Knight cast bonus (unclear refine).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480399,
+        "name": "Devil Flame Manteau-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480428,
+        "name": "Ultio Magic Cloak-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480455,
+        "name": "Legendary Performer Manteau",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480482,
+        "name": "Wind God Cloak-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480527,
+        "name": "Constellation Blessing",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480543,
+        "name": "Will of Ingrid",
+        "summary": "Adds its missing Grade A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480557,
+        "name": "Black Cat Backpack",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480594,
+        "name": "Colorful Potion Cape-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480597,
+        "name": "Royal Morroc Cape",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480599,
+        "name": "Giant Mad Bunny-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480604,
+        "name": "Wings of Melody",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480607,
+        "name": "White Knight Cape",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480615,
+        "name": "Royal Monastery Muffler",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480621,
+        "name": "Comet Cavalry",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480639,
+        "name": "Boreas Wings",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480650,
+        "name": "Avenger Cloak of Naght Sieger-LT",
+        "summary": "Adds its missing Grade D, C, B bonuses. Not included: the Grade A Betelgeuse bonus (not on this server).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480651,
+        "name": "Spirit Cloak of Naght Sieger-LT",
+        "summary": "Adds its missing Grade D, C, B bonuses. Not included: the Grade A Betelgeuse bonus (not on this server).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480663,
+        "name": "Fallen Valkyrie",
+        "summary": "Effects wait for their refine level again; Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480681,
+        "name": "Juncea Follower Wing",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480697,
+        "name": "Royal Moscovia Cape",
+        "summary": "Effects wait for their refine level again; Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480698,
+        "name": "Royal Dragon Cape",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480759,
+        "name": "Enhanced Reforming Magic Cloak",
+        "summary": "Adds its missing Grade D bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480823,
+        "name": "Abysmal Follower Cape",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Garment"
+      },
+      {
+        "id": 480869,
+        "name": "Enhanced Battle Aura Manteau",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Garment"
+      },
+      {
+        "id": 480899,
+        "name": "Dark Scientist Robe",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Garment"
+      },
+      {
+        "id": 490553,
+        "name": "Divine Bell",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490628,
+        "name": "Fake Alloy G Module",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490741,
+        "name": "Gentle Breeze Fan",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490742,
+        "name": "Poenitentia Ring (Spirit Handler)",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490773,
+        "name": "Haze of Dragon Necklace",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490774,
+        "name": "Poenitentia Ring (Shinkiro&Shiranui)",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490818,
+        "name": "Enhanced Restoration Ring-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490836,
+        "name": "Chaos Necklace",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490840,
+        "name": "Ring of Evil (Imperial Guard)",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490844,
+        "name": "Ring of Evil (Elemental Master)",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490866,
+        "name": "Celine's Brooch-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490867,
+        "name": "Celine Kimi Pendant-LT",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 490957,
+        "name": "Enhanced Restoration Ring",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 491013,
+        "name": "Spin Ball",
+        "summary": "Adds its missing Grade D, C, B bonuses.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 491057,
+        "name": "Purple Haze",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Accessory"
+      },
+      {
+        "id": 491102,
+        "name": "Ring of Ice Lord",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Accessory"
+      },
+      {
+        "id": 500118,
+        "name": "Agni Sword",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 500133,
+        "name": "Vlad The Impaler",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 510060,
+        "name": "Kiri no Tsuyu-LT",
+        "summary": "Adds its missing Grade D, C, B bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 510222,
+        "name": "Blood Ruby Dagger",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 520062,
+        "name": "Thorn Breaker",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 540124,
+        "name": "Polluted Grimoire",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Weapon"
+      },
+      {
+        "id": 540126,
+        "name": "Time Distortion",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Weapon"
+      },
+      {
+        "id": 540149,
+        "name": "Purified Forbidden Grimoire",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 550169,
+        "name": "Fenrir Staff",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 560077,
+        "name": "Coatneis Knuckle",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Weapon"
+      },
+      {
+        "id": 590093,
+        "name": "Abydos Morning Star",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 590109,
+        "name": "Divine Mace",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Weapon"
+      },
+      {
+        "id": 600055,
+        "name": "Chaos Sword",
+        "summary": "Adds its missing Grade D, C, B, A bonuses (with cast time).",
+        "slot": "Weapon"
+      },
+      {
+        "id": 610103,
+        "name": "Demigod Katar",
+        "summary": "Effects wait for their refine level again; Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 650066,
+        "name": "Mugen Shuriken",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 700126,
+        "name": "Lycanthrope Bow",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 700144,
+        "name": "Vayu Follower Bow",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 800048,
+        "name": "Dead Man's Revolver",
+        "summary": "Adds its missing Grade D, C, B, A bonuses.",
+        "slot": "Weapon"
+      },
+      {
+        "id": 1270049,
+        "name": "Sanctified Shadow Shield",
+        "summary": "Adds its missing cast time reduction.",
+        "slot": "Shadow gear"
+      }
+    ]
+  },
+  {
+    "key": "stone_enchanter",
+    "name": "Stone Enchanter NPC",
+    "category": "effects",
+    "categoryLabel": "Bonuses & autocasts",
+    "eras": [
+      "renewal"
+    ],
+    "settingsOnly": true,
+    "aliases": "stone enchanter costume class effect footprint enchant npc prontera malangdo",
+    "summary": "An NPC that puts 418 costume stones, effects and footprints on your costumes.",
+    "description": "In Prontera (164, 172) and Malangdo (mal_in01 24, 121). Free and always succeeds, unlike iRO, where stat stones work half the time. Turning it off keeps the stones already on your costumes.",
+    "toggles": [
+      {
+        "key": "npc_stones",
+        "label": "Show the Stone Enchanter"
+      }
+    ],
+    "scope": "two NPCs"
+  },
+  {
+    "key": "support_author",
+    "name": "Support the author button",
+    "category": "display",
+    "categoryLabel": "Display",
+    "settingsOnly": true,
+    "aliases": "support author coffee buy me a coffee donate button",
+    "summary": "Show or hide the small Support the author button in the Item Repairs window.",
+    "description": "The button shares DaggerHashimoto's Buy Me a Coffee link. It is entirely optional and changes nothing in game.",
+    "toggles": [
+      {
+        "key": "show_support",
+        "label": "Show the Support the author button"
+      }
+    ],
+    "scope": "the Item Repairs window"
+  }
+]

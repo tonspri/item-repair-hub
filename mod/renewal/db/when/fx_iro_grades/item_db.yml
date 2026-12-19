@@ -1,4 +1,4 @@
-# Item Repair Hub v2.15.1: cast-time and Grade bonuses from the iRO item text.
+# Item Repair Hub v2.16.1: cast-time and Grade bonuses from the iRO item text.
 Header:
   Type: ITEM_DB
   Version: 3
@@ -1296,7 +1296,7 @@ Body:
         bonus2 bSkillAtk,"BO_MAYHEMIC_THORNS",50;
         bonus2 bSkillAtk,"TR_ROSEBLOSSOM",50;
       }
-  # Tiara Follower Dress: Adds its missing Grade A bonuses.
+  # Tiara Follower Dress: Adds its missing Grade D, C, B bonuses. Not included: the Grade A Mineas drops in the Tomb of Remorse.
   - Id: 450526
     AegisName: Tiara_Follower_US
     Script: |
@@ -1318,9 +1318,14 @@ Body:
         bonus2 bMagicAddSize,Size_All,30;
         bonus bAllStats,15;
       }
-      if (getenchantgrade() >= ENCHANTGRADE_A) {
-        skill "AG_CRIMSON_ARROW",5;
-        bonus2 bIgnoreMdefRaceRate,RC_All,100;
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bMatk,100;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        bonus2 bMagicAtkEle,Ele_All,15;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus bFixedCast,-500;
       }
   # Doram Follower Suit: Adds its missing Grade D, C, B, A bonuses.
   - Id: 450535
@@ -2960,10 +2965,10 @@ Body:
         bonus2 bSkillAtk,"DK_HACKANDSLASHER",70;
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
-        if (Class == Job_Imperial_Guard) {
+        if (Class == Job_Imperial_Guard || Class == Job_Imperial_Guard2) {
           skill "DK_HACKANDSLASHER",10;
         }
-        if (Class == Job_Dragon_Knight) {
+        if (Class == Job_Dragon_Knight || Class == Job_Dragon_Knight2) {
           skill "IG_CROSS_RAIN",10;
         }
       }
@@ -3073,7 +3078,7 @@ Body:
         if (Class == Job_Biolo) {
           skill "MT_MIGHTY_SMASH",5;
         }
-        if (Class == Job_Meister) {
+        if (Class == Job_Meister || Class == Job_Meister2) {
           skill "BO_EXPLOSIVE_POWDER",5;
         }
       }
@@ -3099,19 +3104,29 @@ Body:
       bonus bMaxSPrate,20;
       bonus bBaseAtk,50*(BaseLevel/20);
       bonus bMatk,50*(BaseLevel/20);
+      bonus2 bSkillAtk,"SKE_NOON_BLAST",20*(getrefine()/2);
+      bonus2 bSkillAtk,"SKE_MIDNIGHT_KICK",20*(getrefine()/2);
+      bonus2 bSkillAtk,"SOA_TALISMAN_OF_WHITE_TIGER",20*(getrefine()/2);
+      bonus2 bSkillAtk,"SOA_TALISMAN_OF_RED_PHOENIX",20*(getrefine()/2);
       bonus bPow,5*(getrefine()/3);
       bonus bSpl,5*(getrefine()/3);
       if (getrefine() >= 11) {
         bonus bVariableCastrate,-30;
       }
-      skill "MG_ENERGYCOAT",1;
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"SKE_NOON_BLAST",50;
+        bonus2 bSkillAtk,"SKE_MIDNIGHT_KICK",50;
+        bonus2 bSkillAtk,"SOA_TALISMAN_OF_WHITE_TIGER",50;
+        bonus2 bSkillAtk,"SOA_TALISMAN_OF_RED_PHOENIX",50;
+        skill "MG_ENERGYCOAT",1;
+      }
       if (getrefine() >= 13) {
         bonus2 bSkillAtk,"SKE_DAWN_BREAK",70;
         bonus2 bSkillAtk,"SKE_STAR_CANNON",70;
         bonus2 bSkillAtk,"SOA_TALISMAN_OF_FOUR_BEARING_GOD",70;
         bonus2 bSkillAtk,"SOA_EXORCISM_OF_MALICIOUS_SOUL",70;
+        bonus bFixedCast,-1000;
       }
-      bonus bFixedCast,-1000;
       if (getrefine() >= 14) {
         bonus bPow,20;
         bonus bSpl,20;
@@ -3202,6 +3217,9 @@ Body:
       bonus bMatk,60*(BaseLevel/20);
       bonus bMaxHPrate,20;
       bonus bMaxSPrate,20;
+      bonus2 bMagicAtkEle,Ele_All,20*(getrefine()/2);
+      bonus bShortAtkRate,20*(getrefine()/2);
+      bonus bLongAtkRate,20*(getrefine()/2);
       bonus bPow,5*(getrefine()/3);
       bonus bSpl,5*(getrefine()/3);
       bonus bCon,5*(getrefine()/3);
@@ -3228,6 +3246,9 @@ Body:
       }
       if (getrefine() >= 14) {
         bonus4 bAutoSpellOnSkill,"SS_KAGEGISSEN","SS_KAGENOMAI",10,300;
+        bonus4 bAutoSpellOnSkill,"SS_KUNAIKAITEN","SS_KUNAIKUSSETSU",10,300;
+        bonus4 bAutoSpellOnSkill,"SS_RAIDENPOU","SS_SEKIENHOU",10,300;
+        bonus4 bAutoSpellOnSkill,"SS_FUUMAKOUCHIKU","SS_FUUMAKOUCHIKU",10,200;
       }
       if (getrefine() >= 15) {
         bonus2 bAddEle,Ele_All,40;
@@ -3726,6 +3747,11 @@ Body:
       bonus bAtkRate,20;
       bonus bMatkRate,20;
       bonus bUnbreakableGarment;
+      bonus bNoKnockback;
+      .@c = (BaseClass == Job_Acolyte || BaseClass == Job_Swordman);
+      if (.@c) {
+        skill "LG_RAYOFGENESIS",10;
+      }
       bonus bSpl,7*(getrefine()/2);
       bonus bPow,7*(getrefine()/2);
       bonus2 bAddSize,Size_All,7*(getrefine()/3);
@@ -3741,6 +3767,10 @@ Body:
       if (getrefine() >= 10) {
         bonus bBaseAtk,150;
         bonus bMatk,150;
+        if (.@c) {
+          bonus2 bAddEle,Ele_All,15;
+          bonus2 bMagicAddEle,Ele_All,15;
+        }
       }
       if (getrefine() >= 11) {
         bonus bAllStats,15;
@@ -3748,6 +3778,10 @@ Body:
       if (getrefine() >= 12) {
         bonus bSpl,15;
         bonus bPow,15;
+        if (.@c) {
+          bonus bSpl,10;
+          bonus bPow,10;
+        }
       }
       if (getrefine() >= 13) {
         bonus2 bSkillAtk,"AB_ADORAMUS",70;
@@ -3756,6 +3790,8 @@ Body:
       }
       if (getrefine() >= 14) {
         skill "LG_SHIELDSPELL",3;
+        bonus3 bAutoSpellWhenHit,"IG_CROSS_RAIN",5,70;
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",50;
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bBaseAtk,75;
@@ -4106,8 +4142,9 @@ Body:
     AegisName: Royal_Dragon_US
     Script: |
       bonus bUnbreakableGarment;
+      bonus bNoKnockback;
       bonus bLongAtkRate,20;
-      if (Class == JOB_SWORDMAN) {
+      if (BaseClass == Job_Swordman) {
         skill "WL_HELLINFERNO",5;
       }
       if (getskilllv("RK_DRAGONTRAINING") >= 5) {
@@ -4135,10 +4172,10 @@ Body:
       if (getrefine() >= 12) {
         bonus bPow,15;
         bonus bCon,15;
-      }
-      if (Class == JOB_SWORDMAN) {
-        bonus bPow,10;
-        bonus bCon,10;
+        if (BaseClass == Job_Swordman) {
+          bonus bPow,10;
+          bonus bCon,10;
+        }
       }
       if (getrefine() >= 13) {
         bonus2 bSkillAtk,"DK_DRAGONIC_BREATH",30;
@@ -4146,6 +4183,8 @@ Body:
       }
       if (getrefine() >= 14) {
         skill "LG_SHIELDSPELL",3;
+        bonus3 bAutoSpellWhenHit,"DK_DRAGONIC_BREATH",10,50;
+        bonus3 bAutoSpellWhenHit,"RK_DRAGONBREATH_WATER",10,50;
         bonus2 bSkillAtk,"RK_DRAGONBREATH",70;
         bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",70;
       }
@@ -5282,7 +5321,7 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_A) {
         bonus2 bIgnoreMdefRaceRate,RC_All,70;
       }
-  # Chaos Sword: Adds its missing Grade D, C, B bonuses (with cast time).
+  # Chaos Sword: Adds its missing Grade D, C, B, A bonuses (with cast time).
   - Id: 600055
     AegisName: Chaos_Sword_US
     Script: |
@@ -5324,6 +5363,9 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_B) {
         bonus2 bSkillAtk,"DK_MADNESS_CRUSHER",25;
         bonus2 bSkillAtk,"DK_HACKANDSLASHER",25;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_A) {
+        autobonus "{ bonus bStr,150; bonus bPow,15; }",50,15000,BF_WEAPON;
       }
   # Demigod Katar: Effects wait for their refine level again; Grade D, C, B, A bonuses.
   - Id: 610103
@@ -5380,7 +5422,7 @@ Body:
           bonus bCritAtkRate,50;
         }
       }
-  # Mugen Shuriken: Adds its missing Grade A bonuses.
+  # Mugen Shuriken: Adds its missing Grade D, C, B, A bonuses.
   - Id: 650066
     AegisName: Mugen_Shuriken_US
     Script: |
@@ -5428,10 +5470,20 @@ Body:
         bonus2 bAddClass,Class_All,40;
         bonus2 bMagicAddClass,Class_All,40;
       }
+      if (getenchantgrade() >= ENCHANTGRADE_D) {
+        bonus bPow,7;
+        bonus bSpl,7;
+        bonus bPatk,7;
+        bonus bSmatk,7;
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_C) {
+        autobonus3 "{ bonus bBaseAtk,200; bonus bMatk,200; }",1000,20000,"NJ_NEN";
+      }
+      if (getenchantgrade() >= ENCHANTGRADE_B) {
+        bonus2 bHPDrainRate,1000,2;
+      }
       if (getenchantgrade() >= ENCHANTGRADE_A) {
-        bonus bSpl,10;
-        bonus2 bMagicAtkEle,Ele_All,15;
-        bonus2 bIgnoreMdefRaceRate,RC_All,50;
+        bonus bNoWalkDelay;
       }
   # Lycanthrope Bow: Adds its missing Grade D, C, B, A bonuses.
   - Id: 700126

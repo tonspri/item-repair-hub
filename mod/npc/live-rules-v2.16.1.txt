@@ -1,0 +1,166 @@
+//===== Item Repair Hub v2.16.1: live class, transfer and falcon rules =======
+//= Changes who may equip an item and where it may be moved while the server
+//= runs, from a normal (non-GM) player account, through @irhrules (level 0).
+//= Needs app 1.8.9: setitemjob, and setiteminfo with ITEMINFO_TRADE and
+//= ITEMINFO_CLASSES. It is a file of its own so that a server without them
+//= still loads Live changes.
+//=
+//= "set <id> <class mask> <transfer allow> <transfer block> <jobs allow>
+//= <jobs block> <falcon refine>": ITEMJ_ bits (0 = keep), ITEMTRADE_ bits, the
+//= jobs of .job below, and -1 for no falcon. Only what is named changes; the
+//= rest stays as the server had it. That original is remembered before the
+//= first change ($@irhr_*), so every set starts from it again and
+//= "set <id> 0 0 0 0 0 -1" puts it back, whatever other mods did to the item.
+//= Rules are kept in this mod's store ("rule.<item id>") and put back OnInit.
+//===========================================================================
+-	script	IRHLiveRules	-1,{
+	end;
+
+OnInit:
+	bindatcmd "irhrules", strnpcinfo(3) + "::OnCmd", 0, 99;
+	setarray .job[0], EAJ_SWORDMAN, EAJ_KNIGHT, EAJ_CRUSADER, EAJ_MERCHANT, EAJ_BLACKSMITH, EAJ_ALCHEMIST, EAJ_THIEF, EAJ_ASSASSIN, EAJ_ROGUE,
+		EAJ_ACOLYTE, EAJ_PRIEST, EAJ_MONK, EAJ_MAGE, EAJ_WIZARD, EAJ_SAGE, EAJ_ARCHER, EAJ_HUNTER, EAJ_BARDDANCER;
+	.@n = modstore_keys("rule", .@ids$);
+	freeloop(1);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		deletearray .@v$[0], 128;
+		explode(.@v$, modstore_get("rule." + .@ids$[.@i], ""), " ");
+		callsub L_Set, atoi(.@ids$[.@i]), atoi(.@v$[0]), atoi(.@v$[1]), atoi(.@v$[2]), atoi(.@v$[3]), atoi(.@v$[4]);
+	}
+	freeloop(0);
+	if (.@n)
+		debugmes "item-repair-hub rules: re-applied " + .@n + " item rule(s)";
+	callsub L_Falcons;
+	end;
+
+OnCmd:
+	.@req$ = .@atcmd_parameters$[0];
+	if (.@atcmd_parameters$[1] != "set" || .@atcmd_numparameters != 9) {
+		dispbottom "@@reply " + .@req$ + " 1/1 ERR|Unknown request.";
+		end;
+	}
+	.@id = atoi(.@atcmd_parameters$[2]);
+	.@class = atoi(.@atcmd_parameters$[3]);
+	.@ta = atoi(.@atcmd_parameters$[4]);
+	.@tb = atoi(.@atcmd_parameters$[5]);
+	.@ja = atoi(.@atcmd_parameters$[6]);
+	.@jb = atoi(.@atcmd_parameters$[7]);
+	.@falcon = atoi(.@atcmd_parameters$[8]);
+	if (.@id < 1 || .@class < 0 || .@class > 127 || .@ta < 0 || .@ta > 511 || .@tb < 0 || .@tb > 511 || .@ja < 0 || .@ja > 262143 || .@jb < 0 || .@jb > 262143 || .@falcon < -1 || .@falcon > 20) {
+		dispbottom "@@reply " + .@req$ + " 1/1 ERR|These rules are not valid.";
+		end;
+	}
+	if (getitemname(.@id) == "null") {
+		dispbottom "@@reply " + .@req$ + " 1/1 ERR|The server does not know this item.";
+		end;
+	}
+	if (.@class || .@ja || .@jb || .@falcon >= 0) {
+		.@type = getiteminfo(.@id, ITEMINFO_TYPE);
+		if (.@type != IT_WEAPON && .@type != IT_ARMOR && .@type != IT_SHADOWGEAR) {
+			dispbottom "@@reply " + .@req$ + " 1/1 ERR|Only weapons, armor and shadow gear have class rules.";
+			end;
+		}
+	}
+	callsub L_Set, .@id, .@class, .@ta, .@tb, .@ja, .@jb;
+	if (.@class || .@ta || .@tb || .@ja || .@jb || .@falcon >= 0)
+		modstore_set "rule." + .@id, .@class + " " + .@ta + " " + .@tb + " " + .@ja + " " + .@jb + " " + .@falcon;
+	else if (modstore_exists("rule." + .@id))
+		modstore_delete "rule." + .@id;
+	callsub L_Falcons;
+	dispbottom "@@reply " + .@req$ + " 1/1 OK|" + .@id + "|" + getiteminfo(.@id, ITEMINFO_TRADE) + "|" + getiteminfo(.@id, ITEMINFO_CLASSES);
+	end;
+
+// item, class mask, transfer allow, transfer block, jobs allow, jobs block
+L_Set:
+	.@id = getarg(0);
+	if (getitemname(.@id) == "null")
+		return;
+	if (!$@irhr_known[.@id]) {
+		$@irhr_trade[.@id] = getiteminfo(.@id, ITEMINFO_TRADE);
+		$@irhr_class[.@id] = getiteminfo(.@id, ITEMINFO_CLASSES);
+		.@jobs = 0;
+		for (.@k = 0; .@k < getarraysize(.job); .@k++)
+			if (getitemjob(.@id, .job[.@k]) == 1)
+				.@jobs = .@jobs | (1 << .@k);
+		$@irhr_jobs[.@id] = .@jobs;
+		$@irhr_known[.@id] = 1;
+	}
+	.@trade = ($@irhr_trade[.@id] & ~getarg(2)) | getarg(3);
+	if (getiteminfo(.@id, ITEMINFO_TRADE) != .@trade)
+		setiteminfo(.@id, ITEMINFO_TRADE, .@trade);
+	.@class = (getarg(1) ? getarg(1) : $@irhr_class[.@id]);
+	if (getiteminfo(.@id, ITEMINFO_CLASSES) != .@class)
+		setiteminfo(.@id, ITEMINFO_CLASSES, .@class);
+	.@jobs = ($@irhr_jobs[.@id] | getarg(4)) & ~getarg(5);
+	for (.@k = 0; .@k < getarraysize(.job); .@k++) {
+		.@on = ((.@jobs & (1 << .@k)) != 0);
+		if (getitemjob(.@id, .job[.@k]) != .@on)
+			setitemjob(.@id, .job[.@k], .@on);
+	}
+	return;
+
+// The items that lend a visible falcon, and from which refine.
+L_Falcons:
+	deletearray .falcon_id[0], 128;
+	deletearray .falcon_refine[0], 128;
+	.@n = modstore_keys("rule", .@ids$);
+	freeloop(1);
+	for (.@i = 0; .@i < .@n && getarraysize(.falcon_id) < 128; .@i++) {
+		deletearray .@v$[0], 128;
+		explode(.@v$, modstore_get("rule." + .@ids$[.@i], ""), " ");
+		if (getarraysize(.@v$) < 6 || atoi(.@v$[5]) < 0)
+			continue;
+		.@k = getarraysize(.falcon_id);
+		.falcon_id[.@k] = atoi(.@ids$[.@i]);
+		.falcon_refine[.@k] = atoi(.@v$[5]);
+	}
+	freeloop(0);
+	return;
+
+// Temporary visible falcon; player login timer only.
+OnPCLoginEvent:
+	if (IRH_FalconOwned) {
+		if (checkfalcon()) setfalcon 0;
+		IRH_FalconOwned = 0;
+	}
+	deltimer strnpcinfo(3) + "::OnFalcon";
+	addtimer 1500, strnpcinfo(3) + "::OnFalcon";
+	end;
+
+OnPCLogoutEvent:
+	deltimer strnpcinfo(3) + "::OnFalcon";
+	if (IRH_FalconOwned) {
+		if (checkfalcon()) setfalcon 0;
+		IRH_FalconOwned = 0;
+	}
+	end;
+
+OnFalcon:
+	.@eligible = 0;
+	if (getarraysize(.falcon_id)) {
+		setarray .@slots[0], EQI_HAND_R, EQI_HAND_L, EQI_ARMOR, EQI_SHOES, EQI_GARMENT, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_ACC_R, EQI_ACC_L, EQI_SHADOW_ARMOR, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L;
+		for (.@n = 0; .@n < getarraysize(.@slots); .@n++) {
+			.@id = getequipid(.@slots[.@n]);
+			if (.@id < 1)
+				continue;
+			.@k = inarray(.falcon_id, .@id);
+			if (.@k >= 0) {
+				if (getequiprefinerycnt(.@slots[.@n]) >= .falcon_refine[.@k])
+					.@eligible = 1;
+			}
+		}
+		if (checkoption(OPTION_WUG|OPTION_WUGRIDER|OPTION_RIDING|OPTION_DRAGON|OPTION_MADOGEAR)) .@eligible = 0;
+		if (getstatus(SC_ALL_RIDING)) .@eligible = 0;
+	}
+	if (!.@eligible || getskilllv("HT_FALCON") < 1) {
+		if (IRH_FalconOwned) {
+			if (checkfalcon()) setfalcon 0;
+			IRH_FalconOwned = 0;
+		}
+	} else if (!checkfalcon()) {
+		setfalcon 1;
+		if (checkfalcon()) IRH_FalconOwned = 1;
+	}
+	addtimer 1500, strnpcinfo(3) + "::OnFalcon";
+	end;
+}
