@@ -1,32 +1,32 @@
-// Item Repair Hub v2.16.1: native game window.
-import {badgeLauncher} from './launcher-v2.16.1.js';
-import {hatsAboveHair,widePictures} from './costume-view-v2.16.1.js';
-import {previewStage} from './preview-stage-v2.16.1.js';
-// v2.16.1: the window frame and sizes, as in Item Collection UI. The client writes its own width and height on the
+// Item Repair Hub v2.17.0: native game window.
+import {badgeLauncher} from './launcher-v2.17.0.js';
+import {hatsAboveHair,widePictures} from './costume-view-v2.17.0.js';
+import {previewStage} from './preview-stage-v2.17.0.js';
+// v2.17.0: the window frame and sizes, in the Adventure Hub's royal blue. The client writes its own width and height on the
 // window at every drag, so the player's size wins with !important and never passes the screen.
 const FRAME_STYLE=`
-.frame { background: #dfe6fa; border: 1px solid #7f97d8; border-radius: 12px; box-shadow: 0 10px 34px rgba(36, 44, 96, .45); }
-.title { height: 30px; padding: 0 8px 0 14px; border: 0; color: #fff; font-size: 13px; letter-spacing: .3px; text-shadow: 0 1px 2px rgba(30, 40, 110, .7);
-    background: linear-gradient(90deg, #4f74d6, #7b9cec 55%, #b7a4ec); }
+.frame { background: #fdfcf1; border: 0; border-radius: 14px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5a82dc, 0 24px 60px rgba(20, 30, 62, .4); }
+.title { height: 26px; padding: 0 9px 0 16px; border: 0; color: rgba(255, 255, 255, .85); font-size: 11px; letter-spacing: .3px;
+    background: linear-gradient(90deg, #2c50c4, #456fdb 55%, #7eaef5); }
 .close { width: 18px; height: 18px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 50%; background: rgba(255, 255, 255, .22); color: #fff;
     line-height: 15px; transition: transform .14s ease, background .14s ease; }
-.close:hover { background: #ef7f8f; transform: scale(1.12); }
+.close:hover { background: #e5566d; transform: scale(1.12); }
 .close:active { transform: scale(.92); }
 .body { overflow: hidden; }
 :host { width: min(var(--irh-w, 780px), calc(100vw - 8px)) !important; height: min(var(--irh-h, 620px), calc(100vh - 8px)) !important; }
 .frame.moving { will-change: transform; }
 `;
-export const WINDOW_SIZES={small:[680,540],normal:[780,620],large:[920,700],largest:[1080,800]};
+export const WINDOW_SIZES={small:[800,600],normal:[960,690],large:[1080,760],largest:[1220,850]};
 const HATS_KEY='hats-above-hair-v1';
 const DISPLAY_KEY='display-v1',LEVELS=['small','normal','large','largest'];
-const cleanDisplay=v=>({window:LEVELS.includes(v?.window)?v.window:'normal',text:LEVELS.includes(v?.text)?v.text:'normal',image:LEVELS.includes(v?.image)?v.image:'normal'});
+const cleanDisplay=v=>({window:LEVELS.includes(v?.window)?v.window:'normal',text:LEVELS.includes(v?.text)?v.text:'normal',image:LEVELS.includes(v?.image)?v.image:'normal',guide:typeof v?.guide==='string'&&/^[a-z]{1,16}$/.test(v.guide)?v.guide:''});
 export default function init(parameters,api){
   if(api?.version!==1)throw Error('Item Repair Hub requires Client API 1.');
   // One draft per era. The server says which era runs once the player is on a map (the page loads before login).
   const draftKey=era=>era==='pre-renewal'?'editor-draft-pre-renewal-v2.8.0':'editor-draft-v2.3.0';
   const onMap=new Promise(resolve=>{try{api.on('map:enter',()=>resolve(),{replay:true});}catch{resolve();}});
   async function serverEra(){await onMap;try{const r=await api.server.request('irhprobe','era',{timeout:5000});return r==='OK|era|pre-renewal'?'pre-renewal':r==='OK|era|renewal'?'renewal':null;}catch{return null;}}
-  const win=api.ui.window({id:'item-repair-hub-editor',title:'Item Repair Hub',width:780,height:620,resizable:false});
+  const win=api.ui.window({id:'item-repair-hub-editor',title:'Item Repair Hub',width:960,height:690,resizable:false});
   // The frame's look and the player's window size (gear menu). The frame lives in the window's shadow root.
   const shadow=win.body.getRootNode();
   if(shadow!==document&&shadow.append){const style=document.createElement('style');style.textContent=FRAME_STYLE;shadow.append(style);}
@@ -71,7 +71,7 @@ export default function init(parameters,api){
     }catch(e){frame.contentWindow.postMessage({type:'irh-native-reply',id,error:e.message||String(e)},location.origin);}
   }
   window.addEventListener('message',receive);win.body.style.cssText='padding:0;display:flex;flex-direction:column;overflow:hidden';frame.style.flex='1';frame.style.minHeight='0';win.body.append(frame);
-  // The IRH badge: only in game, left of the RODEX icon, draggable (v2.16.1).
+  // The IRH badge: only in game, left of the RODEX icon, draggable (v2.17.0).
   const pictures={};for(const state of ['rest','hover','down'])pictures[state]=new URL(`./launcher-badge-${state}.png`,import.meta.url).href;
   const launcher=badgeLauncher(api,()=>win.toggle(),pictures);
   // Escape menu: open the editor, and put the badge back by RODEX. api.ui.menuButton is absent in an older app.

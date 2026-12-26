@@ -1,4 +1,4 @@
-# Item Repair Hub v2.16.1: cast-time and Grade bonuses from the iRO item text.
+# Item Repair Hub v2.17.0: cast-time and Grade bonuses from the iRO item text.
 Header:
   Type: ITEM_DB
   Version: 3
@@ -282,7 +282,7 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_C) {
         bonus bAtkRate,15;
       }
-  # Disciple of Bijou: Adds its missing cast time reduction; Grade D, C, B, A bonuses (with cast time).
+  # Disciple of Bijou: The 15% magic damage against all elements now needs +11.
   - Id: 400738
     AegisName: Bijou_Hat_US
     Script: |
@@ -293,8 +293,8 @@ Body:
       if (getrefine() >= 11) {
         bonus bShortAtkRate,15;
         bonus bLongAtkRate,15;
+        bonus2 bMagicAddEle,Ele_All,15;
       }
-      bonus2 bMagicAddEle,Ele_All,15;
       if (getrefine() >= 12) {
         bonus bFixedCast,-300;
       }
@@ -403,16 +403,18 @@ Body:
         bonus2 bSkillAtk,"MT_TRIPLE_LASER",40;
         bonus2 bSkillAtk,"MT_SPARK_BLASTER",40;
       }
-  # Future Yoyo King Hat: Adds its missing Grade D, C, B, A bonuses.
+  # Future Yoyo King Hat: HP/SP/EXP bonus now only for Hyper Novice; adds the +11, +12 and +13 stats and autocasts.
   - Id: 400974
     AegisName: Great_Yoyo_US
     Script: |
       bonus bUnbreakableHelm;
       bonus bAspd,10;
       bonus2 bAddSize,Size_All,20;
-      bonus bMaxHP,50000;
-      bonus bMaxSP,5000;
-      bonus2 bExpAddRace,RC_All,50;
+      if ((eaclass()&EAJ_FOURTHMASK) == EAJ_HYPER_NOVICE) {
+        bonus bMaxHP,50000;
+        bonus bMaxSP,5000;
+        bonus2 bExpAddRace,RC_All,50;
+      }
       bonus bPow,1*(getrefine()/2);
       bonus2 bAddSize,Size_All,7*(getrefine()/2);
       bonus bAllStats,7*(getrefine()/3);
@@ -423,6 +425,21 @@ Body:
         bonus bDelayrate,-25;
         bonus bBaseAtk,250;
         bonus bFixedCast,-500;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+        bonus3 bAutoSpell,"HN_MEGA_SONIC_BLOW",10,50;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+        bonus3 bAutoSpell,"HN_SPIRAL_PIERCE_MAX",10,70;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus3 bAutoSpell,"HN_DOUBLEBOWLINGBASH",10,150;
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bPatk,15;
@@ -1774,15 +1791,17 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_A) {
         bonus2 bMagicAddSize,Size_All,20;
       }
-  # Dragonic Shield: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  # Dragonic Shield: Max HP +25000 and EXP need a Swordman class; adds the +13 trait stats and damage cuts.
   - Id: 460117
     AegisName: Dragonic_Shield_US
     Script: |
       bonus bPow,5;
       bonus bCon,5;
       bonus bBaseAtk,50;
-      bonus bMaxHP,25000;
-      bonus2 bExpAddRace,RC_All,25;
+      if (BaseClass == Job_Swordman) {
+        bonus bMaxHP,25000;
+        bonus2 bExpAddRace,RC_All,25;
+      }
       bonus bPow,1*getrefine();
       bonus bCon,1*getrefine();
       bonus bBaseAtk,15*getrefine();
@@ -1806,6 +1825,11 @@ Body:
         bonus bAllStats,10;
         bonus bLongAtkRate,30;
         bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllTraitStats,5;
+        bonus bLongAtkDef,30;
+        bonus2 bSubSize,Size_All,30;
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bFixedCast,-300;
@@ -2198,7 +2222,7 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_A) {
         skill "CR_FULLPROTECTION",2;
       }
-  # Ancient Knight Shoes: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  # Ancient Knight Shoes: Cooldown cut now needs +13; adds the +14 damage per Base Level.
   - Id: 470340
     AegisName: Knight_Shoes_US
     Script: |
@@ -2219,9 +2243,13 @@ Body:
       if (getrefine() >= 13) {
         bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
         bonus2 bSkillAtk,"RK_WINDCUTTER",100;
+        bonus2 bSkillCooldown,"RK_HUNDREDSPEAR",-2000;
+        bonus2 bSkillCooldown,"RK_WINDCUTTER",-2000;
       }
-      bonus2 bSkillCooldown,"RK_HUNDREDSPEAR",-2000;
-      bonus2 bSkillCooldown,"RK_WINDCUTTER",-2000;
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",2*BaseLevel;
+        bonus2 bSkillAtk,"RK_WINDCUTTER",5*BaseLevel;
+      }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bFixedCast,-500;
       }
@@ -2577,27 +2605,45 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_A) {
         bonus bAllTraitStats,7;
       }
-  # Ancient Sky Emperor Shoes: Adds its missing Grade D, C, B, A bonuses.
+  # Ancient Sky Emperor Shoes: Sky Emperor bonuses are class-only; adds the missing damage, +12 and +13 bonuses.
   - Id: 470372
     AegisName: Ancient_Sky_US
     Script: |
       bonus bUnbreakableShoes;
       bonus bPow,5;
       bonus bDelayrate,-10;
-      bonus bAllStats,7;
-      bonus bAllTraitStats,7;
-      if (getrefine() >= 10) {
-        bonus2 bAddSize,Size_All,30;
-      }
-      if (getrefine() >= 11) {
-        bonus2 bSkillAtk,"SJ_SOLARBURST",50;
-        bonus2 bSkillAtk,"SJ_FALLINGSTAR",50;
-        bonus2 bSkillAtk,"SJ_FULLMOONKICK",50;
-      }
-      if (getrefine() >= 14) {
-        bonus bAllStats,25;
-        bonus bMaxHPrate,25;
-        bonus2 bSkillCooldown,"SKE_STAR_CANNON",-3500;
+      if ((eaclass()&EAJ_FOURTHMASK) == EAJ_SKY_EMPEROR) {
+        .@r = getrefine();
+        bonus bAllStats,7;
+        bonus bAllTraitStats,7;
+        bonus2 bSkillAtk,"SKE_ALL_IN_THE_SKY",20*.@r;
+        bonus2 bAddSize,Size_All,5*.@r;
+        if (.@r >= 10) {
+          bonus2 bAddSize,Size_All,30;
+        }
+        if (.@r >= 11) {
+          bonus2 bSkillAtk,"SJ_SOLARBURST",50;
+          bonus2 bSkillAtk,"SJ_FALLINGSTAR",50;
+          bonus2 bSkillAtk,"SJ_FULLMOONKICK",50;
+        }
+        if (.@r >= 12) {
+          bonus bPow,5;
+          bonus bBaseAtk,50;
+          bonus2 bSkillAtk,"SKE_MIDNIGHT_KICK",50;
+          bonus2 bSkillAtk,"SKE_NOON_BLAST",50;
+          bonus2 bSkillAtk,"SKE_STAR_CANNON",50;
+        }
+        if (.@r >= 13) {
+          bonus bPow,13;
+          bonus bBaseAtk,130;
+          bonus4 bAutoSpellOnSkill,"SJ_SOLARBURST","RK_IGNITIONBREAK",5,1000;
+          bonus4 bAutoSpellOnSkill,"SJ_FULLMOONKICK","RK_IGNITIONBREAK",5,1000;
+        }
+        if (.@r >= 14) {
+          bonus bAllStats,25;
+          bonus bMaxHPrate,25;
+          bonus2 bSkillCooldown,"SKE_STAR_CANNON",-3500;
+        }
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bBaseAtk,75;
@@ -3269,7 +3315,7 @@ Body:
         bonus bNoKnockback;
         bonus bDelayrate,-20;
       }
-  # Scarlet Hero Manteau: Adds its missing cast time reduction. Not included: the Rune Knight cast bonus (unclear refine).
+  # Scarlet Hero Manteau: Its +11 bonuses need Base Level 99 or lower; adds Bowling Bash Lv 10 and Rune Knight bonuses. Not included: Ignition Break cooldown at Base Level 170+ (text says 0.15 s, likely a typo).
   - Id: 480369
     AegisName: Scarlet_Hero_Manteau_TH
     Script: |
@@ -3280,11 +3326,28 @@ Body:
       if (getrefine() >= 9) {
         bonus bShortAtkRate,10;
       }
-      bonus bAspdRate,10;
-      bonus2 bSkillCooldown,"KN_BOWLINGBASH",-1000;
-      bonus2 bSkillAtk,"KN_BOWLINGBASH",50;
+      if (getrefine() >= 11 && BaseLevel <= 99) {
+        bonus bAspdRate,10;
+        bonus2 bSkillCooldown,"KN_BOWLINGBASH",-1000;
+        bonus2 bSkillAtk,"KN_BOWLINGBASH",50;
+      }
       bonus bVariableCastrate,-3*(getrefine()/2);
-  # Devil Flame Manteau-LT: Adds its missing Grade D, C, B, A bonuses.
+      skill "KN_BOWLINGBASH",10;
+      bonus bBaseAtk,10*(getrefine()/2);
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_RUNE_KNIGHT) {
+        if (BaseLevel >= 100 && BaseLevel < 170) {
+          bonus bBaseAtk,50;
+          bonus bVariableCastrate,-15;
+          bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-1000;
+          bonus bShortAtkRate,10;
+        }
+        if (BaseLevel >= 170) {
+          bonus bBaseAtk,50;
+          bonus bVariableCastrate,-15;
+          bonus bShortAtkRate,30;
+        }
+      }
+  # Devil Flame Manteau-LT: Adds the missing +13 bonus: ignores 10% of Boss monster Magic Defense.
   - Id: 480399
     AegisName: Devil_Flame_Manteau_LT
     Script: |
@@ -3306,6 +3369,9 @@ Body:
       if (getrefine() >= 12) {
         bonus2 bMagicAddSize,Size_All,15;
       }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreMdefClassRate,Class_Boss,10;
+      }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bMatkRate,8;
       }
@@ -3319,7 +3385,7 @@ Body:
       if (getenchantgrade() >= ENCHANTGRADE_A) {
         bonus2 bMagicAddRace,RC_All,15;
       }
-  # Ultio Magic Cloak-LT: Adds its missing Grade D, C, B, A bonuses.
+  # Ultio Magic Cloak-LT: Adds the missing +13 bonus: ignores 10% of Boss monster Magic Defense.
   - Id: 480428
     AegisName: Ultio_Cape_LT_TW
     Script: |
@@ -3339,6 +3405,9 @@ Body:
       }
       if (getrefine() >= 12) {
         bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreMdefClassRate,Class_Boss,10;
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bMatkRate,8;
@@ -3389,7 +3458,7 @@ Body:
           bonus2 bSkillAtk,"WM_METALICSOUND",60;
         }
       }
-  # Wind God Cloak-LT: Adds its missing Grade D, C, B, A bonuses.
+  # Wind God Cloak-LT: Adds +11 after-cast delay -12% and +13 boss MDEF ignore 10%.
   - Id: 480482
     AegisName: Tele_WG_Cape_LT
     Script: |
@@ -3407,6 +3476,12 @@ Body:
       }
       if (getrefine() >= 12) {
         bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-12;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreMdefClassRate,Class_Boss,10;
       }
       if (getenchantgrade() >= ENCHANTGRADE_D) {
         bonus bMatkRate,8;
@@ -4204,7 +4279,7 @@ Body:
           bonus2 bSkillAtk,"DK_MADNESS_CRUSHER",100;
         }
       }
-  # Enhanced Reforming Magic Cloak: Adds its missing Grade D bonuses.
+  # Enhanced Reforming Magic Cloak: The MATK, damage and four autocasts now need +13 and a Shadow Chaser class.
   - Id: 480759
     AegisName: C_M_Cape_UPD
     Script: |
@@ -4221,12 +4296,14 @@ Body:
       if (getrefine() >= 11) {
         bonus2 bMagicAddSize,Size_All,12;
       }
-      bonus bMatk,100;
-      bonus2 bMagicAddRace,RC_All,12;
-      bonus3 bAutoSpell,"AG_CRIMSON_ARROW",4,120;
-      bonus3 bAutoSpell,"HN_HELLS_DRIVE",8,120;
-      bonus3 bAutoSpell,"HN_JACK_FROST_NOVA",8,30;
-      bonus3 bAutoSpell,"EM_LIGHTNING_LAND",4,30;
+      if (getrefine() >= 13 && (eaclass()&EAJ_THIRDMASK) == EAJ_SHADOW_CHASER) {
+        bonus bMatk,100;
+        bonus2 bMagicAddRace,RC_All,12;
+        bonus3 bAutoSpell,"AG_CRIMSON_ARROW",4,120;
+        bonus3 bAutoSpell,"HN_HELLS_DRIVE",8,120;
+        bonus3 bAutoSpell,"HN_JACK_FROST_NOVA",8,30;
+        bonus3 bAutoSpell,"EM_LIGHTNING_LAND",4,30;
+      }
       if (getenchantgrade() >= ENCHANTGRADE_C) {
         bonus2 bMagicAddEle,Ele_All,10;
       }
@@ -4325,7 +4402,7 @@ Body:
           bonus2 bAddRace,RC_All,10;
         }
       }
-  # Dark Scientist Robe: Adds its missing Grade D, C, B, A bonuses (with cast time).
+  # Dark Scientist Robe: The Mechanic and Shadow Chaser bonuses and Dark Claw now need those classes.
   - Id: 480899
     AegisName: Dark_Scientist_US
     Script: |
@@ -4336,14 +4413,18 @@ Body:
       bonus bPow,5;
       bonus bSpl,5;
       bonus bDelayrate,-20;
-      bonus bPow,10;
-      bonus bPatk,10;
-      bonus bBaseAtk,300;
-      skill "GC_DARKCROW",5;
-      bonus bSpl,10;
-      bonus bSmatk,10;
-      bonus bMatk,300;
-      skill "GC_DARKCROW",5;
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_MECHANIC) {
+        bonus bPow,10;
+        bonus bPatk,10;
+        bonus bBaseAtk,300;
+        skill "GC_DARKCROW",5;
+      }
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_SHADOW_CHASER) {
+        bonus bSpl,10;
+        bonus bSmatk,10;
+        bonus bMatk,300;
+        skill "GC_DARKCROW",5;
+      }
       bonus bBaseAtk,15*getrefine();
       bonus bMatk,15*getrefine();
       bonus bPow,1*getrefine();

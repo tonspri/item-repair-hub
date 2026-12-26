@@ -1,4 +1,4 @@
-# Item Repair Hub v2.16.1: iRO effect repairs (Script only; Jobs and Trade come from other layers)
+# Item Repair Hub v2.17.0: iRO effect repairs (Script only; Jobs and Trade come from other layers)
 Header:
   Type: ITEM_DB
   Version: 3
@@ -2338,4 +2338,696 @@ Body:
           bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",50;
           bonus2 bSkillAtk,"WL_CHAINLIGHTNING_ATK",50;
         }
+      }
+  # Scarlet Hero Manteau: Its +11 bonuses need Base Level 99 or lower; adds Bowling Bash Lv 10 and Rune Knight bonuses. Not included: Ignition Break cooldown at Base Level 170+ (text says 0.15 s, likely a typo).
+  - Id: 480369
+    AegisName: Scarlet_Hero_Manteau_TH
+    Script: |
+      bonus2 bAddSize,Size_All,4*(getrefine()/4);
+      if (getrefine() >= 7) {
+        bonus bAspdRate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus bShortAtkRate,10;
+      }
+      if (getrefine() >= 11 && BaseLevel <= 99) {
+        bonus bAspdRate,10;
+        bonus2 bSkillCooldown,"KN_BOWLINGBASH",-1000;
+        bonus2 bSkillAtk,"KN_BOWLINGBASH",50;
+      }
+      bonus bVariableCastrate,-3*(getrefine()/2);
+      skill "KN_BOWLINGBASH",10;
+      bonus bBaseAtk,10*(getrefine()/2);
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_RUNE_KNIGHT) {
+        if (BaseLevel >= 100 && BaseLevel < 170) {
+          bonus bBaseAtk,50;
+          bonus bVariableCastrate,-15;
+          bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-1000;
+          bonus bShortAtkRate,10;
+        }
+        if (BaseLevel >= 170) {
+          bonus bBaseAtk,50;
+          bonus bVariableCastrate,-15;
+          bonus bShortAtkRate,30;
+        }
+      }
+  # Punishment Chain Shield: First Brand cooldown cut needs +9 and no Third Flame Bomb learned.
+  - Id: 460142
+    AegisName: Punish_Shield_TH
+    Script: |
+      bonus bCritical,5;
+      if (getrefine() >= 7) {
+        bonus bAspd,2;
+      }
+      if (getrefine() >= 9 && getskilllv("IQ_THIRD_FLAME_BOMB") == 0) {
+        bonus2 bSkillCooldown,"IQ_FIRST_BRAND",-1000;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-5;
+      }
+      if (getrefine() >= 11) {
+        bonus bCritAtkRate,10;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bSkillAtk,"IQ_THIRD_PUNISH",15;
+      }
+  # Enhanced Reforming Magic Cloak: The MATK, damage and four autocasts now need +13 and a Shadow Chaser class.
+  - Id: 480759
+    AegisName: C_M_Cape_UPD
+    Script: |
+      bonus bMatk,10*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus2 bMagicAddEle,Ele_All,5*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,10;
+      }
+      if (getrefine() >= 9) {
+        bonus3 bAutoSpell,"AB_JUDEX",7,200;
+        bonus3 bAutoSpell,"LG_RAYOFGENESIS",5,200;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAddSize,Size_All,12;
+      }
+      if (getrefine() >= 13 && (eaclass()&EAJ_THIRDMASK) == EAJ_SHADOW_CHASER) {
+        bonus bMatk,100;
+        bonus2 bMagicAddRace,RC_All,12;
+        bonus3 bAutoSpell,"AG_CRIMSON_ARROW",4,120;
+        bonus3 bAutoSpell,"HN_HELLS_DRIVE",8,120;
+        bonus3 bAutoSpell,"HN_JACK_FROST_NOVA",8,30;
+        bonus3 bAutoSpell,"EM_LIGHTNING_LAND",4,30;
+      }
+  # Ancient Knight Shoes: Cooldown cut now needs +13; adds the +14 damage per Base Level.
+  - Id: 470340
+    AegisName: Knight_Shoes_US
+    Script: |
+      bonus bMdef,10;
+      bonus bPow,3*(getrefine()/2);
+      bonus bMaxHPrate,5*(getrefine()/3);
+      bonus bDelayrate,-3*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllStats,12;
+        bonus bSpeedRate,25;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bAddEle,Ele_All,25;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",100;
+        bonus2 bSkillAtk,"RK_WINDCUTTER",100;
+        bonus2 bSkillCooldown,"RK_HUNDREDSPEAR",-2000;
+        bonus2 bSkillCooldown,"RK_WINDCUTTER",-2000;
+      }
+      if (getrefine() >= 14) {
+        bonus2 bSkillAtk,"RK_HUNDREDSPEAR",2*BaseLevel;
+        bonus2 bSkillAtk,"RK_WINDCUTTER",5*BaseLevel;
+      }
+  # Disciple of Bijou: The 15% magic damage against all elements now needs +11.
+  - Id: 400738
+    AegisName: Bijou_Hat_US
+    Script: |
+      bonus bMatkRate,5*getrefine();
+      bonus2 bAddClass,Class_All,5*getrefine();
+      bonus bBaseAtk,20*(getrefine()/2);
+      bonus bMatk,20*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bShortAtkRate,15;
+        bonus bLongAtkRate,15;
+        bonus2 bMagicAddEle,Ele_All,15;
+      }
+      if (getrefine() >= 12) {
+        bonus bFixedCast,-300;
+      }
+      if (getrefine() >= 10) {
+        bonus bVariableCastrate,-10;
+        bonus bDelayrate,-10;
+      }
+  # Future Yoyo King Hat: HP/SP/EXP bonus now only for Hyper Novice; adds the +11, +12 and +13 stats and autocasts.
+  - Id: 400974
+    AegisName: Great_Yoyo_US
+    Script: |
+      bonus bUnbreakableHelm;
+      bonus bAspd,10;
+      bonus2 bAddSize,Size_All,20;
+      if ((eaclass()&EAJ_FOURTHMASK) == EAJ_HYPER_NOVICE) {
+        bonus bMaxHP,50000;
+        bonus bMaxSP,5000;
+        bonus2 bExpAddRace,RC_All,50;
+      }
+      bonus bPow,1*(getrefine()/2);
+      bonus2 bAddSize,Size_All,7*(getrefine()/2);
+      bonus bAllStats,7*(getrefine()/3);
+      if (getrefine() >= 10) {
+        bonus2 bAddSize,Size_All,15;
+      }
+      if (getrefine() >= 14) {
+        bonus bDelayrate,-25;
+        bonus bBaseAtk,250;
+        bonus bFixedCast,-500;
+      }
+      if (getrefine() >= 11) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+        bonus3 bAutoSpell,"HN_MEGA_SONIC_BLOW",10,50;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllTraitStats,7;
+        bonus bBaseAtk,70;
+        bonus3 bAutoSpell,"HN_SPIRAL_PIERCE_MAX",10,70;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus bBaseAtk,200;
+        bonus3 bAutoSpell,"HN_DOUBLEBOWLINGBASH",10,150;
+      }
+  # Dragonic Shield: Max HP +25000 and EXP need a Swordman class; adds the +13 trait stats and damage cuts.
+  - Id: 460117
+    AegisName: Dragonic_Shield_US
+    Script: |
+      bonus bPow,5;
+      bonus bCon,5;
+      bonus bBaseAtk,50;
+      if (BaseClass == Job_Swordman) {
+        bonus bMaxHP,25000;
+        bonus2 bExpAddRace,RC_All,25;
+      }
+      bonus bPow,1*getrefine();
+      bonus bCon,1*getrefine();
+      bonus bBaseAtk,15*getrefine();
+      bonus bStr,7*(getrefine()/2);
+      bonus bDex,7*(getrefine()/2);
+      bonus bMaxHPrate,7*(getrefine()/2);
+      bonus bMaxSPrate,7*(getrefine()/2);
+      if (getrefine() >= 10) {
+        bonus2 bSubClass,Class_All,20;
+      }
+      if (getrefine() >= 10) {
+        bonus2 bSkillAtk,"RK_DRAGONBREATH",75;
+        bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",75;
+      }
+      if (getrefine() >= 11) {
+        bonus bAspd,2;
+        bonus bMdef,20;
+        bonus bLongAtkRate,20;
+      }
+      if (getrefine() >= 12) {
+        bonus bAllStats,10;
+        bonus bLongAtkRate,30;
+        bonus bDelayrate,-10;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllTraitStats,5;
+        bonus bLongAtkDef,30;
+        bonus2 bSubSize,Size_All,30;
+      }
+  # Odin Grace Shield: Adds Cross Rain and Genesis Ray damage per skill level, and the +13 cooldown cuts. Not included: Grand Cross 30 s damage buff (unclear whether it needs +13).
+  - Id: 460112
+    AegisName: Odin_Grace_Sheild
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,10*(getrefine()/2);
+      if (getrefine() >= 7) {
+        bonus bVariableCastrate,-15;
+      }
+      if (getrefine() >= 9) {
+        bonus bMatk,30;
+        bonus bMatkRate,5;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bMagicAtkEle,Ele_Neutral,8;
+        bonus2 bMagicAtkEle,Ele_Holy,8;
+      }
+      .@lv = getskilllv("CR_HOLYCROSS")+getskilllv("CR_GRANDCROSS")+getskilllv("CR_PROVIDENCE");
+      bonus2 bSkillAtk,"IG_CROSS_RAIN",.@lv;
+      bonus2 bSkillAtk,"LG_RAYOFGENESIS",.@lv;
+      if (getrefine() >= 13) {
+        bonus2 bSkillCooldown,"IG_CROSS_RAIN",-300;
+        bonus2 bSkillCooldown,"LG_RAYOFGENESIS",-1000;
+      }
+  # Ancient Sky Emperor Shoes: Sky Emperor bonuses are class-only; adds the missing damage, +12 and +13 bonuses.
+  - Id: 470372
+    AegisName: Ancient_Sky_US
+    Script: |
+      bonus bUnbreakableShoes;
+      bonus bPow,5;
+      bonus bDelayrate,-10;
+      if ((eaclass()&EAJ_FOURTHMASK) == EAJ_SKY_EMPEROR) {
+        .@r = getrefine();
+        bonus bAllStats,7;
+        bonus bAllTraitStats,7;
+        bonus2 bSkillAtk,"SKE_ALL_IN_THE_SKY",20*.@r;
+        bonus2 bAddSize,Size_All,5*.@r;
+        if (.@r >= 10) {
+          bonus2 bAddSize,Size_All,30;
+        }
+        if (.@r >= 11) {
+          bonus2 bSkillAtk,"SJ_SOLARBURST",50;
+          bonus2 bSkillAtk,"SJ_FALLINGSTAR",50;
+          bonus2 bSkillAtk,"SJ_FULLMOONKICK",50;
+        }
+        if (.@r >= 12) {
+          bonus bPow,5;
+          bonus bBaseAtk,50;
+          bonus2 bSkillAtk,"SKE_MIDNIGHT_KICK",50;
+          bonus2 bSkillAtk,"SKE_NOON_BLAST",50;
+          bonus2 bSkillAtk,"SKE_STAR_CANNON",50;
+        }
+        if (.@r >= 13) {
+          bonus bPow,13;
+          bonus bBaseAtk,130;
+          bonus4 bAutoSpellOnSkill,"SJ_SOLARBURST","RK_IGNITIONBREAK",5,1000;
+          bonus4 bAutoSpellOnSkill,"SJ_FULLMOONKICK","RK_IGNITIONBREAK",5,1000;
+        }
+        if (.@r >= 14) {
+          bonus bAllStats,25;
+          bonus bMaxHPrate,25;
+          bonus2 bSkillCooldown,"SKE_STAR_CANNON",-3500;
+        }
+      }
+  # Devil Flame Manteau-LT: Adds the missing +13 bonus: ignores 10% of Boss monster Magic Defense.
+  - Id: 480399
+    AegisName: Devil_Flame_Manteau_LT
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,15*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_Fire,10*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Dark,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"EM_CONFLAGRATION",20;
+        bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",20;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-12;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreMdefClassRate,Class_Boss,10;
+      }
+  # Ultio Magic Cloak-LT: Adds the missing +13 bonus: ignores 10% of Boss monster Magic Defense.
+  - Id: 480428
+    AegisName: Ultio_Cape_LT_TW
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,15*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_Holy,10*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Neutral,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",20;
+        bonus2 bSkillAtk,"CD_FRAMEN",20;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-12;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreMdefClassRate,Class_Boss,10;
+      }
+  # Wind God Cloak-LT: Adds +11 after-cast delay -12% and +13 boss MDEF ignore 10%.
+  - Id: 480482
+    AegisName: Tele_WG_Cape_LT
+    Script: |
+      bonus bMdef,10;
+      bonus bMatk,15*(getrefine()/2);
+      bonus bSpl,1*(getrefine()/2);
+      bonus2 bMagicAtkEle,Ele_Wind,10*(getrefine()/3);
+      bonus2 bMagicAtkEle,Ele_Ghost,10*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bMatkRate,15;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bSkillAtk,"AG_SOUL_VC_STRIKE",20;
+        bonus2 bSkillAtk,"EM_LIGHTNING_LAND",20;
+      }
+      if (getrefine() >= 12) {
+        bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (getrefine() >= 11) {
+        bonus bDelayrate,-12;
+      }
+      if (getrefine() >= 13) {
+        bonus2 bIgnoreMdefClassRate,Class_Boss,10;
+      }
+  # Twinhead Dragon Boots: Refine bonuses need +11/+13; Dragon Breath bonuses now use Dragon Breath.
+  - Id: 470274
+    AegisName: Twinhead_dragon_Boots
+    Script: |
+      .@a = getskilllv("RK_DRAGONBREATH_WATER");
+      .@b = getskilllv("RK_DRAGONBREATH");
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubClass,Class_Boss,5;
+      bonus2 bSubClass,Class_Normal,5;
+      bonus bMaxHPrate,4*.@a;
+      bonus bMaxSPrate,4*.@a;
+      bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",10*.@a;
+      bonus bLongAtkRate,4*.@b;
+      bonus2 bSkillAtk,"RK_DRAGONBREATH",10*.@b;
+      if (getskilllv("RK_DRAGONHOWLING") == 5)
+         bonus bSpeedRate,25;
+      if (.@r>=11) {
+         bonus bAllStats,15;
+         bonus bDelayrate,-10;
+         if (.@r>=13) {
+             bonus bAllStats,15;
+             bonus bDelayrate,-10;
+         }
+      }
+  # Mamaragan: The extra 50% Wind magic damage needs +13, not +10.
+  - Id: 22243
+    AegisName: Mamaragan
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,10;
+      bonus2 bMagicAddClass,Class_Boss,15;
+      skill "WZ_VERMILION",5;
+      bonus2 bSkillCooldown,"SO_VARETYR_SPEAR",-1000;
+      bonus bMaxHPrate,2*.@r;
+      bonus bMaxSPrate,2*.@r;
+      bonus bFlee,5*.@r;
+      bonus2 bMagicAtkEle,Ele_Wind,3*.@r;
+      if (.@r >= 13) {
+        bonus2 bMagicAtkEle,Ele_Wind,50;
+      }
+  # Guardian Soul: Stat-based bonuses now need +7, +12 and +15, with the item's own numbers and Heaven's Drive Lv 1.
+  - Id: 480045
+    AegisName: Guardian_Soul
+    Script: |
+      .@r = getrefine();
+      .@a = (readparam(bStr)+readparam(bLuk))/18;
+      .@b = (readparam(bAgi)+readparam(bVit))/18;
+      .@c = (readparam(bInt)+readparam(bDex))/18;
+      bonus bMdef,10;
+      skill "WZ_HEAVENDRIVE",1;
+      bonus2 bSubRace,RC_Player_Human,1;
+      bonus2 bSubRace,RC_Player_Doram,1;
+      if (.@r >= 7) {
+        bonus bBaseAtk,7*.@a;
+        bonus bDelayrate,-.@a;
+        bonus bAspdRate,.@b;
+        bonus bMaxHPrate,.@b;
+        bonus bMatk,7*.@c;
+        bonus bVariableCastrate,-.@c;
+        bonus2 bSubEle,Ele_Dark,3*.@a;
+        bonus2 bSubEle,Ele_Holy,3*.@a;
+        bonus2 bSubEle,Ele_Water,3*.@b;
+        bonus2 bSubEle,Ele_Fire,3*.@b;
+        bonus2 bSubEle,Ele_Wind,3*.@c;
+        bonus2 bSubEle,Ele_Earth,3*.@c;
+      }
+      if (.@r >= 12) {
+        bonus bBaseAtk,5*.@a;
+        bonus bAspdRate,.@b;
+        bonus bMaxHPrate,.@b;
+        bonus bMatk,5*.@c;
+        bonus2 bSubEle,Ele_Dark,2*.@a;
+        bonus2 bSubEle,Ele_Holy,2*.@a;
+        bonus2 bSubEle,Ele_Water,2*.@b;
+        bonus2 bSubEle,Ele_Fire,2*.@b;
+        bonus2 bSubEle,Ele_Wind,2*.@c;
+        bonus2 bSubEle,Ele_Earth,2*.@c;
+      }
+      if (.@r >= 15) {
+        bonus bBaseAtk,2*.@a;
+        bonus bMaxHPrate,.@b;
+        bonus bMatk,2*.@c;
+        bonus2 bSubEle,Ele_Dark,2*.@a;
+        bonus2 bSubEle,Ele_Holy,2*.@a;
+        bonus2 bSubEle,Ele_Water,2*.@b;
+        bonus2 bSubEle,Ele_Fire,2*.@b;
+        bonus2 bSubEle,Ele_Wind,2*.@c;
+        bonus2 bSubEle,Ele_Earth,2*.@c;
+      }
+  # Mecha Engine Wing: The +15% damage bonuses are Mechanic only; adds knockback immunity.
+  - Id: 480737
+    AegisName: Mecha_Engine_Wing
+    Script: |
+      bonus bNoKnockback;
+      bonus bBaseAtk,10*(getrefine()/2);
+      bonus2 bAddSize,Size_All,4*(getrefine()/3);
+      if (getrefine() >= 7) {
+        bonus bPerfectHitAddRate,8;
+      }
+      if (getrefine() >= 9) {
+        bonus2 bAddEle,Ele_All,10;
+      }
+      if (getrefine() >= 11) {
+        bonus bPerfectHitAddRate,15;
+      }
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_MECHANIC) {
+        bonus bShortAtkRate,15;
+        bonus bLongAtkRate,15;
+        bonus2 bAddSize,Size_All,15;
+      }
+  # Dark Scientist Robe: The Mechanic and Shadow Chaser bonuses and Dark Claw now need those classes.
+  - Id: 480899
+    AegisName: Dark_Scientist_US
+    Script: |
+      bonus bUnbreakableGarment;
+      bonus bMdef,20;
+      bonus bBaseAtk,50;
+      bonus bMatk,50;
+      bonus bPow,5;
+      bonus bSpl,5;
+      bonus bDelayrate,-20;
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_MECHANIC) {
+        bonus bPow,10;
+        bonus bPatk,10;
+        bonus bBaseAtk,300;
+        skill "GC_DARKCROW",5;
+      }
+      if ((eaclass()&EAJ_THIRDMASK) == EAJ_SHADOW_CHASER) {
+        bonus bSpl,10;
+        bonus bSmatk,10;
+        bonus bMatk,300;
+        skill "GC_DARKCROW",5;
+      }
+      bonus bBaseAtk,15*getrefine();
+      bonus bMatk,15*getrefine();
+      bonus bPow,1*getrefine();
+      bonus bSpl,1*getrefine();
+      bonus2 bAddSize,Size_All,15*(getrefine()/2);
+      bonus2 bMagicAddSize,Size_All,15*(getrefine()/2);
+      if (getrefine() >= 11) {
+        bonus bAllStats,10;
+        skill "AB_DUPLELIGHT",10;
+      }
+      if (getrefine() >= 12) {
+        bonus bPatk,10;
+        bonus bSmatk,10;
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 13) {
+        bonus bAllStats,20;
+        bonus bLongAtkRate,30;
+        bonus2 bMagicAtkEle,Ele_All,30;
+      }
+      if (getrefine() >= 14) {
+        bonus bPatk,15;
+        bonus bSmatk,15;
+        bonus bAllTraitStats,15;
+      }
+  # Dungeon Metal Armor: Merchant-only damage bonus is now Merchant-only; adds the +11 Medium and Large bonus.
+  - Id: 450537
+    AegisName: Dungeon_Metal_Armor
+    Script: |
+      bonus bAllStats,10;
+      bonus bPerfectHitAddRate,5;
+      bonus bCritical,5;
+      bonus bBaseAtk,20*(getrefine()/2);
+      bonus bPow,1*(getrefine()/3);
+      bonus bCon,1*(getrefine()/3);
+      bonus bCrt,1*(getrefine()/3);
+      if (getrefine() >= 9) {
+        bonus2 bAddSize,Size_All,12;
+        bonus bCritAtkRate,25;
+      }
+      if (getrefine() >= 13) {
+        bonus bDelayrate,-15;
+      }
+      if (getrefine() >= 11) {
+        bonus2 bAddSize,Size_Medium,20;
+        bonus2 bAddSize,Size_Large,20;
+      }
+      if (BaseClass == Job_Merchant) {
+        bonus bShortAtkRate,12;
+        bonus bLongAtkRate,12;
+      }
+  # Champion Glove: Low-level bonuses need Base Level under 100, per-level ones 100+; adds HP, SP and player resist.
+  - Id: 490765
+    AegisName: Champ_Glove_US
+    Script: |
+      bonus bPow,5;
+      bonus bSta,5;
+      bonus bBaseAtk,50;
+      bonus bDelayrate,-15;
+      if (BaseLevel < 100) {
+        bonus bMaxHP,10000;
+        bonus bMaxSP,2000;
+        bonus2 bSubRace,RC_DemiHuman,15;
+        bonus2 bSubRace,RC_Player_Human,15;
+        bonus2 bSubSize,Size_Medium,15;
+        bonus bFixedCast,-300;
+        bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",150;
+      }
+      if (BaseLevel >= 100) {
+        bonus bPow,7;
+        bonus bSta,7;
+        bonus bWis,7;
+        bonus2 bAddSize,Size_All,1*(BaseLevel/3);
+        bonus2 bSkillAtk,"IQ_EXPOSION_BLASTER",3*(BaseLevel/10);
+      }
+  # Gloves of Hassan: Low-level bonuses need Base Level under 100, per-level ones 100+; adds HP and player resist.
+  - Id: 490766
+    AegisName: Hassasin_Glove_US
+    Script: |
+      bonus bPow,7;
+      bonus bCrt,7;
+      bonus bBaseAtk,70;
+      bonus bDelayrate,-10;
+      if (BaseLevel < 100) {
+        bonus bMaxHP,20000;
+        bonus2 bSubRace,RC_DemiHuman,30;
+        bonus2 bSubRace,RC_Player_Human,30;
+        bonus2 bSubSize,Size_Medium,30;
+        bonus bFixedCast,-300;
+        bonus2 bSkillAtk,"ASC_BREAKER",150;
+      }
+      if (BaseLevel >= 100) {
+        bonus bPow,7;
+        bonus bCrt,7;
+        bonus bCritical,70;
+        bonus bCritAtkRate,1*(BaseLevel/3);
+        bonus2 bSkillAtk,"SHC_IMPACT_CRATER",1*(BaseLevel/10);
+      }
+  # Icarus Gloves: Low-level and level 100+ bonuses no longer stack; adds the low-level defences.
+  - Id: 490782
+    AegisName: Icarus_Glove_US
+    Script: |
+      bonus bPow,5;
+      bonus bCon,5;
+      bonus bBaseAtk,50;
+      bonus bDelayrate,-10;
+      if (BaseLevel <= 99) {
+        bonus2 bSubSize,Size_Medium,20;
+        bonus bLongAtkDef,20;
+        bonus bMaxHP,15000;
+        bonus bFixedCast,-300;
+        bonus2 bSkillAtk,"SN_FALCONASSAULT",200;
+      }
+      if (BaseLevel >= 100) {
+        bonus bPow,7;
+        bonus bCon,7;
+        bonus bCrt,7;
+        bonus bLongAtkRate,1*(BaseLevel/3);
+        bonus2 bSkillAtk,"WH_GALESTORM",3*(BaseLevel/10);
+      }
+  # Mad Alchemist Glove: Splits the bonuses into Base Level 99 or lower and 100 or higher, and adds the missing ones.
+  - Id: 490803
+    AegisName: Alche_Glove_US
+    Script: |
+      bonus bPow,5;
+      bonus bSta,5;
+      bonus bBaseAtk,50;
+      bonus bLongAtkRate,15;
+      if (BaseLevel <= 99) {
+        bonus bLongAtkDef,20;
+        bonus2 bSubRace,RC_DemiHuman,20;
+        bonus2 bSubRace,RC_Player_Human,20;
+        bonus bMaxHP,10000;
+        bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",200;
+        bonus4 bAutoSpellOnSkill,"CR_ACIDDEMONSTRATION","GN_SPORE_EXPLOSION",10,1000;
+      }
+      if (BaseLevel >= 100) {
+        bonus bPow,10;
+        bonus bSta,10;
+        bonus bLongAtkRate,1*(BaseLevel/7);
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WATER",5*(BaseLevel/10);
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_GROUND",5*(BaseLevel/10);
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_WIND",5*(BaseLevel/10);
+        bonus2 bSkillAtk,"BO_ACIDIFIED_ZONE_FIRE",5*(BaseLevel/10);
+      }
+  # Priest Glove: Splits bonuses at Base Level 99/100; adds damage cuts, SPL/WIS and the Gravitational Field autocast.
+  - Id: 490805
+    AegisName: Priest_Glove_US
+    Script: |
+      bonus bSpl,5;
+      bonus bWis,5;
+      bonus bMatk,50;
+      bonus2 bMagicAddSize,Size_All,15;
+      if (BaseLevel <= 99) {
+        bonus2 bSubEle,Ele_All,15;
+        bonus2 bSubRace,RC_DemiHuman,15;
+        bonus2 bSubRace,RC_Player_Human,15;
+        bonus bMaxHP,15000;
+        bonus bMaxSP,1000;
+        bonus2 bSkillAtk,"PR_MAGNUS",300;
+        bonus2 bSkillAtk,"HW_GRAVITATION",150;
+        bonus5 bAutoSpellOnSkill,"PR_MAGNUS","HW_GRAVITATION",5,1000,1;
+      }
+      if (BaseLevel >= 100) {
+        bonus bSpl,10;
+        bonus bWis,10;
+        bonus2 bMagicAddSize,Size_All,1*(BaseLevel/7);
+        bonus2 bSkillAtk,"AB_ADORAMUS",3*(BaseLevel/10);
+        bonus2 bSkillAtk,"CD_FRAMEN",2*(BaseLevel/10);
+      }
+  # Paladin Glove: Splits the bonuses into below Base Level 100 and 100 or higher, and adds the missing ones.
+  - Id: 490832
+    AegisName: Paladin_Glove_US
+    Script: |
+      bonus bSpl,10;
+      bonus bSta,10;
+      bonus bMatk,50;
+      bonus bMaxHPrate,30;
+      if (BaseLevel < 100) {
+        bonus bMaxHP,30000;
+        bonus bLongAtkDef,40;
+        bonus2 bSubEle,Ele_All,40;
+        bonus2 bSkillAtk,"PA_PRESSURE",200;
+        bonus4 bAutoSpellOnSkill,"PA_PRESSURE","AB_ADORAMUS",10,1000;
+      }
+      if (BaseLevel >= 100) {
+        bonus bSpl,10;
+        bonus bSta,10;
+        bonus2 bMagicAddSize,Size_All,1*(BaseLevel/7);
+        bonus2 bSkillAtk,"IG_CROSS_RAIN",3*(BaseLevel/15);
+      }
+  # Arjuna Bow Thimble: Per-level bonuses need Base Level 100+; adds damage cuts, the low-level HP/SP and trait stats.
+  - Id: 490889
+    AegisName: Arjuna_Follower_US
+    Script: |
+      bonus bMdef,10;
+      bonus bBaseAtk,150;
+      bonus bAllTraitStats,10;
+      bonus bDelayrate,-15;
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bSubRace,RC_DemiHuman,20;
+      bonus2 bSubRace,RC_Player_Human,20;
+      bonus2 bSubSize,Size_Medium,20;
+      bonus2 bSkillAtk,"SN_FALCONASSAULT",150;
+      if (BaseLevel <= 99) {
+        bonus bMaxHP,10000;
+        bonus bMaxSP,2000;
+      }
+      if (BaseLevel >= 100) {
+        bonus bPow,7;
+        bonus bCrt,7;
+        bonus bCon,7;
+        bonus2 bAddSize,Size_All,1*(BaseLevel/5);
+        bonus2 bSkillAtk,"WH_GALESTORM",2*(BaseLevel/10);
+        bonus2 bSkillAtk,"WH_CRESCIVE_BOLT",2*(BaseLevel/10);
       }

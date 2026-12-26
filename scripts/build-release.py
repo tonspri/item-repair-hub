@@ -12,7 +12,7 @@ manifest = json.loads((mod / 'mod.json').read_text(encoding='utf-8'))
 version = manifest['version']
 assert re.fullmatch(r'\d+\.\d+\.\d+', version), 'Use a stable numeric version'
 assert manifest['name'] == 'item-repair-hub'
-assert manifest['requires']['era'] == 'any' and manifest['renewalFolder'] == 'renewal' and not (mod / 'pre-renewal').exists()
+assert manifest['requires']['era'] == 'any' and manifest['renewalFolder'] == 'renewal' and manifest['prerenewalFolder'] == 'pre-renewal'
 # No personal collection can be in the package: exports and seeds are gone since v2.16.0.
 assert not [p.name for p in mod.rglob('*') if re.search(r'seed-config|visible-falcon|zz_native_exports', p.as_posix())]
 bundle = json.loads((mod / f'client/package-files-v{version}.json').read_text())
